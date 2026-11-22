@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARWAN DEV | مروان أحمد حسن — مطور مواقع ومنصات</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Poppins:wght@400;600;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06050c;--bg2:#0d0b18;--ink:#eeeaf9;--mut:#9a95b5;--v:#7c5cff;--c:#22e6ff;--g:#f3c56b;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo','Tajawal',system-ui,sans-serif;line-height:1.8;overflow-x:hidden;background-image:radial-gradient(900px 500px at 85% -5%,rgba(124,92,255,.22),transparent 60%),radial-gradient(700px 500px at 5% 40%,rgba(34,230,255,.08),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.en{font-family:'Orbitron','Poppins',sans-serif;letter-spacing:.04em}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(6,5,12,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:900;font-size:19px;display:flex;gap:8px;align-items:center}
+.logo i{width:12px;height:12px;background:linear-gradient(135deg,var(--v),var(--c));transform:rotate(45deg);box-shadow:0 0 14px var(--c)}
+nav ul{display:flex;gap:26px;list-style:none;padding:0;color:var(--mut);font-size:15px;font-weight:600}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;font-weight:800;font-family:inherit;font-size:16px;border:1px solid var(--line);color:var(--ink);background:var(--glass);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(135deg,var(--v),#4f8cff 60%,var(--c));border:0;color:#04030a;box-shadow:0 10px 40px -10px var(--v)}
+.btn.p:hover{box-shadow:0 14px 50px -8px var(--c)}
+.btn.s{padding:9px 18px;font-size:14px}
+/* hero */
+.hero{min-height:calc(100svh - 68px);display:grid;place-items:center;padding:40px 0 70px;position:relative}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 45%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 10%,transparent 70%);opacity:.6}
+.stage{perspective:1100px;position:relative;width:100%;display:grid;place-items:center;height:330px;z-index:1}
+.scene{transform-style:preserve-3d;transition:transform .15s ease-out;display:flex;flex-direction:column;align-items:center;gap:14px;--s:64px}
+.row{display:flex;gap:12px;transform-style:preserve-3d;direction:ltr}
+.cube{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
+.cube b{position:absolute;inset:0;display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:calc(var(--s)*.5);backface-visibility:hidden;border:1px solid rgba(34,230,255,.45);background:linear-gradient(145deg,rgba(124,92,255,.35),rgba(10,8,24,.85));color:#fff;text-shadow:0 0 14px var(--c)}
+.cube b:nth-child(1){transform:translateZ(calc(var(--s)/2))}
+.cube b:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2));color:var(--c);opacity:.55}
+.cube b:nth-child(3){transform:rotateY(-90deg) translateZ(calc(var(--s)/2));color:var(--g);opacity:.55}
+.cube b:nth-child(4){transform:rotateX(90deg) translateZ(calc(var(--s)/2));font-size:0;background:repeating-linear-gradient(90deg,rgba(34,230,255,.25) 0 2px,transparent 2px 10px)}
+.cube b:nth-child(5){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.row.dev .cube{--s:52px}
+.row.dev .cube b{border-color:rgba(243,197,107,.55)}
+@keyframes sway{0%,100%{transform:rotateY(-26deg) rotateX(8deg) translateY(0)}50%{transform:rotateY(26deg) rotateX(-6deg) translateY(-8px)}}
+.board{position:absolute;padding:12px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:14px;font-weight:700;box-shadow:0 20px 50px -20px #000;animation:fl 6s ease-in-out infinite}
+.board small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.b1{top:2%;right:4%;transform:translateZ(120px);color:var(--c)}
+.b2{bottom:8%;left:4%;transform:translateZ(90px);animation-delay:-2s;color:var(--g)}
+.b3{top:6%;left:8%;transform:translateZ(60px);animation-delay:-4s}
+@keyframes fl{50%{translate:0 -14px}}
+.hero-t{text-align:center;position:relative;z-index:2}
+.tag{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:99px;color:var(--c);font-size:14px;background:var(--glass)}
+h1{font-size:clamp(32px,5.4vw,66px);font-weight:900;line-height:1.25;margin:20px auto 16px;max-width:900px}
+h1 span{background:linear-gradient(100deg,var(--c),var(--v) 55%,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);max-width:660px;margin:0 auto 28px;font-size:18px}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+/* sections */
+section{padding:90px 0}
+.h2{font-size:clamp(26px,3.6vw,42px);font-weight:900;line-height:1.3;margin-bottom:10px}
+.sub{color:var(--mut);max-width:600px;margin-bottom:44px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:var(--glass);margin-top:-30px;position:relative;z-index:3}
+.stats div{padding:22px;text-align:center;border-inline-start:1px solid var(--line)}
+.stats div:first-child{border:0}
+.stats b{display:block;font-size:30px;font-family:'Orbitron',sans-serif;color:var(--c)}
+.stats span{color:var(--mut);font-size:14px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{padding:28px 24px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(34,230,255,.5);transform:translateY(-4px)}
+.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(124,92,255,.18);color:var(--c);margin-bottom:16px}
+.ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.feat{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:28px;padding:40px;background:radial-gradient(600px 300px at 0 0,rgba(124,92,255,.2),transparent 70%),var(--bg2)}
+.feat ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:8px;color:#cfcae6}
+.feat li::before{content:"✓";color:var(--c);margin-inline-end:10px;font-weight:900}
+.chip{color:var(--g);font-weight:800;font-size:14px}
+.browser{border-radius:16px;border:1px solid var(--line);background:#0a0816;overflow:hidden;box-shadow:0 40px 80px -30px #000,0 0 60px -20px var(--v);direction:ltr}
+.bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:9px;height:9px;border-radius:50%;background:#2c2842}
+.scr{padding:16px;display:grid;gap:10px;min-height:230px;align-content:start}
+.ln{height:10px;border-radius:6px;background:rgba(255,255,255,.1)}
+.ln.a{background:linear-gradient(90deg,var(--v),var(--c));width:55%;height:16px}
+.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bx i{height:62px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.bx i:first-child{background:linear-gradient(140deg,rgba(124,92,255,.5),rgba(34,230,255,.2))}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.works .card{display:flex;flex-direction:column;gap:6px}
+.works .btn{margin-top:auto;align-self:flex-start}
+.mocks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mk{border-radius:20px;border:1px solid var(--line);background:var(--bg2);overflow:hidden;display:flex;flex-direction:column}
+.mk .art{height:150px;position:relative;overflow:hidden;display:grid;place-items:center}
+.mk .art::after{content:"";position:absolute;inset:auto 14px 14px 14px;height:46px;border-radius:10px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.mk .art span{font-size:44px;position:relative;z-index:1;margin-top:-30px}
+.mk .in{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mk h3{font-size:17px}.mk p{color:var(--mut);font-size:14px}
+.mk .row2{display:flex;gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{padding:34px 28px;border-radius:24px;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:12px}
+.plan.hot{border-color:transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(140deg,var(--v),var(--c),var(--g)) border-box;border:1.5px solid transparent;box-shadow:0 30px 80px -30px var(--v)}
+.price{font-family:'Orbitron',sans-serif;font-size:30px;font-weight:800}
+.price small{font-family:'Cairo';font-size:14px;color:var(--mut);font-weight:400;margin-inline-end:6px}
+.plan ul{list-style:none;padding:0;display:grid;gap:8px;color:#cfcae6;font-size:15px;margin-bottom:14px}
+.plan li::before{content:"✓";color:var(--c);margin-inline-end:10px;font-weight:900}
+.plan .btn{margin-top:auto;justify-content:center}
+.note{color:var(--mut);font-size:14px;margin-top:22px;text-align:center}
+.contact{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+form{display:grid;gap:14px;padding:30px;border-radius:24px;border:1px solid var(--line);background:var(--glass)}
+label{font-size:14px;color:var(--mut);display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c);border-color:transparent}
+select option{background:#14111f}
+.ph{font-family:'Orbitron',sans-serif;font-size:26px;direction:ltr;display:inline-block;color:var(--c);margin:8px 0 22px}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--mut);font-size:14px}
+.fab{position:fixed;inset-inline-start:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px #25d366}
+.fab svg{width:28px;height:28px;fill:#04230f}
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--ink);padding:26px;max-width:560px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+dialog[open]{animation:rise .35s both}
+@media(max-width:960px){nav ul{display:none}.svc,.mocks{grid-template-columns:repeat(2,1fr)}.feat,.contact{grid-template-columns:1fr}.pr,.works{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.svc,.mocks{grid-template-columns:1fr}.scene{--s:40px}.row{gap:7px}.row.dev .cube{--s:34px}.stage{height:270px}.board{display:none}.feat{padding:24px}section{padding:64px 0}}
+.ctl{display:flex;gap:8px;align-items:center}
+.scene{position:relative;z-index:1}
+.scene .row{gap:14px}
+.scene .row .cube b{border:1px solid rgba(243,197,107,.55);border-radius:4px;background:linear-gradient(150deg,#2b2070,#0b0820 70%);color:#fff;text-shadow:none;font-weight:800;box-shadow:inset 0 0 20px rgba(124,92,255,.45),0 0 18px -6px rgba(243,197,107,.5)}
+.scene .row .cube b:nth-child(2),.scene .row .cube b:nth-child(3){color:#f3c56b;opacity:.45}
+.scene .row .cube b:nth-child(4){background:linear-gradient(90deg,rgba(243,197,107,.35),rgba(124,92,255,.3))}
+.bub{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.6),rgba(34,230,255,.14) 45%,rgba(124,92,255,.1));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 0 10px rgba(255,255,255,.15),0 0 20px -8px var(--c);animation:bub var(--d) ease-in-out infinite}
+@keyframes bub{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-26px)}}
+.feat ul,.plan ul{color:var(--ink)}
+html[lang=en] body{font-family:'Poppins','Cairo',system-ui,sans-serif;line-height:1.7}
+html[data-theme=light]{--bg:#f5f3fb;--bg2:#fff;--ink:#14102a;--mut:#5a5575;--line:rgba(20,16,42,.13);--glass:rgba(255,255,255,.78);--c:#0a86a8;--g:#a97719;color-scheme:light}
+html[data-theme=light] nav{background:rgba(245,243,251,.82)}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff}
+html[data-theme=light] select option{background:#fff}
+html[data-theme=light] .bub{border-color:rgba(124,92,255,.35);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95),rgba(124,92,255,.14) 50%,rgba(34,230,255,.12))}
+html[data-theme=light] .board{box-shadow:0 20px 50px -24px rgba(60,40,140,.4)}
+dialog li{color:var(--ink)!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo en" href="#top"><i></i>MARWAN DEV</a>
+ <ul><li><a href="#services">الخدمات</a></li><li><a href="#work">أعمالي</a></li><li><a href="#mock">نماذج</a></li><li><a href="#pricing">الباقات</a></li><li><a href="#contact">تواصل</a></li></ul>
+ <div class="ctl"><button class="btn s" id="th" aria-label="Theme">☀</button><button class="btn s" id="lg">EN</button><a class="btn p s" href="#contact">اطلب مشروعك</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="grid-bg"></div>
+<div class="wrap" style="width:100%">
+ <div class="stage" aria-label="MARWAN DEV">
+  <div class="scene" id="scene">
+   <div class="row" id="r1"></div>
+   <div class="row dev" id="r2"></div>
+   <div class="board b1">منصات تعليمية<small>امتحانات · شهادات QR</small></div>
+   <div class="board b2">متاجر + واتساب<small>طلب مباشر</small></div>
+   <div class="board b3">لوحات تحكم<small>إدارة كاملة</small></div>
+  </div>
+ </div>
+ <div class="hero-t hero-in">
+  <span class="tag">مروان أحمد حسن · مطور مواقع ومنصات</span>
+  <h1>مشروعك من الفكرة إلى الإطلاق <span>بمستوى عالمي</span></h1>
+  <p class="lead">أبني مواقع ومنصات وأنظمة ويب سريعة وعصرية للشركات والمحلات والمدرسين والسناتر التعليمية.</p>
+  <div class="ctas"><a class="btn p" href="#contact">اطلب مشروعك الآن</a><a class="btn" href="#work">استكشف أعمالي</a></div>
+ </div>
+</div></header>
+
+<div class="wrap"><div class="stats">
+ <div><b>3+</b><span>مشاريع منشورة</span></div><div><b>100%</b><span>متجاوب مع الموبايل</span></div><div><b>24/7</b><span>تواصل مباشر واتساب</span></div><div><b>0→1</b><span>من الصفر حتى الإطلاق</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+ <h2 class="h2">خدمات تبني نمو مشروعك</h2><p class="sub">كل خدمة تُسلَّم جاهزة للتشغيل، بتصميم يشبه براندك وأداء سريع.</p>
+ <div class="svc">
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>مواقع الشركات والبراندات</h3><p>مواقع وصفحات تعريفية تعكس قوة علامتك وتحوّل الزائر إلى عميل.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 7h13l-1.5 8h-10zM6 7 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></div><h3>متاجر وكتالوجات</h3><p>عرض المنتجات والخصومات، طلب مباشر عبر واتساب، ولوحة تحكم لإدارتها.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/></svg></div><h3>منصات تعليمية</h3><p>محاضرات وامتحانات وحماية للمحتوى وتقارير درجات للمدرسين والسناتر.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>تطبيقات ويب ولوحات تحكم</h3><p>صفحات هبوط وأنظمة تفاعلية ولوحات إدارة بتقارير واضحة.</p></div>
+ </div>
+</div></section>
+
+<section id="work" style="padding-top:20px"><div class="wrap">
+ <h2 class="h2">أعمال حقيقية، منشورة وتعمل الآن</h2><p class="sub">افتح أي مشروع وجرّبه بنفسك.</p>
+ <div class="feat">
+  <div>
+   <span class="chip">المشروع الأبرز</span>
+   <h3 class="h2" style="font-size:30px;margin-top:6px">منصة سنتر العرب التعليمية</h3>
+   <p style="color:var(--mut)">منصة متكاملة تطويرًا وتشغيلًا بواسطة MARWAN DEV، تجمع الطالب والمدرس والسنتر في مكان واحد.</p>
+   <ul><li>سنتر افتراضي وبحث عن المدرسين</li><li>امتحانات إلكترونية وتقارير متابعة</li><li>تصدير الدرجات PDF و Excel</li><li>شهادات موثقة برمز QR</li></ul>
+   <a class="btn p" href="https://cane-studio-dev.github.io/monufia/" target="_blank" rel="noopener">افتح المنصة</a>
+  </div>
+  <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><div class="ln a"></div><div class="ln" style="width:80%"></div><div class="bx"><i></i><i></i><i></i></div><div class="ln" style="width:65%"></div><div class="ln" style="width:45%"></div></div></div>
+ </div>
+ <div class="works">
+  
+  <div class="card"><span class="chip">لعبة متصفح</span><h3>Space Dodger</h3><p>لعبة تفاعلية تعمل مباشرة في المتصفح.</p><a class="btn s" href="https://cane-studio-dev.github.io/space-dodger/" target="_blank" rel="noopener">العب الآن</a></div>
+  <div class="card"><span class="chip">بورتفوليو</span><h3>البورتفوليو السابق</h3><p>النسخة الأولى من معرض أعمالي الشخصي.</p><a class="btn s" href="https://cane-studio-dev.github.io/my-portfolio-/" target="_blank" rel="noopener">افتح الموقع</a></div>
+ </div>
+</div></section>
+
+<section id="mock" style="padding-top:20px"><div class="wrap">
+ <h2 class="h2">نماذج جاهزة للتخصيص</h2><p class="sub">معاينات تصميم توضّح الشكل الذي يمكن تنفيذه لنشاطك.</p>
+ <div class="mocks" id="mocks"></div>
+</div></section>
+
+<section id="pricing" style="padding-top:20px"><div class="wrap">
+ <h2 class="h2">باقات تناسب كل ميزانية</h2><p class="sub">أسعار واضحة من 1,000 إلى 15,000 جنيه مصري.</p>
+ <div class="pr">
+  <div class="plan"><h3>باقة الانطلاقة</h3><div class="price"><small>من</small>1,000 <small>ج.م</small></div><ul><li>صفحة هبوط احترافية أو كتالوج سريع</li><li>متجاوب مع كل الشاشات</li><li>ربط مباشر بالواتساب</li></ul><a class="btn" data-plan="باقة الانطلاقة" href="#contact">اختر الباقة</a></div>
+  <div class="plan hot"><h3>باقة الأعمال والمتاجر</h3><div class="price"><small>من</small>3,000 – 6,000 <small>ج.م</small></div><ul><li>موقع متعدد الأقسام أو متجر/منصة</li><li>لوحة تحكم للمحتوى والمنتجات والعروض</li><li>تقارير أساسية</li></ul><a class="btn p" data-plan="باقة الأعمال والمتاجر" href="#contact">اختر الباقة</a></div>
+  <div class="plan"><h3>باقة المنصات والشركات</h3><div class="price"><small>من</small>7,000 – 15,000 <small>ج.م</small></div><ul><li>أنظمة ومنصات تعليمية أو تجارية متكاملة</li><li>لوحات تحكم وتقارير شاملة</li><li>تخصيص كامل حسب طلب الشركة</li></ul><a class="btn" data-plan="باقة المنصات والشركات" href="#contact">اختر الباقة</a></div>
+ </div>
+ <p class="note">تكلفة الدومين الخاص والاستضافة المدفوعة والخدمات الخارجية الإضافية تُحدد بشكل منفصل حسب اختيار العميل.</p>
+</div></section>
+
+<section id="contact" style="padding-top:20px"><div class="wrap contact">
+ <div>
+  <h2 class="h2">احكِ لي عن فكرتك</h2><p class="sub" style="margin-bottom:6px">املأ النموذج وستصلني الرسالة جاهزة على واتساب.</p>
+  <a class="ph" href="tel:+201221599078">01221599078</a>
+  <div class="ctas" style="justify-content:flex-start"><a class="btn p" href="https://wa.me/201221599078" target="_blank" rel="noopener">واتساب مباشر</a><a class="btn" href="tel:+201221599078">اتصال هاتفي</a></div>
+ </div>
+ <form id="f">
+  <label>الاسم<input name="n" required autocomplete="name"></label>
+  <label>نوع المشروع<select name="t"><option>موقع شركة / براند</option><option>متجر إلكتروني / كتالوج</option><option>منصة تعليمية</option><option>تطبيق ويب / لوحة تحكم</option><option>صفحة هبوط</option></select></label>
+  <label>الميزانية التقريبية<select name="b"><option>1,000 – 3,000 ج.م</option><option>3,000 – 6,000 ج.م</option><option>7,000 – 15,000 ج.م</option><option>لم أحدد بعد</option></select></label>
+  <label>تفاصيل الفكرة<textarea name="d" rows="4" required></textarea></label>
+  <button class="btn p" type="submit" style="justify-content:center">أرسل على واتساب</button>
+ </form>
+</div></section>
+
+<footer><div class="wrap">جميع الحقوق محفوظة © <span class="en">MARWAN DEV</span> — تطوير وتصميم مروان أحمد حسن</div></footer>
+
+<a class="fab" href="https://wa.me/201221599078" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-3.900-4.700-4.100-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.200c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.3.300c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.600-.1 1.200z"/></svg></a>
+
+<dialog id="dlg"><div id="dc"></div><div class="ctas" style="margin-top:20px;justify-content:flex-start"><a class="btn p" id="dreq" target="_blank" rel="noopener">اطلب موقع مشابه</a><button class="btn" onclick="dlg.close()">إغلاق</button></div></dialog>
+
+<script>
+const PH='201221599078';
+const wa=t=>'https://wa.me/'+PH+'?text='+encodeURIComponent(t);
+function cubes(id,w){const r=document.getElementById(id);[...w].forEach((c,i)=>{const d=document.createElement('div');d.className='cube';d.style.setProperty('--i',i+(id==='r2'?6:0));d.innerHTML='<b>'+c+'</b><b>'+c+'</b><b>'+c+'</b><b>.</b><b>'+c+'</b>';r.appendChild(d)})}
+cubes('r1','MARWAN');cubes('r2','DEV');
+const sc=document.getElementById('scene'),st=document.querySelector('.stage');
+function tilt(x,y){sc.style.transform='rotateY('+(x*18)+'deg) rotateX('+(-y*12)+'deg)'}
+st.addEventListener('pointermove',e=>{const b=st.getBoundingClientRect();tilt((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)});
+st.addEventListener('pointerleave',()=>tilt(0,0));
+const M=[
+ {e:'🧸',n:'متجر ملابس أطفال',p:'كتالوج منتجات وعروض وطلب عبر واتساب',f:['كتالوج بفلاتر المقاس والعمر','عروض وخصومات من لوحة التحكم','طلب مباشر بالواتساب'],g:'linear-gradient(135deg,#ff7ab8,#7c5cff)'},
+ {e:'🏙️',n:'شركة عقارات ومقاولات',p:'عرض مشاريع وجولات بصرية ونماذج حجز',f:['معرض مشاريع بصور كبيرة','جولات بصرية للوحدات','نموذج حجز وتواصل'],g:'linear-gradient(135deg,#f3c56b,#7c5cff)'},
+ {e:'☕',n:'مطعم / كافيه',p:'منيو تفاعلي وعروض اليوم وطلب أونلاين',f:['منيو تفاعلي بالأقسام','عروض اليوم','طلب أونلاين سريع'],g:'linear-gradient(135deg,#ff8a4c,#b13b6e)'},
+ {e:'🩺',n:'عيادة ذكية',p:'حجز مواعيد وتعريف بالأطباء وتواصل مباشر',f:['حجز موعد بخطوات بسيطة','صفحات تعريفية للأطباء','تواصل مباشر بالواتساب'],g:'linear-gradient(135deg,#22e6ff,#4f8cff)'}];
+const mk=document.getElementById('mocks');
+M.forEach((m,i)=>{const d=document.createElement('div');d.className='mk';d.innerHTML='<div class="art" style="background:'+m.g+'"><span>'+m.e+'</span></div><div class="in"><h3>'+m.n+'</h3><p>'+m.p+'</p><div class="row2"><button class="btn s" data-i="'+i+'">معاينة الشكل</button><a class="btn s" target="_blank" rel="noopener" href="'+wa('أريد موقعًا مشابهًا لـ: '+m.n)+'">اطلب موقع مشابه</a></div></div>';mk.appendChild(d)});
+mk.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const m=M[b.dataset.i];
+ document.getElementById('dc').innerHTML='<div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="scr" style="background:'+m.g+'22"><div style="font-size:46px">'+m.e+'</div><div class="ln a"></div><div class="bx"><i></i><i></i><i></i></div><div class="ln" style="width:70%"></div></div></div><h3 style="margin-top:16px">'+m.n+'</h3><ul class="feat" style="all:unset;display:grid;gap:6px;margin-top:10px;list-style:none;padding:0">'+m.f.map(x=>'<li style="color:#cfcae6">✓ '+x+'</li>').join('')+'</ul>';
+ document.getElementById('dreq').href=wa('أريد موقعًا مشابهًا لـ: '+m.n);dlg.showModal()});
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const t=document.querySelector('#f textarea');t.value='مهتم بـ '+a.dataset.plan+'. '})) ;
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ const t='السلام عليكم، أنا '+f.n.value+'\nنوع المشروع: '+f.t.value+'\nالميزانية: '+f.b.value+'\nالتفاصيل: '+f.d.value;
+ window.open(wa(t),'_blank','noopener')});
+/* bubbles around the brand */
+(function(){const rx=Math.min(300,innerWidth*.42),ry=Math.min(150,st.clientHeight*.46);for(let i=0;i<18;i++){const a=i/18*6.283+Math.random()*.3,k=.92+Math.random()*.2,s=14+Math.random()*34,e=document.createElement('i');e.className='bub';e.style.cssText='width:'+s+'px;height:'+s+'px;left:calc(50% + '+(Math.cos(a)*rx*k-s/2)+'px);top:calc(50% + '+(Math.sin(a)*ry*k-s/2)+'px);--d:'+(5+Math.random()*5)+'s;animation-delay:'+(-Math.random()*8)+'s';st.appendChild(e)}})();
+/* i18n + theme */
+const D={'الخدمات':'Services','أعمالي':'Work','نماذج':'Samples','الباقات':'Pricing','تواصل':'Contact','اطلب مشروعك':'Start a project','مروان أحمد حسن · مطور مواقع ومنصات':'Marwan Ahmed Hassan · Web & Platform Developer','مشروعك من الفكرة إلى الإطلاق':'Your project, from idea to launch','بمستوى عالمي':'at a world-class level','أبني مواقع ومنصات وأنظمة ويب سريعة وعصرية للشركات والمحلات والمدرسين والسناتر التعليمية.':'I build fast, modern websites, platforms and web systems for companies, shops, teachers and tutoring centers.','اطلب مشروعك الآن':'Start your project','استكشف أعمالي':'Explore my work','منصات تعليمية':'Educational platforms','امتحانات · شهادات QR':'Exams · QR certificates','متاجر + واتساب':'Stores + WhatsApp','طلب مباشر':'Direct ordering','لوحات تحكم':'Dashboards','إدارة كاملة':'Full control','مشاريع منشورة':'Live projects','متجاوب مع الموبايل':'Mobile responsive','تواصل مباشر واتساب':'Direct WhatsApp contact','من الصفر حتى الإطلاق':'Zero to launch','خدمات تبني نمو مشروعك':'Services that grow your business','كل خدمة تُسلَّم جاهزة للتشغيل، بتصميم يشبه براندك وأداء سريع.':'Every service ships ready to run, styled to your brand and built for speed.','مواقع الشركات والبراندات':'Company & brand websites','مواقع وصفحات تعريفية تعكس قوة علامتك وتحوّل الزائر إلى عميل.':'Websites and landing pages that show your brand strength and turn visitors into clients.','متاجر وكتالوجات':'Stores & catalogs','عرض المنتجات والخصومات، طلب مباشر عبر واتساب، ولوحة تحكم لإدارتها.':'Showcase products and discounts, order directly on WhatsApp, and manage it all from a dashboard.','محاضرات وامتحانات وحماية للمحتوى وتقارير درجات للمدرسين والسناتر.':'Lectures, exams, content protection and grade reports for teachers and centers.','تطبيقات ويب ولوحات تحكم':'Web apps & dashboards','صفحات هبوط وأنظمة تفاعلية ولوحات إدارة بتقارير واضحة.':'Landing pages, interactive systems and admin panels with clear reports.','أعمال حقيقية، منشورة وتعمل الآن':'Real projects, live right now','افتح أي مشروع وجرّبه بنفسك.':'Open any project and try it yourself.','المشروع الأبرز':'Featured project','منصة سنتر العرب التعليمية':'Markaz Al-Arab Educational Platform','منصة متكاملة تطويرًا وتشغيلًا بواسطة MARWAN DEV، تجمع الطالب والمدرس والسنتر في مكان واحد.':'A complete platform developed and operated by MARWAN DEV, bringing student, teacher and center together in one place.','سنتر افتراضي وبحث عن المدرسين':'Virtual center and teacher search','امتحانات إلكترونية وتقارير متابعة':'Online exams and progress reports','تصدير الدرجات PDF و Excel':'Export grades to PDF and Excel','شهادات موثقة برمز QR':'QR-verified certificates','افتح المنصة':'Open the platform','منصة كفر الحمادية':'Kafr El-Hamadia Platform','منصة تعليمية تفاعلية للطلاب والمدرسين.':'An interactive educational platform for students and teachers.','افتح المشروع':'Open project','لعبة متصفح':'Browser game','لعبة تفاعلية تعمل مباشرة في المتصفح.':'An interactive game that runs right in the browser.','العب الآن':'Play now','بورتفوليو':'Portfolio','البورتفوليو السابق':'Previous portfolio','النسخة الأولى من معرض أعمالي الشخصي.':'The first version of my personal portfolio.','افتح الموقع':'Open site','نماذج جاهزة للتخصيص':'Samples ready to customize','معاينات تصميم توضّح الشكل الذي يمكن تنفيذه لنشاطك.':'Design previews showing what can be built for your business.','باقات تناسب كل ميزانية':'Packages for every budget','أسعار واضحة من 1,000 إلى 15,000 جنيه مصري.':'Clear prices from 1,000 to 15,000 EGP.','باقة الانطلاقة':'Launch package','صفحة هبوط احترافية أو كتالوج سريع':'Professional landing page or quick catalog','متجاوب مع كل الشاشات':'Responsive on all screens','ربط مباشر بالواتساب':'Direct WhatsApp link','اختر الباقة':'Choose package','باقة الأعمال والمتاجر':'Business & stores package','موقع متعدد الأقسام أو متجر/منصة':'Multi-section site, store or platform','لوحة تحكم للمحتوى والمنتجات والعروض':'Dashboard for content, products and offers','تقارير أساسية':'Basic reports','باقة المنصات والشركات':'Platforms & enterprise package','أنظمة ومنصات تعليمية أو تجارية متكاملة':'Complete educational or commercial systems','لوحات تحكم وتقارير شاملة':'Full dashboards and reports','تخصيص كامل حسب طلب الشركة':'Fully customized to your company','من':'From','ج.م':'EGP','تكلفة الدومين الخاص والاستضافة المدفوعة والخدمات الخارجية الإضافية تُحدد بشكل منفصل حسب اختيار العميل.':'Custom domain, paid hosting and extra third-party services are priced separately, based on your choices.','احكِ لي عن فكرتك':'Tell me about your idea','املأ النموذج وستصلني الرسالة جاهزة على واتساب.':'Fill in the form and the message reaches me ready on WhatsApp.','واتساب مباشر':'WhatsApp now','اتصال هاتفي':'Call me','الاسم':'Name','نوع المشروع':'Project type','موقع شركة / براند':'Company / brand site','متجر إلكتروني / كتالوج':'Online store / catalog','تطبيق ويب / لوحة تحكم':'Web app / dashboard','صفحة هبوط':'Landing page','الميزانية التقريبية':'Approximate budget','1,000 – 3,000 ج.م':'EGP 1,000 – 3,000','3,000 – 6,000 ج.م':'EGP 3,000 – 6,000','7,000 – 15,000 ج.م':'EGP 7,000 – 15,000','لم أحدد بعد':'Not decided yet','تفاصيل الفكرة':'Idea details','أرسل على واتساب':'Send on WhatsApp','جميع الحقوق محفوظة ©':'All rights reserved ©','— تطوير وتصميم مروان أحمد حسن':'— Designed & developed by Marwan Ahmed Hassan','معاينة الشكل':'Preview','اطلب موقع مشابه':'Request a similar site','إغلاق':'Close','متجر ملابس أطفال':'Kids clothing store','كتالوج منتجات وعروض وطلب عبر واتساب':'Product catalog, offers and WhatsApp ordering','كتالوج بفلاتر المقاس والعمر':'Catalog with size and age filters','عروض وخصومات من لوحة التحكم':'Offers and discounts from the dashboard','طلب مباشر بالواتساب':'Direct WhatsApp ordering','شركة عقارات ومقاولات':'Real estate & contracting company','عرض مشاريع وجولات بصرية ونماذج حجز':'Project showcase, virtual tours and booking forms','معرض مشاريع بصور كبيرة':'Project gallery with large images','جولات بصرية للوحدات':'Virtual unit tours','نموذج حجز وتواصل':'Booking and contact form','مطعم / كافيه':'Restaurant / Café','منيو تفاعلي وعروض اليوم وطلب أونلاين':'Interactive menu, daily offers and online ordering','منيو تفاعلي بالأقسام':'Interactive menu by section','عروض اليوم':'Today\u2019s offers','طلب أونلاين سريع':'Fast online ordering','عيادة ذكية':'Smart clinic','حجز مواعيد وتعريف بالأطباء وتواصل مباشر':'Appointment booking, doctor profiles and direct contact','حجز موعد بخطوات بسيطة':'Book in a few simple steps','صفحات تعريفية للأطباء':'Doctor profile pages','تواصل مباشر بالواتساب':'Direct WhatsApp contact'};
+Object.keys(D).forEach(k=>D['✓ '+k]='✓ '+D[k]);
+let L='ar';
+function tr(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue,k=v.trim();if(!k)continue;if(n._a===undefined){if(!D[k])continue;n._a=k;n._l=v.match(/^\s*/)[0];n._t=v.match(/\s*$/)[0]}n.nodeValue=n._l+(L==='en'?D[n._a]:n._a)+n._t}}
+document.getElementById('mocks').addEventListener('click',()=>tr(document.getElementById('dc')));
+const H=document.documentElement,tb=document.getElementById('th'),lb=document.getElementById('lg');
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function setTheme(t){H.dataset.theme=t;tb.textContent=t==='dark'?'☀':'☾';save('md-theme',t)}
+function setLang(l){L=l;H.lang=l;H.dir=l==='ar'?'rtl':'ltr';lb.textContent=l==='ar'?'EN':'عربي';if(dlg.open)dlg.close();tr(document.body);document.title=l==='ar'?'MARWAN DEV | مروان أحمد حسن — مطور مواقع ومنصات':'MARWAN DEV | Marwan Ahmed Hassan — Web & Platform Developer';document.querySelector('.fab').setAttribute('aria-label',l==='ar'?'واتساب':'WhatsApp');save('md-lang',l)}
+tb.onclick=()=>setTheme(H.dataset.theme==='dark'?'light':'dark');
+lb.onclick=()=>setLang(L==='ar'?'en':'ar');
+let t0='dark',l0='en';try{t0=localStorage.getItem('md-theme')||'dark';l0=localStorage.getItem('md-lang')||'en'}catch(e){}
+setTheme(t0);if(l0==='en')setLang('en');
+</script>
+</body>
+</html>

@@ -1,281 +1,2771 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="winter" data-fur="thick">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MARWAN DEV | مروان أحمد حسن — مطور مواقع ومنصات</title>
-<meta name="color-scheme" content="dark">
+<title>MARWAN DEV | مروان أحمد حسن — مطور مواقع ومنصات 3D</title>
+<meta name="description" content="مروان أحمد حسن (MARWAN DEV) — تطوير مواقع الشركات، المتاجر الإلكترونية، المنصات التعليمية، وتطبيقات الويب التفاعلية ثلاثية الأبعاد بأسعار واضحة وتصميم استثنائي.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2393d5ff'/%3E%3Cstop offset='1' stop-color='%23f5c879'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d1624'/%3E%3Cpath d='M32 10 L54 32 L32 54 L10 32 Z' fill='url(%23g)'/%3E%3Ctext x='32' y='40' font-family='sans-serif' font-weight='900' font-size='22' text-anchor='middle' fill='%230d1624'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Poppins:wght@400;600;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06050c;--bg2:#0d0b18;--ink:#eeeaf9;--mut:#9a95b5;--v:#7c5cff;--c:#22e6ff;--g:#f3c56b;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font-family:'Cairo','Tajawal',system-ui,sans-serif;line-height:1.8;overflow-x:hidden;background-image:radial-gradient(900px 500px at 85% -5%,rgba(124,92,255,.22),transparent 60%),radial-gradient(700px 500px at 5% 40%,rgba(34,230,255,.08),transparent 60%)}
+/* =========================================================
+   MARWAN DEV — NEXT-GEN 3D & PLUSH WINTER FUR EDITION
+   6 Themes · Procedural Faux-Fur Engine · Custom 3D Canvas
+   ========================================================= */
+:root{
+  --bg:#0e1726;
+  --bg2:#142136;
+  --card:rgba(15,26,44,.76);
+  --card-strong:rgba(17,30,50,.88);
+  --ink:#f2f7ff;
+  --mut:#b0c4dc;
+  --a:#8fd3ff;      /* Primary accent */
+  --b:#f6c879;      /* Secondary warm accent */
+  --c:#e2f1ff;      /* Highlight frost */
+  --d:#4e95d9;      /* Deep accent */
+  --line:rgba(214,236,255,.18);
+  --line-hot:rgba(143,211,255,.55);
+  --glass:rgba(235,246,255,.07);
+  --shadow:0 28px 70px -28px rgba(0,6,18,.88);
+  --btn-ink:#071220;
+  --fur-tile:none;
+  --fur-card-opacity:.22;
+  --fur-trim-top:#f4f9ff;
+  --fur-trim-mid:#cfe3f7;
+  --fur-trim-low:#96b8da;
+  --fur-trim-shadow:rgba(4,12,26,.65);
+  --fur-sheen:rgba(220,242,255,.16);
+  --frost-rim:rgba(225,244,255,.42);
+  --cube-bg1:#203a5e;
+  --cube-bg2:#0a1526;
+  --cube-border:rgba(225,244,255,.62);
+  --cube-glow:rgba(143,211,255,.45);
+  --cube-text:#f6fbff;
+  --nav-bg:rgba(11,19,34,.72);
+  --radius:22px;
+  --radius-sm:14px;
+  --maxw:1220px;
+  --font-ar:'Cairo','Segoe UI','Noto Sans Arabic',Tahoma,system-ui,sans-serif;
+  --font-en:'Poppins','Segoe UI',system-ui,sans-serif;
+  --font-disp:'Orbitron','Poppins',system-ui,sans-serif;
+  color-scheme:dark;
+}
+
+/* ---------- Theme 1: Arctic Midnight Fur (Default) ---------- */
+html[data-theme="winter"]{
+  --bg:#0d1624;--bg2:#15243a;--card:rgba(12,22,38,.74);--card-strong:rgba(15,27,46,.88);
+  --ink:#f4f8ff;--mut:#b5c9df;--a:#93d5ff;--b:#f5c879;--c:#ffffff;--d:#4b8fd4;
+  --line:rgba(220,239,255,.2);--line-hot:rgba(165,220,255,.65);
+  --glass:rgba(230,244,255,.08);--btn-ink:#071322;
+  --fur-trim-top:#f6fbff;--fur-trim-mid:#d2e6f9;--fur-trim-low:#96b9dc;
+  --fur-trim-shadow:rgba(4,12,24,.68);--fur-sheen:rgba(225,245,255,.18);
+  --frost-rim:rgba(235,247,255,.48);
+  --cube-bg1:#274770;--cube-bg2:#0d1a2e;--cube-border:rgba(230,245,255,.72);--cube-glow:rgba(147,213,255,.55);--cube-text:#fff;
+  --nav-bg:rgba(12,21,36,.74);color-scheme:dark;
+}
+
+/* ---------- Theme 2: Snow Fox White Fur (Full Plush Ivory Fur!) ---------- */
+html[data-theme="snowfox"]{
+  --bg:#e8eef5;--bg2:#f7faff;--card:rgba(255,255,255,.72);--card-strong:rgba(255,255,255,.88);
+  --ink:#102238;--mut:#425b78;--a:#1668b8;--b:#b87816;--c:#0b3a6d;--d:#2d8fd8;
+  --line:rgba(20,50,86,.16);--line-hot:rgba(22,104,184,.52);
+  --glass:rgba(255,255,255,.58);--btn-ink:#ffffff;
+  --shadow:0 24px 60px -26px rgba(18,44,78,.28);
+  --fur-trim-top:#ffffff;--fur-trim-mid:#edf4fc;--fur-trim-low:#cdddee;
+  --fur-trim-shadow:rgba(25,52,86,.22);--fur-sheen:rgba(255,255,255,.52);
+  --frost-rim:rgba(255,255,255,.95);
+  --cube-bg1:#e3effc;--cube-bg2:#9fc2e6;--cube-border:rgba(255,255,255,.95);--cube-glow:rgba(22,104,184,.35);--cube-text:#0b2340;
+  --nav-bg:rgba(244,248,253,.78);color-scheme:light;
+}
+
+/* ---------- Theme 3: Obsidian Cyber 3D ---------- */
+html[data-theme="obsidian"]{
+  --bg:#06080f;--bg2:#0c111d;--card:rgba(12,17,30,.78);--card-strong:rgba(14,20,36,.92);
+  --ink:#f0f4ff;--mut:#9aa8c4;--a:#26e0ff;--b:#f4c56a;--c:#86f1ff;--d:#3a82f6;
+  --line:rgba(255,255,255,.11);--line-hot:rgba(38,224,255,.58);
+  --glass:rgba(255,255,255,.05);--btn-ink:#04101a;
+  --shadow:0 30px 80px -28px rgba(0,0,0,.92);
+  --fur-sheen:rgba(38,224,255,.11);--frost-rim:rgba(38,224,255,.22);
+  --cube-bg1:#17324f;--cube-bg2:#080d18;--cube-border:rgba(38,224,255,.6);--cube-glow:rgba(38,224,255,.45);--cube-text:#f3fbff;
+  --nav-bg:rgba(6,8,15,.78);color-scheme:dark;
+}
+
+/* ---------- Theme 4: Pearl Marble Editorial ---------- */
+html[data-theme="pearl"]{
+  --bg:#f4f1ec;--bg2:#fdfbf8;--card:rgba(255,253,249,.82);--card-strong:rgba(255,255,255,.94);
+  --ink:#1b1a1e;--mut:#5c5863;--a:#0d6e78;--b:#b07a24;--c:#094e56;--d:#248894;
+  --line:rgba(27,26,30,.12);--line-hot:rgba(13,110,120,.5);
+  --glass:rgba(255,255,255,.65);--btn-ink:#ffffff;
+  --shadow:0 24px 60px -28px rgba(34,28,20,.2);
+  --fur-sheen:rgba(255,255,255,.4);--frost-rim:rgba(255,255,255,.7);
+  --cube-bg1:#e8e2d8;--cube-bg2:#c7bfb1;--cube-border:rgba(176,122,36,.5);--cube-glow:rgba(13,110,120,.22);--cube-text:#1b1a1e;
+  --nav-bg:rgba(244,241,236,.84);color-scheme:light;
+}
+
+/* ---------- Theme 5: Sakura Dusk Silk ---------- */
+html[data-theme="sakura"]{
+  --bg:#1c1118;--bg2:#271722;--card:rgba(38,22,33,.76);--card-strong:rgba(46,26,40,.9);
+  --ink:#fff4f7;--mut:#d4aebc;--a:#ff94b4;--b:#f5ce92;--c:#ffd5e2;--d:#cc5f86;
+  --line:rgba(255,196,214,.18);--line-hot:rgba(255,148,180,.58);
+  --glass:rgba(255,214,227,.07);--btn-ink:#240d18;
+  --shadow:0 28px 70px -26px rgba(10,2,8,.88);
+  --fur-sheen:rgba(255,175,202,.15);--frost-rim:rgba(255,210,224,.28);
+  --cube-bg1:#54293f;--cube-bg2:#1e0f18;--cube-border:rgba(255,175,202,.62);--cube-glow:rgba(255,148,180,.42);--cube-text:#fff6f9;
+  --nav-bg:rgba(28,17,24,.78);color-scheme:dark;
+}
+
+/* ---------- Theme 6: Molten Gold Volcano ---------- */
+html[data-theme="volcano"]{
+  --bg:#120d0a;--bg2:#1d140f;--card:rgba(28,19,14,.78);--card-strong:rgba(36,24,17,.92);
+  --ink:#fdf5ec;--mut:#c9b09a;--a:#ff9a3c;--b:#ffd166;--c:#ffe2ad;--d:#d95d1e;
+  --line:rgba(255,196,120,.17);--line-hot:rgba(255,154,60,.62);
+  --glass:rgba(255,190,120,.065);--btn-ink:#1c0e04;
+  --shadow:0 30px 80px -26px rgba(0,0,0,.94);
+  --fur-sheen:rgba(255,178,92,.14);--frost-rim:rgba(255,214,140,.28);
+  --cube-bg1:#522a12;--cube-bg2:#1a0d06;--cube-border:rgba(255,202,110,.65);--cube-glow:rgba(255,154,60,.45);--cube-text:#fff5e6;
+  --nav-bg:rgba(18,13,10,.8);color-scheme:dark;
+}
+
+/* ---------- Fur Density Modifiers ---------- */
+html[data-fur="light"]{--fur-card-opacity:.10}
+html[data-fur="thick"]{--fur-card-opacity:.26}
+html[data-fur="blizzard"]{--fur-card-opacity:.40}
+
+/* ---------- Reset & Base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:108px;background:var(--bg)}
+html[data-theme="snowfox"] .btn.p,
+html[data-theme="pearl"] .btn.p{
+  background:linear-gradient(135deg,var(--a),var(--c));
+  color:#ffffff;
+  box-shadow:0 12px 28px -10px color-mix(in srgb,var(--a) 60%,transparent);
+}
+body{
+  font-family:var(--font-ar);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.78;
+  overflow-x:hidden;
+  min-height:100svh;
+  position:relative;
+  transition:background-color .45s ease,color .35s ease;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html[lang="en"] body{font-family:var(--font-en);line-height:1.68}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:auto;padding:0 22px}
-.en{font-family:'Orbitron','Poppins',sans-serif;letter-spacing:.04em}
-:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-/* nav */
-nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(6,5,12,.7);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-weight:900;font-size:19px;display:flex;gap:8px;align-items:center}
-.logo i{width:12px;height:12px;background:linear-gradient(135deg,var(--v),var(--c));transform:rotate(45deg);box-shadow:0 0 14px var(--c)}
-nav ul{display:flex;gap:26px;list-style:none;padding:0;color:var(--mut);font-size:15px;font-weight:600}
-nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;font-weight:800;font-family:inherit;font-size:16px;border:1px solid var(--line);color:var(--ink);background:var(--glass);cursor:pointer;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.p{background:linear-gradient(135deg,var(--v),#4f8cff 60%,var(--c));border:0;color:#04030a;box-shadow:0 10px 40px -10px var(--v)}
-.btn.p:hover{box-shadow:0 14px 50px -8px var(--c)}
-.btn.s{padding:9px 18px;font-size:14px}
-/* hero */
-.hero{min-height:calc(100svh - 68px);display:grid;place-items:center;padding:40px 0 70px;position:relative}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 45%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 10%,transparent 70%);opacity:.6}
-.stage{perspective:1100px;position:relative;width:100%;display:grid;place-items:center;height:330px;z-index:1}
-.scene{transform-style:preserve-3d;transition:transform .15s ease-out;display:flex;flex-direction:column;align-items:center;gap:14px;--s:64px}
-.row{display:flex;gap:12px;transform-style:preserve-3d;direction:ltr}
-.cube{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;animation:sway 7s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
-.cube b{position:absolute;inset:0;display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:calc(var(--s)*.5);backface-visibility:hidden;border:1px solid rgba(34,230,255,.45);background:linear-gradient(145deg,rgba(124,92,255,.35),rgba(10,8,24,.85));color:#fff;text-shadow:0 0 14px var(--c)}
+button,input,select,textarea{font:inherit;color:inherit}
+img,svg,canvas{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:8px}
+
+/* ---------- FULL-PAGE PLUSH FUR & ATMOSPHERE LAYERS ---------- */
+#furBg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-color:var(--bg);
+  background-image:var(--fur-tile);
+  background-size:380px 380px;
+  background-repeat:repeat;
+  opacity:0;
+  transition:opacity .5s ease;
+}
+html[data-theme="winter"] #furBg,
+html[data-theme="snowfox"] #furBg{opacity:1}
+html[data-theme="winter"][data-fur="light"] #furBg,
+html[data-theme="snowfox"][data-fur="light"] #furBg{opacity:.68;filter:brightness(.95)}
+html[data-theme="winter"][data-fur="blizzard"] #furBg,
+html[data-theme="snowfox"][data-fur="blizzard"] #furBg{background-size:320px 320px;filter:contrast(1.1) saturate(1.1)}
+
+/* Soft velvet vignette + frosty window edge for winter fur */
+#furVignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(1200px 680px at 85% -5%,color-mix(in srgb,var(--a) 18%,transparent),transparent 62%),
+    radial-gradient(900px 600px at 10% 38%,color-mix(in srgb,var(--b) 10%,transparent),transparent 65%),
+    radial-gradient(1000px 800px at 50% 100%,color-mix(in srgb,var(--d) 14%,transparent),transparent 68%);
+}
+html[data-theme="winter"] #furVignette{
+  background:
+    radial-gradient(1100px 650px at 82% 0%,rgba(147,213,255,.16),transparent 60%),
+    radial-gradient(850px 550px at 12% 35%,rgba(245,200,121,.10),transparent 60%),
+    inset 0 0 110px rgba(214,238,255,.22),
+    inset 0 0 24px rgba(240,248,255,.26);
+}
+html[data-theme="snowfox"] #furVignette{
+  background:
+    radial-gradient(1100px 650px at 82% 0%,rgba(130,190,245,.20),transparent 62%),
+    radial-gradient(900px 600px at 15% 45%,rgba(255,255,255,.35),transparent 60%),
+    inset 0 0 100px rgba(255,255,255,.72),
+    inset 0 0 24px rgba(186,216,245,.45);
+}
+
+/* Interactive cursor sheen sweeping over the plush fur */
+#furSheen{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(460px circle at var(--mx,50%) var(--my,30%),var(--fur-sheen),transparent 68%);
+  transition:opacity .4s ease;
+}
+
+/* Atmospheric FX Canvas (3D parallax snow / stars / petals / embers) */
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+/* Ensure main content sits crisp above atmosphere layers */
+nav,main,footer,.scroll-prog,.fab,.toast{position:relative;z-index:5}
+.scroll-prog{
+  position:fixed;top:0;inset-inline:0;height:3px;z-index:90;background:transparent;pointer-events:none;
+}
+.scroll-prog i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--a),var(--b),var(--a));
+  box-shadow:0 0 12px var(--a);
+  transition:width .08s linear;
+}
+
+/* ---------- Helper Containers & Typography ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;position:relative}
+.en{font-family:var(--font-disp);letter-spacing:.05em}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;unicode-bidi:embed}
+
+/* ---------- Fluffy SVG Fur Trim (ONLY visible on winter/snowfox themes!) ---------- */
+.fur-cap{
+  display:none;
+  position:absolute;
+  left:-6px;right:-6px;top:-14px;height:28px;
+  pointer-events:none;z-index:6;
+  background-repeat:repeat-x;
+  background-size:180px 28px;
+  filter:drop-shadow(0 5px 7px var(--fur-trim-shadow));
+}
+.fur-cap.nav-fur{
+  top:auto;bottom:-22px;height:24px;left:0;right:0;
+  background-size:200px 24px;opacity:.96;
+}
+.fur-cap.soft{height:22px;top:-11px;background-size:150px 22px;opacity:.94}
+html[data-theme="winter"] .fur-cap,
+html[data-theme="snowfox"] .fur-cap{display:block}
+html[data-theme="winter"][data-fur="light"] .fur-cap,
+html[data-theme="snowfox"][data-fur="light"] .fur-cap{opacity:.55;transform:scaleY(.72);transform-origin:top}
+html[data-theme="winter"][data-fur="blizzard"] .fur-cap,
+html[data-theme="snowfox"][data-fur="blizzard"] .fur-cap{transform:scaleY(1.22);transform-origin:top}
+
+/* Card inner plush fur texture overlay in winter themes */
+.plush{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  backdrop-filter:blur(18px) saturate(1.25);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);
+  box-shadow:var(--shadow),inset 0 1px 0 var(--frost-rim);
+  overflow:visible;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .28s ease;
+}
+.plush::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background-image:var(--fur-tile);
+  background-size:260px 260px;
+  opacity:0;
+  mix-blend-mode:soft-light;
+  transition:opacity .4s ease;
+  z-index:0;
+}
+html[data-theme="winter"] .plush::before{opacity:var(--fur-card-opacity);mix-blend-mode:screen}
+html[data-theme="snowfox"] .plush::before{opacity:calc(var(--fur-card-opacity) * 1.15);mix-blend-mode:multiply}
+.plush > *:not(.fur-cap):not(.glare){position:relative;z-index:1}
+
+/* Dynamic 3D tilt glare overlay */
+.glare{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(300px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 60%);
+  opacity:0;transition:opacity .25s ease;
+}
+.tilt-card:hover .glare{opacity:1}
+.tilt-card:hover{border-color:var(--line-hot)}
+
+/* ---------- Navbar ---------- */
+nav.top{
+  position:sticky;top:0;z-index:50;
+  background:var(--nav-bg);
+  backdrop-filter:blur(22px) saturate(1.3);
+  -webkit-backdrop-filter:blur(22px) saturate(1.3);
+  border-bottom:1px solid var(--line);
+}
+nav.top .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  height:70px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;white-space:nowrap;flex-shrink:0;
+}
+.brand-gem{
+  width:15px;height:15px;border-radius:4px;transform:rotate(45deg);
+  background:linear-gradient(135deg,var(--a),var(--b));
+  box-shadow:0 0 18px var(--a);
+  flex-shrink:0;
+}
+.nav-links{
+  display:flex;align-items:center;gap:20px;list-style:none;
+  font-size:14px;font-weight:700;color:var(--mut);
+}
+.nav-links a{transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-ctl{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:14px;
+  font-weight:800;font-size:15px;line-height:1.2;
+  border:1px solid var(--line);
+  background:var(--glass);color:var(--ink);
+  cursor:pointer;white-space:nowrap;
+  backdrop-filter:blur(10px);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,border-color .2s ease,background .2s ease;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--line-hot)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.p{
+  background:linear-gradient(135deg,var(--a),var(--d) 55%,var(--b));
+  color:var(--btn-ink);border:0;
+  box-shadow:0 12px 32px -12px var(--a),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn.p:hover{box-shadow:0 16px 40px -10px var(--a)}
+.btn.s{padding:8px 14px;font-size:13px;border-radius:11px}
+.btn.icon-btn{padding:8px 11px;min-width:38px;height:38px}
+.btn.ghost{background:transparent}
+
+/* Mobile menu button */
+.menu-btn{display:none}
+.mob-drawer{
+  display:none;position:fixed;inset:0;z-index:80;background:rgba(4,8,16,.65);
+  backdrop-filter:blur(8px);padding:18px;
+}
+.mob-drawer.open{display:flex;justify-content:flex-end}
+.mob-panel{
+  width:min(320px,92%);background:var(--card-strong);border:1px solid var(--line);
+  border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:var(--shadow);height:fit-content;max-height:92vh;overflow:auto;
+}
+.mob-panel a.mob-link{
+  padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  font-weight:700;display:flex;justify-content:space-between;align-items:center;
+}
+.mob-panel a.mob-link:hover{border-color:var(--line-hot);background:var(--glass)}
+
+/* ---------- Theme Studio Popover ---------- */
+.studio-wrap{position:relative}
+.studio-pop{
+  position:absolute;top:calc(100% + 14px);inset-inline-end:0;
+  width:310px;max-width:calc(100vw - 28px);
+  padding:18px;border-radius:20px;
+  background:var(--card-strong);
+  border:1px solid var(--line-hot);
+  box-shadow:var(--shadow),inset 0 1px 0 var(--frost-rim);
+  backdrop-filter:blur(24px);
+  display:none;z-index:75;
+}
+.studio-pop.open{display:block;animation:popIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.studio-title{font-size:13px;font-weight:800;color:var(--mut);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.th-opt{
+  display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;
+  border:1px solid var(--line);background:var(--glass);cursor:pointer;
+  font-size:12.5px;font-weight:700;text-align:start;
+  transition:all .2s ease;
+}
+.th-opt:hover{border-color:var(--line-hot);transform:translateY(-1px)}
+.th-opt.active{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 8px 20px -12px var(--a)}
+.th-sw{
+  width:22px;height:22px;border-radius:8px;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 2px rgba(255,255,255,.4);
+}
+.fx-row{display:flex;gap:6px;margin-top:6px}
+.fx-pill{
+  flex:1;padding:6px 8px;border-radius:10px;border:1px solid var(--line);
+  background:var(--glass);font-size:12px;font-weight:700;cursor:pointer;transition:.2s;
+}
+.fx-pill.active{background:var(--a);color:var(--btn-ink);border-color:var(--a)}
+
+/* ---------- Hero 3D Stage ---------- */
+.hero{
+  min-height:calc(100svh - 70px);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:12px 0 40px;position:relative;overflow:hidden;
+}
+.hero-stage{
+  position:relative;width:100%;height:252px;
+  display:grid;place-items:center;
+  perspective:1300px;
+  cursor:grab;user-select:none;touch-action:pan-y;
+}
+.hero-stage:active{cursor:grabbing}
+#hero3d{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;
+}
+.scene{
+  transform-style:preserve-3d;
+  transition:transform .14s ease-out;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  --s:58px;z-index:2;
+}
+.cube-row{display:flex;gap:11px;transform-style:preserve-3d;direction:ltr}
+.cube-row.dev .cube{--s:45px}
+.cube{
+  width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;
+  animation:cubeSway 7.5s ease-in-out infinite;
+  animation-delay:calc(var(--i) * -0.55s);
+  cursor:pointer;transition:filter .2s;
+}
+.cube:hover{filter:brightness(1.22)}
+.cube.spin{animation:cubeFlip .85s cubic-bezier(.22,1,.36,1) both}
+.cube b{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--font-disp);font-weight:900;font-size:calc(var(--s) * .48);
+  backface-visibility:hidden;border-radius:10px;
+  border:1.5px solid var(--cube-border);
+  background:linear-gradient(150deg,var(--cube-bg1),var(--cube-bg2) 72%);
+  color:var(--cube-text);
+  box-shadow:inset 0 1px 12px rgba(255,255,255,.28),0 0 24px -6px var(--cube-glow);
+  text-shadow:0 0 14px var(--cube-glow);
+}
+/* Thick snow-fur frosting cap on each 3D cube in Winter themes! */
+html[data-theme="winter"] .cube b:nth-child(4),
+html[data-theme="snowfox"] .cube b:nth-child(4){
+  background:linear-gradient(145deg,#ffffff,#d2e7fa 60%,#a8cbed);
+  border-color:#fff;
+  box-shadow:inset 0 0 12px #fff,0 0 16px rgba(220,242,255,.65);
+}
 .cube b:nth-child(1){transform:translateZ(calc(var(--s)/2))}
-.cube b:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2));color:var(--c);opacity:.55}
-.cube b:nth-child(3){transform:rotateY(-90deg) translateZ(calc(var(--s)/2));color:var(--g);opacity:.55}
-.cube b:nth-child(4){transform:rotateX(90deg) translateZ(calc(var(--s)/2));font-size:0;background:repeating-linear-gradient(90deg,rgba(34,230,255,.25) 0 2px,transparent 2px 10px)}
-.cube b:nth-child(5){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.row.dev .cube{--s:52px}
-.row.dev .cube b{border-color:rgba(243,197,107,.55)}
-@keyframes sway{0%,100%{transform:rotateY(-26deg) rotateX(8deg) translateY(0)}50%{transform:rotateY(26deg) rotateX(-6deg) translateY(-8px)}}
-.board{position:absolute;padding:12px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:14px;font-weight:700;box-shadow:0 20px 50px -20px #000;animation:fl 6s ease-in-out infinite}
-.board small{display:block;color:var(--mut);font-weight:400;font-size:12px}
-.b1{top:2%;right:4%;transform:translateZ(120px);color:var(--c)}
-.b2{bottom:8%;left:4%;transform:translateZ(90px);animation-delay:-2s;color:var(--g)}
-.b3{top:6%;left:8%;transform:translateZ(60px);animation-delay:-4s}
-@keyframes fl{50%{translate:0 -14px}}
-.hero-t{text-align:center;position:relative;z-index:2}
-.tag{display:inline-block;padding:6px 16px;border:1px solid var(--line);border-radius:99px;color:var(--c);font-size:14px;background:var(--glass)}
-h1{font-size:clamp(32px,5.4vw,66px);font-weight:900;line-height:1.25;margin:20px auto 16px;max-width:900px}
-h1 span{background:linear-gradient(100deg,var(--c),var(--v) 55%,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--mut);max-width:660px;margin:0 auto 28px;font-size:18px}
-.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.hero-in{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-/* sections */
-section{padding:90px 0}
-.h2{font-size:clamp(26px,3.6vw,42px);font-weight:900;line-height:1.3;margin-bottom:10px}
-.sub{color:var(--mut);max-width:600px;margin-bottom:44px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:var(--glass);margin-top:-30px;position:relative;z-index:3}
-.stats div{padding:22px;text-align:center;border-inline-start:1px solid var(--line)}
-.stats div:first-child{border:0}
-.stats b{display:block;font-size:30px;font-family:'Orbitron',sans-serif;color:var(--c)}
-.stats span{color:var(--mut);font-size:14px}
-.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{padding:28px 24px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);transition:border-color .25s,transform .25s}
-.card:hover{border-color:rgba(34,230,255,.5);transform:translateY(-4px)}
-.ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(124,92,255,.18);color:var(--c);margin-bottom:16px}
-.ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-size:19px;margin-bottom:6px}
-.card p{color:var(--mut);font-size:15px}
-.feat{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:28px;padding:40px;background:radial-gradient(600px 300px at 0 0,rgba(124,92,255,.2),transparent 70%),var(--bg2)}
-.feat ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:8px;color:#cfcae6}
-.feat li::before{content:"✓";color:var(--c);margin-inline-end:10px;font-weight:900}
-.chip{color:var(--g);font-weight:800;font-size:14px}
-.browser{border-radius:16px;border:1px solid var(--line);background:#0a0816;overflow:hidden;box-shadow:0 40px 80px -30px #000,0 0 60px -20px var(--v);direction:ltr}
-.bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
-.bar i{width:9px;height:9px;border-radius:50%;background:#2c2842}
-.scr{padding:16px;display:grid;gap:10px;min-height:230px;align-content:start}
-.ln{height:10px;border-radius:6px;background:rgba(255,255,255,.1)}
-.ln.a{background:linear-gradient(90deg,var(--v),var(--c));width:55%;height:16px}
-.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.bx i{height:62px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.bx i:first-child{background:linear-gradient(140deg,rgba(124,92,255,.5),rgba(34,230,255,.2))}
-.works{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
-.works .card{display:flex;flex-direction:column;gap:6px}
-.works .btn{margin-top:auto;align-self:flex-start}
-.mocks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.mk{border-radius:20px;border:1px solid var(--line);background:var(--bg2);overflow:hidden;display:flex;flex-direction:column}
-.mk .art{height:150px;position:relative;overflow:hidden;display:grid;place-items:center}
-.mk .art::after{content:"";position:absolute;inset:auto 14px 14px 14px;height:46px;border-radius:10px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
-.mk .art span{font-size:44px;position:relative;z-index:1;margin-top:-30px}
-.mk .in{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.mk h3{font-size:17px}.mk p{color:var(--mut);font-size:14px}
-.mk .row2{display:flex;gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
-.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.plan{padding:34px 28px;border-radius:24px;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:12px}
-.plan.hot{border-color:transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,linear-gradient(140deg,var(--v),var(--c),var(--g)) border-box;border:1.5px solid transparent;box-shadow:0 30px 80px -30px var(--v)}
-.price{font-family:'Orbitron',sans-serif;font-size:30px;font-weight:800}
-.price small{font-family:'Cairo';font-size:14px;color:var(--mut);font-weight:400;margin-inline-end:6px}
-.plan ul{list-style:none;padding:0;display:grid;gap:8px;color:#cfcae6;font-size:15px;margin-bottom:14px}
-.plan li::before{content:"✓";color:var(--c);margin-inline-end:10px;font-weight:900}
-.plan .btn{margin-top:auto;justify-content:center}
-.note{color:var(--mut);font-size:14px;margin-top:22px;text-align:center}
-.contact{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
-form{display:grid;gap:14px;padding:30px;border-radius:24px;border:1px solid var(--line);background:var(--glass)}
-label{font-size:14px;color:var(--mut);display:grid;gap:6px}
-input,select,textarea{font:inherit;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--c);border-color:transparent}
-select option{background:#14111f}
-.ph{font-family:'Orbitron',sans-serif;font-size:26px;direction:ltr;display:inline-block;color:var(--c);margin:8px 0 22px}
-footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--mut);font-size:14px}
-.fab{position:fixed;inset-inline-start:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px #25d366}
-.fab svg{width:28px;height:28px;fill:#04230f}
-dialog{border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--ink);padding:26px;max-width:560px;width:calc(100% - 32px)}
-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
-dialog[open]{animation:rise .35s both}
-@media(max-width:960px){nav ul{display:none}.svc,.mocks{grid-template-columns:repeat(2,1fr)}.feat,.contact{grid-template-columns:1fr}.pr,.works{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:560px){.svc,.mocks{grid-template-columns:1fr}.scene{--s:40px}.row{gap:7px}.row.dev .cube{--s:34px}.stage{height:270px}.board{display:none}.feat{padding:24px}section{padding:64px 0}}
-.ctl{display:flex;gap:8px;align-items:center}
-.scene{position:relative;z-index:1}
-.scene .row{gap:14px}
-.scene .row .cube b{border:1px solid rgba(243,197,107,.55);border-radius:4px;background:linear-gradient(150deg,#2b2070,#0b0820 70%);color:#fff;text-shadow:none;font-weight:800;box-shadow:inset 0 0 20px rgba(124,92,255,.45),0 0 18px -6px rgba(243,197,107,.5)}
-.scene .row .cube b:nth-child(2),.scene .row .cube b:nth-child(3){color:#f3c56b;opacity:.45}
-.scene .row .cube b:nth-child(4){background:linear-gradient(90deg,rgba(243,197,107,.35),rgba(124,92,255,.3))}
-.bub{position:absolute;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.6),rgba(34,230,255,.14) 45%,rgba(124,92,255,.1));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 0 10px rgba(255,255,255,.15),0 0 20px -8px var(--c);animation:bub var(--d) ease-in-out infinite}
-@keyframes bub{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-26px)}}
-.feat ul,.plan ul{color:var(--ink)}
-html[lang=en] body{font-family:'Poppins','Cairo',system-ui,sans-serif;line-height:1.7}
-html[data-theme=light]{--bg:#f5f3fb;--bg2:#fff;--ink:#14102a;--mut:#5a5575;--line:rgba(20,16,42,.13);--glass:rgba(255,255,255,.78);--c:#0a86a8;--g:#a97719;color-scheme:light}
-html[data-theme=light] nav{background:rgba(245,243,251,.82)}
-html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:#fff}
-html[data-theme=light] select option{background:#fff}
-html[data-theme=light] .bub{border-color:rgba(124,92,255,.35);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95),rgba(124,92,255,.14) 50%,rgba(34,230,255,.12))}
-html[data-theme=light] .board{box-shadow:0 20px 50px -24px rgba(60,40,140,.4)}
-dialog li{color:var(--ink)!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.cube b:nth-child(2){transform:rotateY(90deg) translateZ(calc(var(--s)/2));opacity:.78;font-size:0;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 38%,var(--cube-bg1)),var(--cube-bg2))}
+.cube b:nth-child(3){transform:rotateY(-90deg) translateZ(calc(var(--s)/2));opacity:.78;font-size:0;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 28%,var(--cube-bg1)),var(--cube-bg2))}
+.cube b:nth-child(4){transform:rotateX(90deg) translateZ(calc(var(--s)/2));font-size:0}
+.cube b:nth-child(5){transform:rotateY(180deg) translateZ(calc(var(--s)/2));opacity:.92}
+.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2));font-size:0;opacity:.65}
+@keyframes cubeSway{
+  0%,100%{transform:rotateY(-22deg) rotateX(9deg) translateY(0)}
+  50%{transform:rotateY(22deg) rotateX(-7deg) translateY(-9px)}
+}
+@keyframes cubeFlip{
+  0%{transform:rotateX(0) rotateY(0) scale(1)}
+  50%{transform:rotateX(180deg) rotateY(180deg) scale(1.18)}
+  100%{transform:rotateX(360deg) rotateY(360deg) scale(1)}
+}
+
+/* Floating 3D Parallax Badges around stage */
+.float-badge{
+  position:absolute;z-index:3;padding:12px 16px;border-radius:16px;
+  background:var(--card-strong);border:1px solid var(--line);
+  backdrop-filter:blur(16px);box-shadow:var(--shadow),inset 0 1px 0 var(--frost-rim);
+  font-size:13px;font-weight:800;display:flex;align-items:center;gap:10px;
+  animation:floatY 6s ease-in-out infinite;pointer-events:none;
+}
+.float-badge small{display:block;font-weight:500;color:var(--mut);font-size:11.5px}
+.fb-ico{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;
+  background:color-mix(in srgb,var(--a) 18%,transparent);border:1px solid var(--line);
+}
+.fb1{top:6%;inset-inline-end:2%;color:var(--a)}
+.fb2{bottom:8%;inset-inline-start:2%;animation-delay:-2s;color:var(--b)}
+.fb3{top:8%;inset-inline-start:3%;animation-delay:-3.8s}
+.fb4{bottom:10%;inset-inline-end:4%;animation-delay:-1.2s}
+@keyframes floatY{50%{transform:translateY(-12px)}}
+
+.hero-copy{
+  text-align:center;max-width:860px;margin:0 auto;position:relative;z-index:4;
+  padding:12px 24px 16px;border-radius:28px;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--bg) 76%,transparent) 25%,transparent 78%);
+}
+html[data-theme="snowfox"] .hero-copy{
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.86) 35%,transparent 82%);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 15px;
+  border-radius:99px;border:1px solid var(--line);background:var(--card-strong);
+  font-size:12.5px;font-weight:700;color:var(--a);backdrop-filter:blur(14px);
+}
+.hero h1{
+  font-size:clamp(26px,4.1vw,49px);font-weight:900;line-height:1.18;
+  margin:10px auto 9px;letter-spacing:-.01em;
+  text-shadow:0 4px 24px color-mix(in srgb,var(--bg) 80%,transparent);
+}
+html[data-theme="snowfox"] .hero h1,
+html[data-theme="pearl"] .hero h1{text-shadow:0 2px 14px rgba(255,255,255,.9)}
+.hero h1 .hl{color:var(--a)}
+.hero .lead{
+  font-size:clamp(14.5px,1.7vw,17px);color:var(--ink);opacity:.9;
+  max-width:650px;margin:0 auto 16px;
+  text-shadow:0 2px 12px color-mix(in srgb,var(--bg) 90%,transparent);
+}
+html[data-theme="snowfox"] .hero .lead,
+html[data-theme="pearl"] .hero .lead{color:var(--mut);text-shadow:0 1px 8px rgba(255,255,255,.95)}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-hint{
+  display:inline-block;margin-top:14px;padding:5px 14px;border-radius:99px;
+  font-size:12.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  backdrop-filter:blur(10px);
+}
+
+/* ---------- Quick Theme Switcher Strip in Hero ---------- */
+.quick-themes{
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px;
+}
+.qt-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;
+  font-size:12.5px;font-weight:800;border:1px solid var(--line);
+  background:var(--card-strong);color:var(--ink);cursor:pointer;backdrop-filter:blur(12px);
+  transition:.2s;
+}
+.qt-btn:hover{border-color:var(--line-hot);transform:translateY(-2px)}
+.qt-btn.active{background:var(--a);color:#061322;border-color:var(--a);box-shadow:0 8px 24px -10px var(--a)}
+html[data-theme="snowfox"] .qt-btn.active,
+html[data-theme="pearl"] .qt-btn.active{color:#ffffff}
+
+/* ---------- Sections ---------- */
+section{padding:84px 0;position:relative}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  margin-bottom:34px;padding:18px 22px;border-radius:20px;
+  background:color-mix(in srgb,var(--bg) 52%,transparent);
+  border:1px solid color-mix(in srgb,var(--line) 65%,transparent);
+  backdrop-filter:blur(12px);
+}
+html[data-theme="snowfox"] .sec-head{background:rgba(255,255,255,.68)}
+.kicker{font-size:13px;font-weight:800;color:var(--b);margin-bottom:6px;display:inline-block}
+.h2{font-size:clamp(25px,3.4vw,40px);font-weight:900;line-height:1.25}
+.sub{color:var(--mut);max-width:640px;margin-top:6px;font-size:15.5px}
+
+/* ---------- Stats Bar ---------- */
+.stats-strip{
+  margin-top:-36px;display:grid;grid-template-columns:repeat(5,1fr);
+  padding:8px;gap:0;
+}
+.stat-item{
+  padding:22px 14px;text-align:center;
+  border-inline-start:1px solid var(--line);
+}
+.stat-item:first-child{border-inline-start:0}
+.stat-item b{
+  display:block;font-family:var(--font-disp);font-size:clamp(22px,2.8vw,31px);
+  color:var(--a);line-height:1.2;margin-bottom:4px;
+}
+.stat-item span{font-size:13px;color:var(--mut);font-weight:600}
+
+/* ---------- About & Process ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:stretch}
+.about-card{padding:32px}
+.about-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.meta-box{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--glass)}
+.meta-box small{display:block;font-size:12px;color:var(--mut)}
+.meta-box strong{font-size:15px}
+.steps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.step-card{padding:22px;display:flex;flex-direction:column;gap:8px}
+.step-num{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  font-family:var(--font-disp);font-weight:900;font-size:15px;
+  background:linear-gradient(135deg,var(--a),var(--b));color:var(--btn-ink);
+}
+
+/* ---------- Services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc-card{padding:28px 22px;display:flex;flex-direction:column;gap:10px}
+.svc-ico{
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a);
+  border:1px solid var(--line);
+}
+.svc-ico svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc-card h3{font-size:18px;font-weight:800}
+.svc-card p{color:var(--mut);font-size:14.5px;flex:1}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip-sm{
+  font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;
+  border:1px solid var(--line);background:var(--glass);color:var(--mut);
+}
+
+/* ---------- 3D Interactive Skills Sphere ---------- */
+.skills-layout{display:grid;grid-template-columns:1.1fr .95fr;gap:28px;align-items:center}
+.sphere-box{
+  padding:16px;position:relative;min-height:410px;
+  display:grid;place-items:center;overflow:hidden;
+}
+#skillsCanvas{width:100%;height:390px;cursor:grab;touch-action:none}
+#skillsCanvas:active{cursor:grabbing}
+.sphere-tip{
+  position:absolute;bottom:14px;inset-inline:0;text-align:center;
+  font-size:12px;color:var(--mut);pointer-events:none;
+}
+.skill-detail{padding:28px;display:flex;flex-direction:column;gap:16px}
+.skill-bar-row{display:grid;gap:6px}
+.skill-bar-head{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+.skill-track{height:8px;border-radius:99px;background:var(--glass);border:1px solid var(--line);overflow:hidden}
+.skill-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--a),var(--b));
+  transition:width .7s cubic-bezier(.2,.8,.2,1);
+}
+.skill-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab-btn{
+  padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700;
+  border:1px solid var(--line);background:var(--glass);cursor:pointer;transition:.2s;
+}
+.tab-btn.active{background:var(--a);color:var(--btn-ink);border-color:var(--a)}
+
+/* ---------- Portfolio Showcase ---------- */
+.feat-card{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:38px;align-items:center;
+  padding:40px;margin-bottom:24px;
+}
+.feat-list{list-style:none;display:grid;gap:9px;margin:18px 0 26px}
+.feat-list li{display:flex;align-items:center;gap:10px;font-size:15px}
+.feat-list li::before{
+  content:"✓";width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:900;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a);flex-shrink:0;
+}
+
+/* 3D Multi-device Mockup */
+.device-stage{perspective:1200px;position:relative;padding:12px 14px 58px}
+.browser3d{
+  border-radius:18px;border:1px solid var(--line-hot);background:#0c1424;color:#eef5ff;
+  overflow:hidden;box-shadow:0 34px 70px -24px rgba(0,0,0,.78);
+  transform:rotateY(-8deg) rotateX(5deg);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  direction:ltr;
+}
+.device-stage:hover .browser3d{transform:rotateY(0) rotateX(0)}
+.b-bar{
+  display:flex;align-items:center;gap:7px;padding:10px 14px;
+  background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.1);
+}
+.b-dot{width:9px;height:9px;border-radius:50%}
+.b-dot:nth-child(1){background:#ff5f56}.b-dot:nth-child(2){background:#ffbd2e}.b-dot:nth-child(3){background:#27c93f}
+.b-url{
+  margin-left:8px;padding:3px 10px;border-radius:6px;background:rgba(0,0,0,.35);
+  font-size:11px;color:#b2c7e0;font-family:ui-monospace,monospace;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.b-body{padding:16px 16px 26px;display:grid;gap:12px}
+.b-hero-row{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:10px;
+}
+.b-panel{
+  border-radius:12px;padding:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+}
+.b-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.b-kpi{
+  padding:10px;border-radius:10px;background:linear-gradient(140deg,rgba(147,213,255,.22),rgba(245,200,121,.10));
+  border:1px solid rgba(255,255,255,.12);text-align:center;
+}
+.b-kpi strong{display:block;font-size:16px;color:#fff;font-family:var(--font-disp)}
+.b-kpi small{font-size:10px;color:#c2d7ef}
+.b-bars{display:flex;align-items:flex-end;gap:6px;height:56px;margin-top:8px}
+.b-bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--a),var(--d))}
+.phone3d{
+  position:absolute;bottom:-6px;inset-inline-start:-14px;width:118px;
+  border-radius:20px;border:2px solid var(--line-hot);background:#0a1322;color:#fff;
+  padding:10px 8px;box-shadow:0 24px 45px -16px rgba(0,0,0,.92);direction:rtl;
+  transform:translateZ(40px) rotate(4deg);z-index:4;
+}
+.phone3d-notch{width:34px;height:4px;border-radius:9px;background:rgba(255,255,255,.25);margin:0 auto 8px}
+.qr-mini{
+  width:42px;height:42px;margin:6px auto;border-radius:6px;background:#fff;padding:4px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.5px;
+}
+.qr-mini i{background:#0b1729;border-radius:1px}
+.qr-mini i:nth-child(3n){background:transparent}
+
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work-card{padding:26px;display:flex;flex-direction:column;gap:10px}
+.work-art{
+  height:140px;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;
+  border:1px solid var(--line);margin-bottom:6px;
+}
+.work-card .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+
+/* ---------- Sample Blueprints (6) ---------- */
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mock-card{overflow:hidden;display:flex;flex-direction:column}
+.mock-art{
+  height:165px;border-radius:var(--radius) var(--radius) 0 0;position:relative;overflow:hidden;
+  display:grid;place-items:center;padding:14px;
+}
+.mock-badge{
+  position:absolute;top:12px;inset-inline-start:12px;
+  padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800;
+  background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);
+}
+.mock-price-pill{
+  position:absolute;bottom:12px;inset-inline-end:12px;
+  padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800;
+  background:rgba(255,255,255,.88);color:#0b1526;
+}
+.mock-emoji{font-size:54px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));transform:translateY(-6px)}
+.mock-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mock-body h3{font-size:18px;font-weight:800}
+.mock-body p{color:var(--mut);font-size:14px}
+.mock-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+
+/* ---------- Project Cost Estimator ---------- */
+.est-wrap{display:grid;grid-template-columns:1.25fr .85fr;gap:24px;align-items:start}
+.est-panel{padding:30px;display:grid;gap:22px}
+.est-types{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.est-type{
+  padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:var(--glass);
+  text-align:center;cursor:pointer;font-size:12.5px;font-weight:800;transition:.2s;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.est-type span.em{font-size:22px}
+.est-type.active{border-color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent);box-shadow:0 0 0 1px var(--a)}
+.est-slider-head{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px}
+input[type="range"]{width:100%;accent-color:var(--a);cursor:pointer}
+.est-addons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.addon-chk{
+  display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--glass);cursor:pointer;font-size:13.5px;font-weight:700;
+  transition:.2s;user-select:none;
+}
+.addon-chk input{accent-color:var(--a);width:17px;height:17px;flex-shrink:0}
+.addon-chk:has(input:checked){border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent)}
+.est-result{
+  padding:30px;display:flex;flex-direction:column;gap:16px;position:sticky;top:92px;
+  border-color:var(--line-hot);
+}
+.est-price{
+  font-family:var(--font-disp);font-size:clamp(26px,3.2vw,36px);font-weight:900;color:var(--a);line-height:1.2;
+}
+.est-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.est-meta div{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--glass)}
+.est-meta small{display:block;font-size:12px;color:var(--mut)}
+.est-meta strong{font-size:14.5px}
+
+/* ---------- Pricing ---------- */
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan-card{padding:34px 28px;display:flex;flex-direction:column;gap:14px}
+.plan-card.hot{border:1.5px solid var(--a);box-shadow:var(--shadow),0 0 42px -18px var(--a)}
+.plan-badge{
+  align-self:flex-start;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:800;
+  background:linear-gradient(135deg,var(--a),var(--b));color:var(--btn-ink);
+}
+.plan-price{font-family:var(--font-disp);font-size:28px;font-weight:900;color:var(--ink)}
+.plan-price small{font-family:var(--font-ar);font-size:14px;font-weight:600;color:var(--mut)}
+.plan-list{list-style:none;display:grid;gap:9px;margin:6px 0 14px;font-size:14.5px}
+.plan-list li{display:flex;gap:8px;align-items:flex-start}
+.plan-list li::before{content:"✓";color:var(--a);font-weight:900;flex-shrink:0}
+.plan-card .btn{margin-top:auto}
+
+.compare-wrap{overflow-x:auto;display:none}
+.compare-wrap.show{display:block}
+.cmp-table{width:100%;border-collapse:collapse;min-width:580px;font-size:14px}
+.cmp-table th,.cmp-table td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}
+.cmp-table th:first-child,.cmp-table td:first-child{text-align:start;font-weight:700}
+.cmp-table thead th{color:var(--a);font-size:15px}
+.yes{color:#4ade80;font-weight:900}.no{color:var(--mut);opacity:.55}
+
+/* ---------- FAQ ---------- */
+.faq-list{display:grid;gap:12px;max-width:900px;margin:0 auto}
+.faq-item{overflow:hidden}
+.faq-q{
+  width:100%;text-align:start;padding:20px 24px;background:transparent;border:0;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-size:16px;font-weight:800;cursor:pointer;color:var(--ink);
+}
+.faq-plus{
+  width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--glass);
+  display:grid;place-items:center;font-size:18px;flex-shrink:0;transition:transform .25s ease;
+}
+.faq-item.open .faq-plus{transform:rotate(45deg);border-color:var(--a);color:var(--a)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .32s ease,padding .32s ease;
+  padding:0 24px;color:var(--mut);font-size:15px;
+}
+.faq-item.open .faq-a{max-height:260px;padding:0 24px 20px}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:.95fr 1.15fr;gap:28px;align-items:start}
+.contact-info{padding:32px;display:flex;flex-direction:column;gap:18px}
+.phone-box{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border-radius:16px;border:1px solid var(--line-hot);background:var(--glass);
+}
+.phone-num{font-family:var(--font-disp);font-size:clamp(19px,2.4vw,24px);direction:ltr;color:var(--a);font-weight:800}
+.contact-cards{display:grid;gap:10px}
+.c-mini{
+  padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--glass);
+  display:flex;align-items:center;gap:12px;font-size:14px;
+}
+form.contact-form{padding:32px;display:grid;gap:14px}
+.form-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label.fld{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--mut)}
+input.inp,select.inp,textarea.inp{
+  padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(0,0,0,.22);color:var(--ink);font-weight:500;width:100%;
+  transition:border-color .2s;
+}
+html[data-theme="snowfox"] input.inp,
+html[data-theme="snowfox"] select.inp,
+html[data-theme="snowfox"] textarea.inp,
+html[data-theme="pearl"] input.inp,
+html[data-theme="pearl"] select.inp,
+html[data-theme="pearl"] textarea.inp{background:rgba(255,255,255,.85)}
+input.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--a);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+select.inp option{background:var(--bg2);color:var(--ink)}
+
+/* ---------- Footer ---------- */
+footer{
+  border-top:1px solid var(--line);padding:42px 0 36px;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);
+}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}
+.foot-links a:hover{color:var(--ink)}
+
+/* ---------- Floating Actions & Toast ---------- */
+.fab-stack{
+  position:fixed;inset-inline-start:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:10px;z-index:45;
+}
+.fab{
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:#25d366;color:#052912;border:0;cursor:pointer;
+  box-shadow:0 12px 30px -6px rgba(37,211,102,.75);
+  transition:transform .2s ease;
+}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:27px;height:27px;fill:currentColor}
+.fab.sec{
+  width:46px;height:46px;background:var(--card-strong);color:var(--ink);
+  border:1px solid var(--line-hot);box-shadow:var(--shadow);font-size:18px;
+}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);
+  padding:12px 22px;border-radius:99px;background:var(--card-strong);
+  border:1px solid var(--a);color:var(--ink);font-weight:800;font-size:14px;
+  box-shadow:var(--shadow);backdrop-filter:blur(16px);z-index:120;
+  opacity:0;transition:all .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Modal Dialog ---------- */
+dialog{
+  margin:auto;padding:28px;border-radius:24px;
+  border:1px solid var(--line-hot);background:var(--card-strong);color:var(--ink);
+  max-width:650px;width:calc(100% - 28px);box-shadow:0 40px 100px -20px #000;
+  backdrop-filter:blur(26px);
+}
+dialog::backdrop{background:rgba(3,6,14,.72);backdrop-filter:blur(6px)}
+dialog[open]{animation:popIn .26s cubic-bezier(.2,.8,.2,1)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.dlg-mock{
+  border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0c1424;color:#f3f7ff;
+  margin-bottom:18px;direction:ltr;
+}
+.dlg-mock-body{padding:16px;direction:rtl}
+html[lang="en"] .dlg-mock-body{direction:ltr}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mini-tile{
+  border-radius:12px;padding:12px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);font-size:12px;
+}
+.mini-tile strong{display:block;font-size:13px;margin-bottom:2px}
+.share-box{
+  display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--glass);margin:12px 0;
+}
+.share-box input{background:transparent;border:0;width:100%;font-size:13px;direction:ltr;color:var(--ink);outline:none}
+
+/* ---------- Scroll Reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1060px){
+  .svc-grid,.mock-grid,.works-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-strip{grid-template-columns:repeat(3,1fr)}
+  .stat-item:nth-child(4){border-inline-start:0}
+  .stat-item:nth-child(n+4){border-top:1px solid var(--line)}
+  .est-types{grid-template-columns:repeat(3,1fr)}
+  .fb4{display:none}
+}
+@media(max-width:900px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex}
+  .about-grid,.skills-layout,.feat-card,.est-wrap,.pr-grid,.contact-grid{grid-template-columns:1fr}
+  .est-result{position:static}
+  .phone3d{display:none}
+  .float-badge{display:none}
+}
+@media(max-width:600px){
+  section{padding:60px 0}
+  .svc-grid,.mock-grid,.works-grid,.steps-grid,.est-addons,.form-2,.about-meta{grid-template-columns:1fr}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .stat-item{border-inline-start:0;border-top:1px solid var(--line)}
+  .stat-item:nth-child(-n+2){border-top:0}
+  .stat-item:nth-child(2n){border-inline-start:1px solid var(--line)}
+  .stat-item:last-child{grid-column:1 / -1}
+  .est-types{grid-template-columns:repeat(2,1fr)}
+  .hero-stage{height:270px}
+  .scene{--s:40px}
+  .cube-row{gap:7px}
+  .cube-row.dev .cube{--s:34px}
+  .feat-card,.about-card,.est-panel,.est-result,.contact-info,form.contact-form,.plan-card{padding:22px}
+  .mini-grid{grid-template-columns:repeat(2,1fr)}
+  .b-hero-row{grid-template-columns:1fr}
+  .nav-cta-text{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
- <a class="logo en" href="#top"><i></i>MARWAN DEV</a>
- <ul><li><a href="#services">الخدمات</a></li><li><a href="#work">أعمالي</a></li><li><a href="#mock">نماذج</a></li><li><a href="#pricing">الباقات</a></li><li><a href="#contact">تواصل</a></li></ul>
- <div class="ctl"><button class="btn s" id="th" aria-label="Theme">☀</button><button class="btn s" id="lg">EN</button><a class="btn p s" href="#contact">اطلب مشروعك</a></div>
-</div></nav>
 
-<header class="hero" id="top"><div class="grid-bg"></div>
-<div class="wrap" style="width:100%">
- <div class="stage" aria-label="MARWAN DEV">
-  <div class="scene" id="scene">
-   <div class="row" id="r1"></div>
-   <div class="row dev" id="r2"></div>
-   <div class="board b1">منصات تعليمية<small>امتحانات · شهادات QR</small></div>
-   <div class="board b2">متاجر + واتساب<small>طلب مباشر</small></div>
-   <div class="board b3">لوحات تحكم<small>إدارة كاملة</small></div>
+<!-- Full-Page Procedural Thick Fur & Atmosphere Layers -->
+<div id="furBg" aria-hidden="true"></div>
+<div id="furVignette" aria-hidden="true"></div>
+<div id="furSheen" aria-hidden="true"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div class="scroll-prog" aria-hidden="true"><i id="progBar"></i></div>
+
+<!-- Top Navigation -->
+<nav class="top" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand en" href="#top"><i class="brand-gem"></i>MARWAN DEV</a>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about">نبذة عني</a></li>
+      <li><a href="#services" data-i18n="nav_services">الخدمات</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">المهارات 3D</a></li>
+      <li><a href="#work" data-i18n="nav_work">أعمالي</a></li>
+      <li><a href="#samples" data-i18n="nav_samples">نماذج</a></li>
+      <li><a href="#estimator" data-i18n="nav_est">حاسبة التكلفة</a></li>
+      <li><a href="#pricing" data-i18n="nav_pricing">الباقات</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">تواصل</a></li>
+    </ul>
+    <div class="nav-ctl">
+      <div class="studio-wrap">
+        <button class="btn s" id="studioBtn" aria-expanded="false" aria-controls="studioPop" title="Themes & 3D FX">
+          <span>❄️</span><span class="nav-cta-text" data-i18n="nav_themes">السمات</span>
+        </button>
+        <div class="studio-pop" id="studioPop" role="dialog" aria-label="Theme Studio">
+          <div class="studio-title">
+            <span data-i18n="st_title">استوديو السمات والفرو</span>
+            <button class="btn s ghost" id="closeStudio" style="padding:2px 8px">✕</button>
+          </div>
+          <div class="theme-grid" id="themeGrid"></div>
+          <div class="studio-title" style="margin-bottom:4px">
+            <span data-i18n="st_fur">كثافة الفرو والثلوج</span>
+          </div>
+          <div class="fx-row" id="furRow">
+            <button class="fx-pill" data-fur="light" data-i18n="fur_l">خفيف</button>
+            <button class="fx-pill active" data-fur="thick" data-i18n="fur_m">كثيف</button>
+            <button class="fx-pill" data-fur="blizzard" data-i18n="fur_h">كثيف جداً</button>
+          </div>
+          <div class="studio-title" style="margin:12px 0 4px">
+            <span data-i18n="st_audio">أجواء تفاعلية</span>
+          </div>
+          <div class="fx-row">
+            <button class="fx-pill" id="fxToggle" data-i18n="fx_on">المؤثرات: شغالة</button>
+            <button class="fx-pill" id="shareBtnTop" data-i18n="btn_share">مشاركة الرابط</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn s" id="langBtn">EN</button>
+      <a class="btn p s" href="#contact"><span data-i18n="nav_cta">اطلب مشروعك</span></a>
+      <button class="btn s icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
   </div>
- </div>
- <div class="hero-t hero-in">
-  <span class="tag">مروان أحمد حسن · مطور مواقع ومنصات</span>
-  <h1>مشروعك من الفكرة إلى الإطلاق <span>بمستوى عالمي</span></h1>
-  <p class="lead">أبني مواقع ومنصات وأنظمة ويب سريعة وعصرية للشركات والمحلات والمدرسين والسناتر التعليمية.</p>
-  <div class="ctas"><a class="btn p" href="#contact">اطلب مشروعك الآن</a><a class="btn" href="#work">استكشف أعمالي</a></div>
- </div>
-</div></header>
+  <div class="fur-cap nav-fur" aria-hidden="true"></div>
+</nav>
 
-<div class="wrap"><div class="stats">
- <div><b>3+</b><span>مشاريع منشورة</span></div><div><b>100%</b><span>متجاوب مع الموبايل</span></div><div><b>24/7</b><span>تواصل مباشر واتساب</span></div><div><b>0→1</b><span>من الصفر حتى الإطلاق</span></div>
-</div></div>
-
-<section id="services"><div class="wrap">
- <h2 class="h2">خدمات تبني نمو مشروعك</h2><p class="sub">كل خدمة تُسلَّم جاهزة للتشغيل، بتصميم يشبه براندك وأداء سريع.</p>
- <div class="svc">
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>مواقع الشركات والبراندات</h3><p>مواقع وصفحات تعريفية تعكس قوة علامتك وتحوّل الزائر إلى عميل.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 7h13l-1.5 8h-10zM6 7 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></div><h3>متاجر وكتالوجات</h3><p>عرض المنتجات والخصومات، طلب مباشر عبر واتساب، ولوحة تحكم لإدارتها.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.500 6-3v-4.500"/></svg></div><h3>منصات تعليمية</h3><p>محاضرات وامتحانات وحماية للمحتوى وتقارير درجات للمدرسين والسناتر.</p></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>تطبيقات ويب ولوحات تحكم</h3><p>صفحات هبوط وأنظمة تفاعلية ولوحات إدارة بتقارير واضحة.</p></div>
- </div>
-</div></section>
-
-<section id="work" style="padding-top:20px"><div class="wrap">
- <h2 class="h2">أعمال حقيقية، منشورة وتعمل الآن</h2><p class="sub">افتح أي مشروع وجرّبه بنفسك.</p>
- <div class="feat">
-  <div>
-   <span class="chip">المشروع الأبرز</span>
-   <h3 class="h2" style="font-size:30px;margin-top:6px">منصة سنتر العرب التعليمية</h3>
-   <p style="color:var(--mut)">منصة متكاملة تطويرًا وتشغيلًا بواسطة MARWAN DEV، تجمع الطالب والمدرس والسنتر في مكان واحد.</p>
-   <ul><li>سنتر افتراضي وبحث عن المدرسين</li><li>امتحانات إلكترونية وتقارير متابعة</li><li>تصدير الدرجات PDF و Excel</li><li>شهادات موثقة برمز QR</li></ul>
-   <a class="btn p" href="https://cane-studio-dev.github.io/monufia/" target="_blank" rel="noopener">افتح المنصة</a>
+<!-- Mobile Drawer -->
+<div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+  <div class="mob-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong class="en">MARWAN DEV</strong>
+      <button class="btn s" id="mobClose">✕</button>
+    </div>
+    <a class="mob-link" href="#about"><span data-i18n="nav_about">نبذة عني</span><span>←</span></a>
+    <a class="mob-link" href="#services"><span data-i18n="nav_services">الخدمات</span><span>←</span></a>
+    <a class="mob-link" href="#skills"><span data-i18n="nav_skills">المهارات 3D</span><span>←</span></a>
+    <a class="mob-link" href="#work"><span data-i18n="nav_work">أعمالي</span><span>←</span></a>
+    <a class="mob-link" href="#samples"><span data-i18n="nav_samples">نماذج</span><span>←</span></a>
+    <a class="mob-link" href="#estimator"><span data-i18n="nav_est">حاسبة التكلفة</span><span>←</span></a>
+    <a class="mob-link" href="#pricing"><span data-i18n="nav_pricing">الباقات</span><span>←</span></a>
+    <a class="mob-link" href="#faq"><span data-i18n="nav_faq">الأسئلة الشائعة</span><span>←</span></a>
+    <a class="mob-link" href="#contact"><span data-i18n="nav_contact">تواصل</span><span>←</span></a>
+    <button class="btn p" id="shareBtnMob" style="width:100%" data-i18n="btn_share">مشاركة الرابط</button>
   </div>
-  <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><div class="ln a"></div><div class="ln" style="width:80%"></div><div class="bx"><i></i><i></i><i></i></div><div class="ln" style="width:65%"></div><div class="ln" style="width:45%"></div></div></div>
- </div>
- <div class="works">
-  
-  <div class="card"><span class="chip">لعبة متصفح</span><h3>Space Dodger</h3><p>لعبة تفاعلية تعمل مباشرة في المتصفح.</p><a class="btn s" href="https://cane-studio-dev.github.io/space-dodger/" target="_blank" rel="noopener">العب الآن</a></div>
-  <div class="card"><span class="chip">بورتفوليو</span><h3>البورتفوليو السابق</h3><p>النسخة الأولى من معرض أعمالي الشخصي.</p><a class="btn s" href="https://cane-studio-dev.github.io/my-portfolio-/" target="_blank" rel="noopener">افتح الموقع</a></div>
- </div>
-</div></section>
+</div>
 
-<section id="mock" style="padding-top:20px"><div class="wrap">
- <h2 class="h2">نماذج جاهزة للتخصيص</h2><p class="sub">معاينات تصميم توضّح الشكل الذي يمكن تنفيذه لنشاطك.</p>
- <div class="mocks" id="mocks"></div>
-</div></section>
+<main id="top">
+  <!-- ================= HERO 3D STAGE ================= -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-stage" id="heroStage" aria-label="MARWAN DEV 3D Interactive Stage">
+        <canvas id="hero3d"></canvas>
+        <div class="scene" id="heroScene">
+          <div class="cube-row" id="row1"></div>
+          <div class="cube-row dev" id="row2"></div>
+        </div>
+        <div class="float-badge fb1">
+          <span class="fb-ico">🎓</span>
+          <div><span data-i18n="fb1_t">منصات تعليمية</span><small data-i18n="fb1_s">امتحانات · شهادات QR</small></div>
+        </div>
+        <div class="float-badge fb2">
+          <span class="fb-ico">🛍️</span>
+          <div><span data-i18n="fb2_t">متاجر + واتساب</span><small data-i18n="fb2_s">سلة وطلب مباشر</small></div>
+        </div>
+        <div class="float-badge fb3">
+          <span class="fb-ico">⚡</span>
+          <div><span data-i18n="fb3_t">أداء فائق 99%</span><small data-i18n="fb3_s">تحميل سريع و SEO</small></div>
+        </div>
+        <div class="float-badge fb4">
+          <span class="fb-ico">📊</span>
+          <div><span data-i18n="fb4_t">لوحات تحكم</span><small data-i18n="fb4_s">تقارير PDF و Excel</small></div>
+        </div>
+      </div>
 
-<section id="pricing" style="padding-top:20px"><div class="wrap">
- <h2 class="h2">باقات تناسب كل ميزانية</h2><p class="sub">أسعار واضحة من 1,000 إلى 15,000 جنيه مصري.</p>
- <div class="pr">
-  <div class="plan"><h3>باقة الانطلاقة</h3><div class="price"><small>من</small>1,000 <small>ج.م</small></div><ul><li>صفحة هبوط احترافية أو كتالوج سريع</li><li>متجاوب مع كل الشاشات</li><li>ربط مباشر بالواتساب</li></ul><a class="btn" data-plan="باقة الانطلاقة" href="#contact">اختر الباقة</a></div>
-  <div class="plan hot"><h3>باقة الأعمال والمتاجر</h3><div class="price"><small>من</small>3,000 – 6,000 <small>ج.م</small></div><ul><li>موقع متعدد الأقسام أو متجر/منصة</li><li>لوحة تحكم للمحتوى والمنتجات والعروض</li><li>تقارير أساسية</li></ul><a class="btn p" data-plan="باقة الأعمال والمتاجر" href="#contact">اختر الباقة</a></div>
-  <div class="plan"><h3>باقة المنصات والشركات</h3><div class="price"><small>من</small>7,000 – 15,000 <small>ج.م</small></div><ul><li>أنظمة ومنصات تعليمية أو تجارية متكاملة</li><li>لوحات تحكم وتقارير شاملة</li><li>تخصيص كامل حسب طلب الشركة</li></ul><a class="btn" data-plan="باقة المنصات والشركات" href="#contact">اختر الباقة</a></div>
- </div>
- <p class="note">تكلفة الدومين الخاص والاستضافة المدفوعة والخدمات الخارجية الإضافية تُحدد بشكل منفصل حسب اختيار العميل.</p>
-</div></section>
+      <div class="hero-copy">
+        <span class="eyebrow">✦ <span data-i18n="hero_tag">مروان أحمد حسن · مطور مواقع ومنصات وتجارب 3D</span></span>
+        <h1>
+          <span data-i18n="hero_h1a">مشروعك من الفكرة إلى الإطلاق</span>
+          <span class="hl" data-i18n="hero_h1b">بمستوى عالمي</span>
+        </h1>
+        <p class="lead" data-i18n="hero_lead">أبني مواقع شركات، متاجر إلكترونية، منصات تعليمية، وأنظمة ويب سريعة وتفاعلية ثلاثية الأبعاد للمحلات والشركات والمدرسين والسناتر التعليمية.</p>
+        <div class="ctas">
+          <a class="btn p" href="#estimator" data-i18n="hero_cta1">احسب تكلفة مشروعك</a>
+          <a class="btn" href="#work" data-i18n="hero_cta2">استكشف أعمالي</a>
+          <button class="btn" id="heroShareBtn">🔗 <span data-i18n="btn_share">مشاركة الرابط</span></button>
+        </div>
+        <div class="quick-themes" id="quickThemes" aria-label="Quick Theme Switcher"></div>
+        <p class="hero-hint" data-i18n="hero_hint">💡 حرّك الماوس أو اسحب الشكل 3D لتدويره — واضغط على أي مكعب ليلف 360°</p>
+      </div>
+    </div>
+  </header>
 
-<section id="contact" style="padding-top:20px"><div class="wrap contact">
- <div>
-  <h2 class="h2">احكِ لي عن فكرتك</h2><p class="sub" style="margin-bottom:6px">املأ النموذج وستصلني الرسالة جاهزة على واتساب.</p>
-  <a class="ph" href="tel:+201221599078">01221599078</a>
-  <div class="ctas" style="justify-content:flex-start"><a class="btn p" href="https://wa.me/201221599078" target="_blank" rel="noopener">واتساب مباشر</a><a class="btn" href="tel:+201221599078">اتصال هاتفي</a></div>
- </div>
- <form id="f">
-  <label>الاسم<input name="n" required autocomplete="name"></label>
-  <label>نوع المشروع<select name="t"><option>موقع شركة / براند</option><option>متجر إلكتروني / كتالوج</option><option>منصة تعليمية</option><option>تطبيق ويب / لوحة تحكم</option><option>صفحة هبوط</option></select></label>
-  <label>الميزانية التقريبية<select name="b"><option>1,000 – 3,000 ج.م</option><option>3,000 – 6,000 ج.م</option><option>7,000 – 15,000 ج.م</option><option>لم أحدد بعد</option></select></label>
-  <label>تفاصيل الفكرة<textarea name="d" rows="4" required></textarea></label>
-  <button class="btn p" type="submit" style="justify-content:center">أرسل على واتساب</button>
- </form>
-</div></section>
+  <!-- ================= STATS STRIP ================= -->
+  <div class="wrap reveal">
+    <div class="plush stats-strip">
+      <div class="fur-cap soft" aria-hidden="true"></div>
+      <div class="stat-item"><b data-count="3" data-suffix="+">3+</b><span data-i18n="st_1">مشاريع حية منشورة</span></div>
+      <div class="stat-item"><b data-count="6" data-suffix="">6</b><span data-i18n="st_2">سمات تفاعلية + فرو 3D</span></div>
+      <div class="stat-item"><b data-count="100" data-suffix="%">100%</b><span data-i18n="st_3">متجاوب موبايل وكمبيوتر</span></div>
+      <div class="stat-item"><b>24/7</b><span data-i18n="st_4">دعم وتواصل واتساب</span></div>
+      <div class="stat-item"><b><bdi dir="ltr">0→1</bdi></b><span data-i18n="st_5">من الصفر حتى الإطلاق</span></div>
+    </div>
+  </div>
 
-<footer><div class="wrap">جميع الحقوق محفوظة © <span class="en">MARWAN DEV</span> — تطوير وتصميم مروان أحمد حسن</div></footer>
+  <!-- ================= ABOUT & PROCESS ================= -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" data-i18n="ab_k">من أنا وطريقة العمل</span>
+          <h2 class="h2" data-i18n="ab_h">شريكك التقني لتنفيذ واجهات تلفت الانتباه وتُحقق مبيعات</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="plush tilt-card about-card reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div>
+          <div class="glare" aria-hidden="true"></div>
+          <h3 style="font-size:22px;font-weight:900;margin-bottom:10px" data-i18n="ab_title">مروان أحمد حسن — MARWAN DEV</h3>
+          <p style="color:var(--mut);font-size:15.5px" data-i18n="ab_p">مطور مواقع ومنصات ويب من مصر، أركز على تحويل فكرة مشروعك إلى منتج رقمي حقيقي يجمع بين السرعة، الأمان، التصميم الفاخر، وسهولة الاستخدام على الموبايل قبل الكمبيوتر.</p>
+          <div class="about-meta">
+            <div class="meta-box"><small data-i18n="ab_m1_l">الموقع</small><strong data-i18n="ab_m1_v">مصر (عمل عن بُعد للجميع)</strong></div>
+            <div class="meta-box"><small data-i18n="ab_m2_l">التخصص</small><strong data-i18n="ab_m2_v">منصات تعليمية ومتاجر 3D</strong></div>
+            <div class="meta-box"><small data-i18n="ab_m3_l">نطاق الأسعار</small><strong data-i18n="ab_m3_v">1,000 – 15,000 ج.م</strong></div>
+            <div class="meta-box"><small data-i18n="ab_m4_l">الحالة الآن</small><strong style="color:#4ade80" data-i18n="ab_m4_v">● متاح لمشاريع جديدة</strong></div>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="plush tilt-card step-card reveal"><div class="glare"></div><div class="step-num">01</div><h3 style="font-size:17px" data-i18n="p1_t">تحليل الفكرة</h3><p style="color:var(--mut);font-size:14px" data-i18n="p1_p">نفهم هدف مشروعك والجمهور والميزات المطلوبة ونحدد السعر والمدة بوضوح.</p></div>
+          <div class="plush tilt-card step-card reveal"><div class="glare"></div><div class="step-num">02</div><h3 style="font-size:17px" data-i18n="p2_t">التصميم والهوية</h3><p style="color:var(--mut);font-size:14px" data-i18n="p2_p">ننفذ واجهة مخصصة تشبه براندك بسمات جذابة وتجربة مستخدم سلسة.</p></div>
+          <div class="plush tilt-card step-card reveal"><div class="glare"></div><div class="step-num">03</div><h3 style="font-size:17px" data-i18n="p3_t">البرمجة والاختبار</h3><p style="color:var(--mut);font-size:14px" data-i18n="p3_p">كود نظيف وسريع، اختبار على كل الشاشات، وربط النماذج والواتساب.</p></div>
+          <div class="plush tilt-card step-card reveal"><div class="glare"></div><div class="step-num">04</div><h3 style="font-size:17px" data-i18n="p4_t">الإطلاق والمتابعة</h3><p style="color:var(--mut);font-size:14px" data-i18n="p4_p">نشر الموقع أونلاين وتسليمك الرابط جاهزاً مع دعم فني بعد التسليم.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<a class="fab" href="https://wa.me/201221599078" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-3.900-4.700-4.100-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.200c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.3.300c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.100.1.600-.1 1.200z"/></svg></a>
+  <!-- ================= SERVICES ================= -->
+  <section id="services" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" data-i18n="sv_k">ماذا أقدم لك</span>
+          <h2 class="h2" data-i18n="sv_h">خدمات تبني نمو مشروعك</h2>
+          <p class="sub" data-i18n="sv_s">كل خدمة تُسلَّم جاهزة للتشغيل، متوافقة مع الموبايل، وسريعة الأداء.</p>
+        </div>
+      </div>
+      <div class="svc-grid">
+        <div class="plush tilt-card svc-card reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div><div class="glare"></div>
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <h3 data-i18n="sv1_t">مواقع الشركات والبراندات</h3>
+          <p data-i18n="sv1_p">مواقع وصفحات تعريفية بتأثيرات 3D تعكس قوة علامتك وتحوّل الزائر إلى عميل.</p>
+          <div class="svc-tags"><span class="chip-sm">UI/UX</span><span class="chip-sm">SEO</span><span class="chip-sm">RTL/LTR</span></div>
+        </div>
+        <div class="plush tilt-card svc-card reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div><div class="glare"></div>
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M6 7h13l-1.5 8h-10zM6 7 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg></div>
+          <h3 data-i18n="sv2_t">متاجر وكتالوجات</h3>
+          <p data-i18n="sv2_p">عرض المنتجات، فلاتر ذكية، خصومات، سلة وطلب مباشر عبر واتساب، ولوحة تحكم.</p>
+          <div class="svc-tags"><span class="chip-sm" data-i18n="tag_cart">سلة طلبات</span><span class="chip-sm" data-i18n="tag_wa">واتساب</span><span class="chip-sm" data-i18n="tag_dash">لوحة تحكم</span></div>
+        </div>
+        <div class="plush tilt-card svc-card reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div><div class="glare"></div>
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></div>
+          <h3 data-i18n="sv3_t">منصات تعليمية</h3>
+          <p data-i18n="sv3_p">محاضرات، امتحانات إلكترونية، حماية للمحتوى، تقارير PDF/Excel، وشهادات QR.</p>
+          <div class="svc-tags"><span class="chip-sm">QR</span><span class="chip-sm">PDF/Excel</span><span class="chip-sm" data-i18n="tag_ex">امتحانات</span></div>
+        </div>
+        <div class="plush tilt-card svc-card reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div><div class="glare"></div>
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3 data-i18n="sv4_t">تطبيقات ويب ولوحات تحكم</h3>
+          <p data-i18n="sv4_p">صفحات هبوط تفاعلية، ألعاب متصفح، وأنظمة إدارة بتقارير وإحصائيات واضحة.</p>
+          <div class="svc-tags"><span class="chip-sm">3D Web</span><span class="chip-sm" data-i18n="tag_rep">تقارير</span><span class="chip-sm" data-i18n="tag_spd">سرعة</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<dialog id="dlg"><div id="dc"></div><div class="ctas" style="margin-top:20px;justify-content:flex-start"><a class="btn p" id="dreq" target="_blank" rel="noopener">اطلب موقع مشابه</a><button class="btn" onclick="dlg.close()">إغلاق</button></div></dialog>
+  <!-- ================= 3D INTERACTIVE SKILLS SPHERE ================= -->
+  <section id="skills" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" data-i18n="sk_k">تقنيات تفاعلية</span>
+          <h2 class="h2" data-i18n="sk_h">كرة المهارات ثلاثية الأبعاد</h2>
+          <p class="sub" data-i18n="sk_s">اسحب الكرة لتدويرها واضغط على أي مهارة لمعرفة استخدامها في مشروعك.</p>
+        </div>
+      </div>
+      <div class="skills-layout">
+        <div class="plush sphere-box reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div>
+          <canvas id="skillsCanvas" aria-label="Interactive 3D Skills Sphere"></canvas>
+          <div class="sphere-tip" data-i18n="sk_tip">🖱 اسحب للتدوير · اضغط على أي تقنية للتفاصيل</div>
+        </div>
+        <div class="plush skill-detail reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div>
+          <div class="skill-tabs" id="skillTabs">
+            <button class="tab-btn active" data-cat="all" data-i18n="cat_all">الكل</button>
+            <button class="tab-btn" data-cat="front" data-i18n="cat_front">الواجهات</button>
+            <button class="tab-btn" data-cat="sys" data-i18n="cat_sys">الأنظمة</button>
+            <button class="tab-btn" data-cat="perf" data-i18n="cat_perf">الأداء</button>
+          </div>
+          <div id="activeSkillBox" class="meta-box" style="border-color:var(--line-hot)">
+            <small data-i18n="sk_sel">المهارة المختارة</small>
+            <strong id="selSkillName" style="font-size:18px;color:var(--a)">JavaScript / 3D Canvas</strong>
+            <p id="selSkillDesc" style="color:var(--mut);font-size:14px;margin-top:4px" data-i18n="sk_def">بناء واجهات ديناميكية، مؤثرات 3D تفاعلية، حاسبات ذكية، وألعاب متصفح بسرعة عالية.</p>
+          </div>
+          <div id="skillBars" style="display:grid;gap:12px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PORTFOLIO WORK ================= -->
+  <section id="work" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" data-i18n="wk_k">مشاريع حقيقية</span>
+          <h2 class="h2" data-i18n="wk_h">أعمال منشورة وتعمل الآن</h2>
+          <p class="sub" data-i18n="wk_s">افتح أي مشروع وجرّبه بنفسك مباشرة على الويب.</p>
+        </div>
+        <div class="skill-tabs" id="workFilters">
+          <button class="tab-btn active" data-wf="all" data-i18n="wf_all">الكل</button>
+          <button class="tab-btn" data-wf="edtech" data-i18n="wf_ed">تعليمية</button>
+          <button class="tab-btn" data-wf="game" data-i18n="wf_gm">ألعاب</button>
+          <button class="tab-btn" data-wf="port" data-i18n="wf_pf">بورتفوليو</button>
+        </div>
+      </div>
+
+      <!-- Featured Project with 3D Multi-device Mockup -->
+      <article class="plush feat-card reveal" data-cat="edtech">
+        <div class="fur-cap" aria-hidden="true"></div>
+        <div>
+          <span class="plan-badge" data-i18n="wk_feat">المشروع الأبرز</span>
+          <h3 class="h2" style="font-size:clamp(24px,3vw,34px);margin-top:12px" data-i18n="m1_t">منصة سنتر العرب التعليمية</h3>
+          <p style="color:var(--mut);margin-top:8px" data-i18n="m1_p">منصة متكاملة تطويرًا وتشغيلًا بواسطة MARWAN DEV، تجمع الطالب والمدرس والسنتر التعليمي في بيئة واحدة سريعة ومنظمة.</p>
+          <ul class="feat-list">
+            <li data-i18n="m1_f1">سنتر افتراضي وبحث سريع عن المدرسين</li>
+            <li data-i18n="m1_f2">امتحانات إلكترونية وتقارير متابعة دقيقة</li>
+            <li data-i18n="m1_f3">تصدير الدرجات والتقارير PDF و Excel</li>
+            <li data-i18n="m1_f4">شهادات موثقة برمز QR فريد لكل طالب</li>
+          </ul>
+          <div class="ctas" style="justify-content:flex-start">
+            <a class="btn p" href="https://cane-studio-dev.github.io/monufia/" target="_blank" rel="noopener" data-i18n="m1_btn">افتح المنصة</a>
+            <a class="btn" href="#contact" data-plan="منصة تعليمية مماثلة لمنصة سنتر العرب" data-i18n="btn_sim">اطلب منصة مشابهة</a>
+          </div>
+        </div>
+        <div class="device-stage" aria-label="Interactive 3D Preview">
+          <div class="browser3d">
+            <div class="b-bar">
+              <i class="b-dot"></i><i class="b-dot"></i><i class="b-dot"></i>
+              <span class="b-url">cane-studio-dev.github.io/monufia/</span>
+            </div>
+            <div class="b-body">
+              <div class="b-kpis">
+                <div class="b-kpi"><strong>QR</strong><small data-i18n="mk_qr">شهادات موثقة</small></div>
+                <div class="b-kpi"><strong>PDF</strong><small data-i18n="mk_pdf">تصدير درجات</small></div>
+                <div class="b-kpi"><strong>24/7</strong><small data-i18n="mk_on">امتحانات أونلاين</small></div>
+              </div>
+              <div class="b-hero-row">
+                <div class="b-panel">
+                  <div style="font-size:12px;font-weight:800;color:var(--a);margin-bottom:4px" data-i18n="mk_chart">متابعة الأداء الأسبوعي</div>
+                  <div class="b-bars">
+                    <i style="height:40%"></i><i style="height:68%"></i><i style="height:55%"></i>
+                    <i style="height:82%"></i><i style="height:74%"></i><i style="height:96%"></i>
+                  </div>
+                </div>
+                <div class="b-panel" style="display:grid;place-items:center;text-align:center">
+                  <div class="qr-mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <small style="font-size:10px;color:#b2c7e0" data-i18n="mk_ver">شهادة معتمدة</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="phone3d">
+            <div class="phone3d-notch"></div>
+            <div style="font-size:10px;font-weight:800;color:var(--a);text-align:center" data-i18n="mk_mob">تطبيق الطالب</div>
+            <div style="height:36px;border-radius:8px;background:rgba(147,213,255,.16);margin:6px 0;display:grid;place-items:center;font-size:10px" data-i18n="mk_ex">امتحان متاح ✓</div>
+            <div style="height:28px;border-radius:8px;background:rgba(245,200,121,.18);display:grid;place-items:center;font-size:10px">Excel · PDF</div>
+          </div>
+        </div>
+      </article>
+
+      <div class="works-grid" id="worksGrid">
+        <article class="plush tilt-card work-card reveal" data-cat="game">
+          <div class="glare"></div>
+          <div class="work-art" style="background:linear-gradient(135deg,#0f2042,#2a144a 60%,#133952)">
+            <span style="font-size:50px">🚀</span>
+          </div>
+          <span class="kicker" style="margin:0" data-i18n="w2_k">لعبة متصفح تفاعلية</span>
+          <h3>Space Dodger</h3>
+          <p style="color:var(--mut);font-size:14.5px" data-i18n="w2_p">لعبة فضاء تفاعلية تعمل مباشرة في المتصفح مع تحكم سلس ونظام نقاط.</p>
+          <div class="btn-row">
+            <a class="btn p s" href="https://cane-studio-dev.github.io/space-dodger/" target="_blank" rel="noopener" data-i18n="w2_b">العب الآن</a>
+          </div>
+        </article>
+        <article class="plush tilt-card work-card reveal" data-cat="port">
+          <div class="glare"></div>
+          <div class="work-art" style="background:linear-gradient(135deg,#192338,#233a5c 60%,#423121)">
+            <span style="font-size:50px">💼</span>
+          </div>
+          <span class="kicker" style="margin:0" data-i18n="w3_k">الإصدار الأول (v1)</span>
+          <h3 data-i18n="w3_t">البورتفوليو السابق</h3>
+          <p style="color:var(--mut);font-size:14.5px" data-i18n="w3_p">النسخة السابقة من معرض أعمالي الشخصي قبل تطوير هذه النسخة ثلاثية الأبعاد.</p>
+          <div class="btn-row">
+            <a class="btn s" href="https://cane-studio-dev.github.io/my-portfolio-/" target="_blank" rel="noopener" data-i18n="w3_b">افتح الموقع</a>
+          </div>
+        </article>
+        <article class="plush tilt-card work-card reveal" data-cat="edtech">
+          <div class="glare"></div>
+          <div class="work-art" style="background:linear-gradient(135deg,#143045,#1f4e5f 60%,#3b2f1b)">
+            <span style="font-size:48px">✨</span>
+          </div>
+          <span class="kicker" style="margin:0" data-i18n="w4_k">المشروع القادم</span>
+          <h3 data-i18n="w4_t">مكان مشروعك هنا</h3>
+          <p style="color:var(--mut);font-size:14.5px" data-i18n="w4_p">سواء كنت شركة أو متجرًا أو سنترًا تعليميًا، ابدأ الآن واحجز مكانك القادم في المعرض.</p>
+          <div class="btn-row">
+            <a class="btn p s" href="#contact" data-i18n="w4_b">ابدأ مشروعك</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAMPLE BLUEPRINTS (6) ================= -->
+  <section id="samples" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" data-i18n="sm_k">قوالب وأفكار جاهزة</span>
+          <h2 class="h2" data-i18n="sm_h">6 نماذج جاهزة للتخصيص لمشروعك</h2>
+          <p class="sub" data-i18n="sm_s">اضغط "معاينة تفاعلية" لمشاهدة تصور مصغر للواجهة والمميزات والسعر التقريبي.</p>
+        </div>
+      </div>
+      <div class="mock-grid" id="mockGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECT ESTIMATOR ================= -->
+  <section id="estimator" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" data-i18n="es_k">أداة ذكية فورية</span>
+          <h2 class="h2" data-i18n="es_h">حاسبة تكلفة ومدة مشروعك</h2>
+          <p class="sub" data-i18n="es_s">اختر نوع الموقع والإضافات المطلوبة وستحصل فورًا على تقدير مبدئي جاهز للإرسال على واتساب.</p>
+        </div>
+      </div>
+      <div class="est-wrap">
+        <div class="plush est-panel reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div>
+          <div>
+            <div class="est-slider-head"><span data-i18n="es_type">1. نوع المشروع</span></div>
+            <div class="est-types" id="estTypes"></div>
+          </div>
+          <div>
+            <div class="est-slider-head">
+              <span data-i18n="es_pages">2. عدد الصفحات / الأقسام</span>
+              <span id="pagesVal" style="color:var(--a)">5</span>
+            </div>
+            <input type="range" id="pagesRange" min="1" max="12" value="5">
+          </div>
+          <div>
+            <div class="est-slider-head"><span data-i18n="es_add">3. إضافات اختيارية</span></div>
+            <div class="est-addons" id="estAddons"></div>
+          </div>
+        </div>
+
+        <aside class="plush est-result reveal">
+          <div class="fur-cap" aria-hidden="true"></div>
+          <span class="kicker" style="margin:0" data-i18n="es_out_k">التقدير المبدئي</span>
+          <div class="est-price" id="estPrice">3,000 – 4,500 ج.م</div>
+          <div class="est-meta">
+            <div><small data-i18n="es_time">المدة المتوقعة</small><strong id="estDays">7 – 11 يوم</strong></div>
+            <div><small data-i18n="es_pkg">الباقة المقترحة</small><strong id="estPkg">الأعمال والمتاجر</strong></div>
+          </div>
+          <p style="font-size:13px;color:var(--mut)" data-i18n="es_note">السعر مبدئي وقابل للتخصيص حسب التفاصيل النهائية. الدومين والاستضافة المدفوعة يُحددان بشكل منفصل.</p>
+          <button class="btn p" id="estWaBtn" style="width:100%" data-i18n="es_wa">أرسل المواصفات على واتساب</button>
+          <button class="btn" id="estCopyBtn" style="width:100%" data-i18n="es_cp">نسخ ملخص المواصفات</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" data-i18n="pr_k">خطط شفافة</span>
+          <h2 class="h2" data-i18n="pr_h">باقات تناسب كل ميزانية</h2>
+          <p class="sub" data-i18n="pr_s">أسعار واضحة من 1,000 إلى 15,000 جنيه مصري مع جودة تنفيذ عالية.</p>
+        </div>
+        <div class="skill-tabs">
+          <button class="tab-btn active" id="pvCards" data-i18n="pr_cards">عرض الباقات</button>
+          <button class="tab-btn" id="pvTable" data-i18n="pr_cmp">مقارنة سريعة</button>
+        </div>
+      </div>
+
+      <div class="pr-grid" id="prCards">
+        <div class="plush tilt-card plan-card reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div><div class="glare"></div>
+          <h3 style="font-size:21px;font-weight:900" data-i18n="pl1_t">باقة الانطلاقة</h3>
+          <div class="plan-price"><small data-i18n="from">من</small> 1,000 <small data-i18n="egp">ج.م</small></div>
+          <p style="color:var(--mut);font-size:13.5px" data-i18n="pl1_s">مثالية للبداية السريعة والتواجد الاحترافي.</p>
+          <ul class="plan-list">
+            <li data-i18n="pl1_1">صفحة هبوط احترافية أو كتالوج سريع</li>
+            <li data-i18n="pl1_2">تصميم متجاوب مع كل الشاشات</li>
+            <li data-i18n="pl1_3">ربط مباشر بالواتساب والاتصال</li>
+            <li data-i18n="pl1_4">تسليم خلال 3 إلى 5 أيام</li>
+          </ul>
+          <a class="btn" data-plan="باقة الانطلاقة (من 1,000 ج.م)" href="#contact" data-i18n="pl_btn">اختر الباقة</a>
+        </div>
+
+        <div class="plush tilt-card plan-card hot reveal">
+          <div class="fur-cap" aria-hidden="true"></div><div class="glare"></div>
+          <span class="plan-badge" data-i18n="pl_hot">الأكثر طلبًا</span>
+          <h3 style="font-size:21px;font-weight:900" data-i18n="pl2_t">باقة الأعمال والمتاجر</h3>
+          <div class="plan-price"><small data-i18n="from">من</small> 3,000 – 6,000 <small data-i18n="egp">ج.م</small></div>
+          <p style="color:var(--mut);font-size:13.5px" data-i18n="pl2_s">مناسبة للشركات والمحلات والمتاجر النامية.</p>
+          <ul class="plan-list">
+            <li data-i18n="pl2_1">موقع متعدد الأقسام أو متجر/منصة</li>
+            <li data-i18n="pl2_2">لوحة تحكم للمحتوى والمنتجات والعروض</li>
+            <li data-i18n="pl2_3">سلة طلبات واتساب وتقارير أساسية</li>
+            <li data-i18n="pl2_4">سمات تفاعلية وحركة 3D ناعمة</li>
+          </ul>
+          <a class="btn p" data-plan="باقة الأعمال والمتاجر (3,000 – 6,000 ج.م)" href="#contact" data-i18n="pl_btn">اختر الباقة</a>
+        </div>
+
+        <div class="plush tilt-card plan-card reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div><div class="glare"></div>
+          <h3 style="font-size:21px;font-weight:900" data-i18n="pl3_t">باقة المنصات والشركات</h3>
+          <div class="plan-price"><small data-i18n="from">من</small> 7,000 – 15,000 <small data-i18n="egp">ج.م</small></div>
+          <p style="color:var(--mut);font-size:13.5px" data-i18n="pl3_s">للأنظمة التعليمية والتجارية المتكاملة.</p>
+          <ul class="plan-list">
+            <li data-i18n="pl3_1">أنظمة ومنصات تعليمية أو تجارية كاملة</li>
+            <li data-i18n="pl3_2">لوحات تحكم وتقارير PDF و Excel شاملة</li>
+            <li data-i18n="pl3_3">شهادات QR أو حماية محتوى متقدمة</li>
+            <li data-i18n="pl3_4">تخصيص كامل ودعم فني بعد الإطلاق</li>
+          </ul>
+          <a class="btn" data-plan="باقة المنصات والشركات (7,000 – 15,000 ج.م)" href="#contact" data-i18n="pl_btn">اختر الباقة</a>
+        </div>
+      </div>
+
+      <div class="plush compare-wrap" id="prTable" style="padding:18px">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmp_feat">الميزة</th>
+              <th data-i18n="pl1_t">الانطلاقة</th>
+              <th data-i18n="pl2_t">الأعمال والمتاجر</th>
+              <th data-i18n="pl3_t">المنصات والشركات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="c_r1">متجاوب موبايل وكمبيوتر</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td data-i18n="c_r2">ربط مباشر واتساب</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td data-i18n="c_r3">لوحة تحكم وإدارة محتوى</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td data-i18n="c_r4">سمات متعددة ومؤثرات 3D</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td data-i18n="c_r5">تعدد اللغات (عربي / إنجليزي)</td><td class="no">—</td><td data-i18n="c_opt">اختياري</td><td class="yes">✓</td></tr>
+            <tr><td data-i18n="c_r6">امتحانات وشهادات QR و PDF/Excel</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="text-align:center;color:var(--ink);opacity:.88;font-size:13.5px;margin:20px auto 0;max-width:740px;padding:10px 18px;border-radius:99px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px)" data-i18n="pr_note">تكلفة الدومين الخاص والاستضافة المدفوعة والخدمات الخارجية الإضافية تُحدد بشكل منفصل حسب اختيار العميل.</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="justify-content:center;text-align:center">
+        <div>
+          <span class="kicker" data-i18n="fq_k">كل ما تريد معرفته</span>
+          <h2 class="h2" data-i18n="fq_h">الأسئلة الشائعة</h2>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" data-i18n="ct_k">لنبدأ الآن</span>
+          <h2 class="h2" data-i18n="ct_h">احكِ لي عن فكرتك</h2>
+          <p class="sub" data-i18n="ct_s">املأ النموذج أو تواصل مباشرة — ستصلني تفاصيل مشروعك جاهزة على واتساب.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="plush contact-info reveal">
+          <div class="fur-cap soft" aria-hidden="true"></div>
+          <div class="phone-box">
+            <div>
+              <small style="display:block;font-size:12px;color:var(--mut)" data-i18n="ct_ph_l">رقم الهاتف والواتساب</small>
+              <a class="phone-num" href="tel:+201221599078">01221599078</a>
+            </div>
+            <button class="btn s" id="copyPhoneBtn" data-i18n="btn_copy">نسخ</button>
+          </div>
+          <div class="ctas" style="justify-content:flex-start">
+            <a class="btn p" href="https://wa.me/201221599078" target="_blank" rel="noopener" data-i18n="ct_wa">واتساب مباشر</a>
+            <a class="btn" href="tel:+201221599078" data-i18n="ct_call">اتصال هاتفي</a>
+          </div>
+          <div class="contact-cards">
+            <div class="c-mini"><span>⚡</span><div><strong data-i18n="ci1_t">رد سريع خلال اليوم</strong><div style="font-size:12.5px;color:var(--mut)" data-i18n="ci1_s">تواصل مباشر بدون وسطاء</div></div></div>
+            <div class="c-mini"><span>🎨</span><div><strong data-i18n="ci2_t">معاينة قبل التسليم النهائي</strong><div style="font-size:12.5px;color:var(--mut)" data-i18n="ci2_s">تتابع التقدم خطوة بخطوة على رابط تجريبي</div></div></div>
+            <div class="c-mini"><span>🔗</span><div><strong data-i18n="ci3_t">رابط جاهز للنشر والمشاركة</strong><div style="font-size:12.5px;color:var(--mut)" data-i18n="ci3_s">مناسب لـ GitHub Pages أو دومينك الخاص</div></div></div>
+          </div>
+        </div>
+
+        <form class="plush contact-form reveal" id="contactForm">
+          <div class="fur-cap" aria-hidden="true"></div>
+          <div class="form-2">
+            <label class="fld"><span data-i18n="f_name">الاسم</span><input class="inp" name="n" required autocomplete="name"></label>
+            <label class="fld"><span data-i18n="f_type">نوع المشروع</span>
+              <select class="inp" name="t">
+                <option value="موقع شركة / براند" data-i18n="opt_co">موقع شركة / براند</option>
+                <option value="متجر إلكتروني / كتالوج" data-i18n="opt_st">متجر إلكتروني / كتالوج</option>
+                <option value="منصة تعليمية" data-i18n="opt_ed">منصة تعليمية</option>
+                <option value="تطبيق ويب / لوحة تحكم" data-i18n="opt_app">تطبيق ويب / لوحة تحكم</option>
+                <option value="صفحة هبوط" data-i18n="opt_lp">صفحة هبوط</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-2">
+            <label class="fld"><span data-i18n="f_budget">الميزانية التقريبية</span>
+              <select class="inp" name="b" dir="ltr">
+                <option value="1,000 – 3,000 ج.م">&#x2066;1,000 – 3,000 EGP&#x2069;</option>
+                <option value="3,000 – 6,000 ج.م">&#x2066;3,000 – 6,000 EGP&#x2069;</option>
+                <option value="7,000 – 15,000 ج.م">&#x2066;7,000 – 15,000 EGP&#x2069;</option>
+                <option value="لم أحدد بعد" data-i18n="opt_ns">لم أحدد بعد</option>
+              </select>
+            </label>
+            <label class="fld"><span data-i18n="f_style">السمة المفضلة للموقع</span>
+              <select class="inp" name="s" id="formThemeSel">
+                <option value="شتاء الفرو الكثيف">❄️ شتاء الفرو الكثيف</option>
+                <option value="فرو الثلج الأبيض">🧊 فرو الثلج الأبيض</option>
+                <option value="كوزموس نيون 3D">🌌 كوزموس نيون 3D</option>
+                <option value="نهار رخامي فاخر">☀️ نهار رخامي فاخر</option>
+                <option value="ساكورا الربيع">🌸 ساكورا الربيع</option>
+                <option value="بركان الذهب">🔥 بركان الذهب</option>
+              </select>
+            </label>
+          </div>
+          <label class="fld"><span data-i18n="f_desc">تفاصيل الفكرة</span><textarea class="inp" name="d" rows="4" required></textarea></label>
+          <button class="btn p" type="submit" style="width:100%" data-i18n="f_send">أرسل على واتساب</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>
+      <div class="brand en" style="font-size:16px"><i class="brand-gem"></i>MARWAN DEV</div>
+      <div style="font-size:13px;color:var(--mut);margin-top:4px" data-i18n="ft_copy">جميع الحقوق محفوظة © MARWAN DEV — تطوير وتصميم مروان أحمد حسن</div>
+    </div>
+    <div class="foot-links">
+      <a href="https://cane-studio-dev.github.io/monufia/" target="_blank" rel="noopener" data-i18n="m1_t">منصة سنتر العرب</a>
+      <a href="https://cane-studio-dev.github.io/space-dodger/" target="_blank" rel="noopener">Space Dodger</a>
+      <a href="https://cane-studio-dev.github.io/my-portfolio-/" target="_blank" rel="noopener" data-i18n="w3_t">البورتفوليو السابق</a>
+      <a href="https://wa.me/201221599078" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Action Stack -->
+<div class="fab-stack">
+  <button class="fab sec" id="topBtn" aria-label="Back to top" title="Top">↑</button>
+  <a class="fab" href="https://wa.me/201221599078" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+  </a>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Sample Preview Dialog -->
+<dialog id="sampleDlg">
+  <div class="dlg-head">
+    <h3 id="sdTitle" style="font-size:20px;font-weight:900"></h3>
+    <button class="btn s" id="sdClose">✕</button>
+  </div>
+  <div id="sdContent"></div>
+  <div class="ctas" style="justify-content:flex-start;margin-top:18px">
+    <a class="btn p" id="sdWa" target="_blank" rel="noopener" data-i18n="btn_sim_req">اطلب موقع مشابه</a>
+    <button class="btn" id="sdClose2" data-i18n="btn_close">إغلاق</button>
+  </div>
+</dialog>
+
+<!-- Share & Publish Link Dialog -->
+<dialog id="shareDlg">
+  <div class="dlg-head">
+    <h3 style="font-size:19px;font-weight:900" data-i18n="sh_title">🔗 رابط ومشاركة الموقع</h3>
+    <button class="btn s" onclick="shareDlg.close()">✕</button>
+  </div>
+  <p style="font-size:14px;color:var(--mut)" data-i18n="sh_desc">انسخ رابط الصفحة الحالية أو ارفع ملف index.html على GitHub Pages ليصبح لك رابط عام دائم:</p>
+  <div class="share-box">
+    <input id="shareUrlInp" readonly value="https://cane-studio-dev.github.io/my-portfolio-/">
+    <button class="btn p s" id="copyUrlBtn" data-i18n="btn_copy">نسخ</button>
+  </div>
+  <div class="meta-box" style="margin-top:10px">
+    <strong style="font-size:13.5px;color:var(--a)" data-i18n="sh_gh_t">خطوات النشر المجاني على GitHub Pages:</strong>
+    <ol style="font-size:13px;color:var(--mut);padding-inline-start:18px;margin-top:6px;display:grid;gap:4px">
+      <li data-i18n="sh_s1">افتح مستودعك على GitHub (مثل my-portfolio- أو مستودع جديد).</li>
+      <li data-i18n="sh_s2">استبدل ملف index.html بهذا الملف الجديد واضغط Commit.</li>
+      <li data-i18n="sh_s3">من Settings → Pages فعّل Branch main ليشتغل الرابط فوراً للجميع.</li>
+    </ol>
+  </div>
+  <div class="ctas" style="justify-content:flex-start;margin-top:16px">
+    <a class="btn p s" href="https://cane-studio-dev.github.io/my-portfolio-/" target="_blank" rel="noopener" data-i18n="sh_open_old">فتح رابط GitHub الحالي</a>
+    <button class="btn s" onclick="shareDlg.close()" data-i18n="btn_close">إغلاق</button>
+  </div>
+</dialog>
 
 <script>
-const PH='201221599078';
-const wa=t=>'https://wa.me/'+PH+'?text='+encodeURIComponent(t);
-function cubes(id,w){const r=document.getElementById(id);[...w].forEach((c,i)=>{const d=document.createElement('div');d.className='cube';d.style.setProperty('--i',i+(id==='r2'?6:0));d.innerHTML='<b>'+c+'</b><b>'+c+'</b><b>'+c+'</b><b>.</b><b>'+c+'</b>';r.appendChild(d)})}
-cubes('r1','MARWAN');cubes('r2','DEV');
-const sc=document.getElementById('scene'),st=document.querySelector('.stage');
-function tilt(x,y){sc.style.transform='rotateY('+(x*18)+'deg) rotateX('+(-y*12)+'deg)'}
-st.addEventListener('pointermove',e=>{const b=st.getBoundingClientRect();tilt((e.clientX-b.left)/b.width-.5,(e.clientY-b.top)/b.height-.5)});
-st.addEventListener('pointerleave',()=>tilt(0,0));
-const M=[
- {e:'🧸',n:'متجر ملابس أطفال',p:'كتالوج منتجات وعروض وطلب عبر واتساب',f:['كتالوج بفلاتر المقاس والعمر','عروض وخصومات من لوحة التحكم','طلب مباشر بالواتساب'],g:'linear-gradient(135deg,#ff7ab8,#7c5cff)'},
- {e:'🏙️',n:'شركة عقارات ومقاولات',p:'عرض مشاريع وجولات بصرية ونماذج حجز',f:['معرض مشاريع بصور كبيرة','جولات بصرية للوحدات','نموذج حجز وتواصل'],g:'linear-gradient(135deg,#f3c56b,#7c5cff)'},
- {e:'☕',n:'مطعم / كافيه',p:'منيو تفاعلي وعروض اليوم وطلب أونلاين',f:['منيو تفاعلي بالأقسام','عروض اليوم','طلب أونلاين سريع'],g:'linear-gradient(135deg,#ff8a4c,#b13b6e)'},
- {e:'🩺',n:'عيادة ذكية',p:'حجز مواعيد وتعريف بالأطباء وتواصل مباشر',f:['حجز موعد بخطوات بسيطة','صفحات تعريفية للأطباء','تواصل مباشر بالواتساب'],g:'linear-gradient(135deg,#22e6ff,#4f8cff)'}];
-const mk=document.getElementById('mocks');
-M.forEach((m,i)=>{const d=document.createElement('div');d.className='mk';d.innerHTML='<div class="art" style="background:'+m.g+'"><span>'+m.e+'</span></div><div class="in"><h3>'+m.n+'</h3><p>'+m.p+'</p><div class="row2"><button class="btn s" data-i="'+i+'">معاينة الشكل</button><a class="btn s" target="_blank" rel="noopener" href="'+wa('أريد موقعًا مشابهًا لـ: '+m.n)+'">اطلب موقع مشابه</a></div></div>';mk.appendChild(d)});
-mk.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const m=M[b.dataset.i];
- document.getElementById('dc').innerHTML='<div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="scr" style="background:'+m.g+'22"><div style="font-size:46px">'+m.e+'</div><div class="ln a"></div><div class="bx"><i></i><i></i><i></i></div><div class="ln" style="width:70%"></div></div></div><h3 style="margin-top:16px">'+m.n+'</h3><ul class="feat" style="all:unset;display:grid;gap:6px;margin-top:10px;list-style:none;padding:0">'+m.f.map(x=>'<li style="color:#cfcae6">✓ '+x+'</li>').join('')+'</ul>';
- document.getElementById('dreq').href=wa('أريد موقعًا مشابهًا لـ: '+m.n);dlg.showModal()});
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const t=document.querySelector('#f textarea');t.value='مهتم بـ '+a.dataset.plan+'. '})) ;
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
- const t='السلام عليكم، أنا '+f.n.value+'\nنوع المشروع: '+f.t.value+'\nالميزانية: '+f.b.value+'\nالتفاصيل: '+f.d.value;
- window.open(wa(t),'_blank','noopener')});
-/* bubbles around the brand */
-(function(){const rx=Math.min(300,innerWidth*.42),ry=Math.min(150,st.clientHeight*.46);for(let i=0;i<18;i++){const a=i/18*6.283+Math.random()*.3,k=.92+Math.random()*.2,s=14+Math.random()*34,e=document.createElement('i');e.className='bub';e.style.cssText='width:'+s+'px;height:'+s+'px;left:calc(50% + '+(Math.cos(a)*rx*k-s/2)+'px);top:calc(50% + '+(Math.sin(a)*ry*k-s/2)+'px);--d:'+(5+Math.random()*5)+'s;animation-delay:'+(-Math.random()*8)+'s';st.appendChild(e)}})();
-/* i18n + theme */
-const D={'الخدمات':'Services','أعمالي':'Work','نماذج':'Samples','الباقات':'Pricing','تواصل':'Contact','اطلب مشروعك':'Start a project','مروان أحمد حسن · مطور مواقع ومنصات':'Marwan Ahmed Hassan · Web & Platform Developer','مشروعك من الفكرة إلى الإطلاق':'Your project, from idea to launch','بمستوى عالمي':'at a world-class level','أبني مواقع ومنصات وأنظمة ويب سريعة وعصرية للشركات والمحلات والمدرسين والسناتر التعليمية.':'I build fast, modern websites, platforms and web systems for companies, shops, teachers and tutoring centers.','اطلب مشروعك الآن':'Start your project','استكشف أعمالي':'Explore my work','منصات تعليمية':'Educational platforms','امتحانات · شهادات QR':'Exams · QR certificates','متاجر + واتساب':'Stores + WhatsApp','طلب مباشر':'Direct ordering','لوحات تحكم':'Dashboards','إدارة كاملة':'Full control','مشاريع منشورة':'Live projects','متجاوب مع الموبايل':'Mobile responsive','تواصل مباشر واتساب':'Direct WhatsApp contact','من الصفر حتى الإطلاق':'Zero to launch','خدمات تبني نمو مشروعك':'Services that grow your business','كل خدمة تُسلَّم جاهزة للتشغيل، بتصميم يشبه براندك وأداء سريع.':'Every service ships ready to run, styled to your brand and built for speed.','مواقع الشركات والبراندات':'Company & brand websites','مواقع وصفحات تعريفية تعكس قوة علامتك وتحوّل الزائر إلى عميل.':'Websites and landing pages that show your brand strength and turn visitors into clients.','متاجر وكتالوجات':'Stores & catalogs','عرض المنتجات والخصومات، طلب مباشر عبر واتساب، ولوحة تحكم لإدارتها.':'Showcase products and discounts, order directly on WhatsApp, and manage it all from a dashboard.','محاضرات وامتحانات وحماية للمحتوى وتقارير درجات للمدرسين والسناتر.':'Lectures, exams, content protection and grade reports for teachers and centers.','تطبيقات ويب ولوحات تحكم':'Web apps & dashboards','صفحات هبوط وأنظمة تفاعلية ولوحات إدارة بتقارير واضحة.':'Landing pages, interactive systems and admin panels with clear reports.','أعمال حقيقية، منشورة وتعمل الآن':'Real projects, live right now','افتح أي مشروع وجرّبه بنفسك.':'Open any project and try it yourself.','المشروع الأبرز':'Featured project','منصة سنتر العرب التعليمية':'Markaz Al-Arab Educational Platform','منصة متكاملة تطويرًا وتشغيلًا بواسطة MARWAN DEV، تجمع الطالب والمدرس والسنتر في مكان واحد.':'A complete platform developed and operated by MARWAN DEV, bringing student, teacher and center together in one place.','سنتر افتراضي وبحث عن المدرسين':'Virtual center and teacher search','امتحانات إلكترونية وتقارير متابعة':'Online exams and progress reports','تصدير الدرجات PDF و Excel':'Export grades to PDF and Excel','شهادات موثقة برمز QR':'QR-verified certificates','افتح المنصة':'Open the platform','منصة كفر الحمادية':'Kafr El-Hamadia Platform','منصة تعليمية تفاعلية للطلاب والمدرسين.':'An interactive educational platform for students and teachers.','افتح المشروع':'Open project','لعبة متصفح':'Browser game','لعبة تفاعلية تعمل مباشرة في المتصفح.':'An interactive game that runs right in the browser.','العب الآن':'Play now','بورتفوليو':'Portfolio','البورتفوليو السابق':'Previous portfolio','النسخة الأولى من معرض أعمالي الشخصي.':'The first version of my personal portfolio.','افتح الموقع':'Open site','نماذج جاهزة للتخصيص':'Samples ready to customize','معاينات تصميم توضّح الشكل الذي يمكن تنفيذه لنشاطك.':'Design previews showing what can be built for your business.','باقات تناسب كل ميزانية':'Packages for every budget','أسعار واضحة من 1,000 إلى 15,000 جنيه مصري.':'Clear prices from 1,000 to 15,000 EGP.','باقة الانطلاقة':'Launch package','صفحة هبوط احترافية أو كتالوج سريع':'Professional landing page or quick catalog','متجاوب مع كل الشاشات':'Responsive on all screens','ربط مباشر بالواتساب':'Direct WhatsApp link','اختر الباقة':'Choose package','باقة الأعمال والمتاجر':'Business & stores package','موقع متعدد الأقسام أو متجر/منصة':'Multi-section site, store or platform','لوحة تحكم للمحتوى والمنتجات والعروض':'Dashboard for content, products and offers','تقارير أساسية':'Basic reports','باقة المنصات والشركات':'Platforms & enterprise package','أنظمة ومنصات تعليمية أو تجارية متكاملة':'Complete educational or commercial systems','لوحات تحكم وتقارير شاملة':'Full dashboards and reports','تخصيص كامل حسب طلب الشركة':'Fully customized to your company','من':'From','ج.م':'EGP','تكلفة الدومين الخاص والاستضافة المدفوعة والخدمات الخارجية الإضافية تُحدد بشكل منفصل حسب اختيار العميل.':'Custom domain, paid hosting and extra third-party services are priced separately, based on your choices.','احكِ لي عن فكرتك':'Tell me about your idea','املأ النموذج وستصلني الرسالة جاهزة على واتساب.':'Fill in the form and the message reaches me ready on WhatsApp.','واتساب مباشر':'WhatsApp now','اتصال هاتفي':'Call me','الاسم':'Name','نوع المشروع':'Project type','موقع شركة / براند':'Company / brand site','متجر إلكتروني / كتالوج':'Online store / catalog','تطبيق ويب / لوحة تحكم':'Web app / dashboard','صفحة هبوط':'Landing page','الميزانية التقريبية':'Approximate budget','1,000 – 3,000 ج.م':'EGP 1,000 – 3,000','3,000 – 6,000 ج.م':'EGP 3,000 – 6,000','7,000 – 15,000 ج.م':'EGP 7,000 – 15,000','لم أحدد بعد':'Not decided yet','تفاصيل الفكرة':'Idea details','أرسل على واتساب':'Send on WhatsApp','جميع الحقوق محفوظة ©':'All rights reserved ©','— تطوير وتصميم مروان أحمد حسن':'— Designed & developed by Marwan Ahmed Hassan','معاينة الشكل':'Preview','اطلب موقع مشابه':'Request a similar site','إغلاق':'Close','متجر ملابس أطفال':'Kids clothing store','كتالوج منتجات وعروض وطلب عبر واتساب':'Product catalog, offers and WhatsApp ordering','كتالوج بفلاتر المقاس والعمر':'Catalog with size and age filters','عروض وخصومات من لوحة التحكم':'Offers and discounts from the dashboard','طلب مباشر بالواتساب':'Direct WhatsApp ordering','شركة عقارات ومقاولات':'Real estate & contracting company','عرض مشاريع وجولات بصرية ونماذج حجز':'Project showcase, virtual tours and booking forms','معرض مشاريع بصور كبيرة':'Project gallery with large images','جولات بصرية للوحدات':'Virtual unit tours','نموذج حجز وتواصل':'Booking and contact form','مطعم / كافيه':'Restaurant / Café','منيو تفاعلي وعروض اليوم وطلب أونلاين':'Interactive menu, daily offers and online ordering','منيو تفاعلي بالأقسام':'Interactive menu by section','عروض اليوم':'Today\u2019s offers','طلب أونلاين سريع':'Fast online ordering','عيادة ذكية':'Smart clinic','حجز مواعيد وتعريف بالأطباء وتواصل مباشر':'Appointment booking, doctor profiles and direct contact','حجز موعد بخطوات بسيطة':'Book in a few simple steps','صفحات تعريفية للأطباء':'Doctor profile pages','تواصل مباشر بالواتساب':'Direct WhatsApp contact'};
-Object.keys(D).forEach(k=>D['✓ '+k]='✓ '+D[k]);
-let L='ar';
-function tr(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue,k=v.trim();if(!k)continue;if(n._a===undefined){if(!D[k])continue;n._a=k;n._l=v.match(/^\s*/)[0];n._t=v.match(/\s*$/)[0]}n.nodeValue=n._l+(L==='en'?D[n._a]:n._a)+n._t}}
-document.getElementById('mocks').addEventListener('click',()=>tr(document.getElementById('dc')));
-const H=document.documentElement,tb=document.getElementById('th'),lb=document.getElementById('lg');
-function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function setTheme(t){H.dataset.theme=t;tb.textContent=t==='dark'?'☀':'☾';save('md-theme',t)}
-function setLang(l){L=l;H.lang=l;H.dir=l==='ar'?'rtl':'ltr';lb.textContent=l==='ar'?'EN':'عربي';if(dlg.open)dlg.close();tr(document.body);document.title=l==='ar'?'MARWAN DEV | مروان أحمد حسن — مطور مواقع ومنصات':'MARWAN DEV | Marwan Ahmed Hassan — Web & Platform Developer';document.querySelector('.fab').setAttribute('aria-label',l==='ar'?'واتساب':'WhatsApp');save('md-lang',l)}
-tb.onclick=()=>setTheme(H.dataset.theme==='dark'?'light':'dark');
-lb.onclick=()=>setLang(L==='ar'?'en':'ar');
-let t0='dark',l0='en';try{t0=localStorage.getItem('md-theme')||'dark';l0=localStorage.getItem('md-lang')||'en'}catch(e){}
-setTheme(t0);if(l0==='en')setLang('en');
+(() => {
+'use strict';
+
+const PHONE = '201221599078';
+const waLink = txt => `https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`;
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+let lang = 'ar';
+let theme = 'winter';
+let furLevel = 'thick';
+let fxOn = true;
+
+try {
+  lang = localStorage.getItem('md2-lang') || 'ar';
+  theme = localStorage.getItem('md2-theme') || 'winter';
+  furLevel = localStorage.getItem('md2-fur') || 'thick';
+} catch(e){}
+
+/* =========================================================
+   1. TOAST HELPER
+   ========================================================= */
+let toastTimer;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+/* =========================================================
+   2. PROCEDURAL THICK FAUX-FUR TILE & FLUFFY TRIM GENERATOR
+   Seamless 512x512 multi-layered curved hair strands + SVG trim
+   ========================================================= */
+const furCache = {};
+function makeFurTile(variant){
+  if (furCache[variant]) return furCache[variant];
+  const S = 512;
+  const c = document.createElement('canvas');
+  c.width = S; c.height = S;
+  const ctx = c.getContext('2d');
+
+  const isWhite = variant === 'snowfox';
+  // Undercoat base
+  ctx.fillStyle = isWhite ? '#dfe8f3' : '#0b1422';
+  ctx.fillRect(0, 0, S, S);
+
+  // Soft plush folds / tonal depth blobs (seamless wrapped)
+  for(let i = 0; i < 24; i++){
+    const x = Math.random() * S, y = Math.random() * S, r = 60 + Math.random() * 110;
+    const shade = isWhite
+      ? (Math.random() > .5 ? 'rgba(255,255,255,.32)' : 'rgba(176,199,224,.28)')
+      : (Math.random() > .5 ? 'rgba(38,66,102,.30)' : 'rgba(8,14,24,.36)');
+    for(const ox of [-S, 0, S]){
+      for(const oy of [-S, 0, S]){
+        const g = ctx.createRadialGradient(x+ox, y+oy, 4, x+ox, y+oy, r);
+        g.addColorStop(0, shade);
+        g.addColorStop(1, 'transparent');
+        ctx.fillStyle = g;
+        ctx.fillRect(x+ox-r, y+oy-r, r*2, r*2);
+      }
+    }
+  }
+
+  // Deterministic pseudo-random for crisp consistent fur waves
+  let seed = isWhite ? 98765 : 12345;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  // Helper to draw a seamless wrapped tapered curved hair strand
+  function drawStrand(x, y, len, thick, angle, curve, col, alpha){
+    ctx.strokeStyle = col;
+    ctx.lineWidth = thick;
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = 'round';
+    const ex = Math.cos(angle) * len;
+    const ey = Math.sin(angle) * len;
+    const cx = ex * 0.52 + Math.cos(angle + 1.57) * curve;
+    const cy = ey * 0.52 + Math.sin(angle + 1.57) * curve;
+    const wraps = [[0,0]];
+    if (x < 44) wraps.push([S,0]);
+    if (x > S - 44) wraps.push([-S,0]);
+    if (y < 44) wraps.push([0,S]);
+    if (y > S - 44) wraps.push([0,-S]);
+    for(const [wx, wy] of wraps){
+      ctx.beginPath();
+      ctx.moveTo(x + wx, y + wy);
+      ctx.quadraticCurveTo(x + wx + cx, y + wy + cy, x + wx + ex, y + wy + ey);
+      ctx.stroke();
+    }
+  }
+
+  const layers = isWhite ? [
+    { n: 1700, len: [24,42], w: [1.5,2.8], cols: ['#b8cde3','#c8d9ec','#d3e1f0'], a: [0.35,0.6] },
+    { n: 2300, len: [20,38], w: [1.1,2.2], cols: ['#e3ecf7','#edf3fa','#f4f8fd'], a: [0.45,0.75] },
+    { n: 1450, len: [16,32], w: [0.7,1.4], cols: ['#ffffff','#f8fbff','#dcebf9'], a: [0.55,0.88] }
+  ] : [
+    { n: 1850, len: [24,44], w: [1.6,3.0], cols: ['#0b1627','#132238','#1c304d'], a: [0.45,0.72] },
+    { n: 2450, len: [20,38], w: [1.1,2.2], cols: ['#294568','#3b5e86','#5079a4'], a: [0.38,0.68] },
+    { n: 1400, len: [16,32], w: [0.65,1.35], cols: ['#a8d1f2','#d4e8fa','#f4f9ff'], a: [0.22,0.56] }
+  ];
+
+  layers.forEach(L => {
+    for(let i = 0; i < L.n; i++){
+      const x = rnd() * S;
+      const y = rnd() * S;
+      // Combed silk wave flow pointing gently downward & diagonally like real wolf fur
+      const wave = Math.sin((x / S) * Math.PI * 2) * 0.28 + Math.cos((y / S) * Math.PI * 2) * 0.22;
+      const angle = Math.PI * 0.52 + wave + (rnd() - 0.5) * 0.36;
+      const len = L.len[0] + rnd() * (L.len[1] - L.len[0]);
+      const thick = L.w[0] + rnd() * (L.w[1] - L.w[0]);
+      const curve = (rnd() - 0.5) * 14;
+      const col = L.cols[Math.floor(rnd() * L.cols.length)];
+      const alpha = L.a[0] + rnd() * (L.a[1] - L.a[0]);
+      drawStrand(x, y, len, thick, angle, curve, col, alpha);
+    }
+  });
+  ctx.globalAlpha = 1;
+  const url = c.toDataURL('image/jpeg', 0.86);
+  furCache[variant] = url;
+  return url;
+}
+
+function makeFurTrimSVG(variant){
+  const isWhite = variant === 'snowfox';
+  const cTop = isWhite ? '#ffffff' : '#f7fbff';
+  const cMid = isWhite ? '#eaf2fc' : '#d5e8fa';
+  const cLow = isWhite ? '#c3d7ec' : '#96badc';
+  const cShade = isWhite ? '#9fb9d5' : '#6185ab';
+  let paths = '';
+  // Back soft under-layer puffs
+  for(let i = 0; i < 20; i++){
+    const cx = i * 9.5 + 4;
+    const r = 8 + ((i * 5) % 4);
+    const hy = 9 + Math.sin(i * 1.4) * 3;
+    paths += `<ellipse cx="${cx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="${r}" ry="${(hy * 0.92).toFixed(1)}" fill="${i%2===0?cLow:cShade}" opacity="0.58"/>`;
+  }
+  // Mid fluffy overlapping rounded plumes
+  for(let i = 0; i < 26; i++){
+    const cx = i * 7.2 + 2;
+    const r = 6.2 + ((i * 3) % 3);
+    const hy = 7.5 + Math.cos(i * 1.1) * 2.5;
+    paths += `<ellipse cx="${cx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="${r}" ry="${(hy * 0.9).toFixed(1)}" fill="${i%2===0?cMid:cTop}" opacity="0.92"/>`;
+  }
+  // Fine soft silky hair tips waving downward
+  for(let i = 0; i < 48; i++){
+    const x = i * 3.9;
+    const h = 11 + Math.sin(i * 0.9) * 4 + ((i * 7) % 4);
+    const sw = Math.cos(i * 0.7) * 2.2;
+    paths += `<path d="M${x.toFixed(1)},2 Q${(x+sw).toFixed(1)},${(h*.55).toFixed(1)} ${(x+1.3+sw).toFixed(1)},${h.toFixed(1)} Q${(x+2.6).toFixed(1)},${(h*.5).toFixed(1)} ${(x+3.4).toFixed(1)},2 Z" fill="${i%3===0?cTop:cMid}" opacity="0.72"/>`;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 28" preserveAspectRatio="none"><rect width="185" height="7" fill="${cTop}" rx="3"/>${paths}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+function applyFurTextures(){
+  const isFur = (theme === 'winter' || theme === 'snowfox');
+  if (!isFur){
+    document.documentElement.style.setProperty('--fur-tile', 'none');
+    return;
+  }
+  const url = makeFurTile(theme);
+  document.documentElement.style.setProperty('--fur-tile', `url("${url}")`);
+  const trim = makeFurTrimSVG(theme);
+  $$('.fur-cap').forEach(el => { el.style.backgroundImage = trim; });
+}
+
+/* =========================================================
+   3. THEMES DATA & SWITCHER
+   ========================================================= */
+const THEMES = [
+  { id:'winter',   ar:'شتاء الفرو الكثيف', en:'Arctic Thick Fur', icon:'❄️', sw:'linear-gradient(135deg,#13253e,#8fd3ff,#f5c879)' },
+  { id:'snowfox',  ar:'فرو الثلج الأبيض',  en:'Snow Fox White',   icon:'🧊', sw:'linear-gradient(135deg,#f8fbff,#cfe3f7,#1668b8)' },
+  { id:'obsidian', ar:'كوزموس نيون 3D',    en:'Cyber Obsidian',   icon:'🌌', sw:'linear-gradient(135deg,#090e1c,#26e0ff,#f4c56a)' },
+  { id:'pearl',    ar:'نهار رخامي فاخر',   en:'Pearl Marble',     icon:'☀️', sw:'linear-gradient(135deg,#f6f3ee,#0d6e78,#b07a24)' },
+  { id:'sakura',   ar:'ساكورا الربيع',     en:'Sakura Silk',      icon:'🌸', sw:'linear-gradient(135deg,#271722,#ff94b4,#f5ce92)' },
+  { id:'volcano',  ar:'بركان الذهب',       en:'Molten Gold',      icon:'🔥', sw:'linear-gradient(135deg,#1c120b,#ff9a3c,#ffd166)' }
+];
+
+function renderThemeButtons(){
+  $('#themeGrid').innerHTML = THEMES.map(t => `
+    <button class="th-opt ${t.id===theme?'active':''}" data-set-theme="${t.id}">
+      <span class="th-sw" style="background:${t.sw}"></span>
+      <span>${t.icon} ${lang==='ar'?t.ar:t.en}</span>
+    </button>
+  `).join('');
+
+  $('#quickThemes').innerHTML = THEMES.map(t => `
+    <button class="qt-btn ${t.id===theme?'active':''}" data-set-theme="${t.id}">
+      <span>${t.icon}</span><span>${lang==='ar'?t.ar:t.en}</span>
+    </button>
+  `).join('');
+
+  $$('[data-set-theme]').forEach(btn => {
+    btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
+  });
+}
+
+function setTheme(id){
+  theme = id;
+  document.documentElement.dataset.theme = id;
+  try { localStorage.setItem('md2-theme', id); } catch(e){}
+  const meta = THEMES.find(t => t.id === id);
+  if (meta) $('#studioBtn span:first-child').textContent = meta.icon;
+  renderThemeButtons();
+  applyFurTextures();
+  resetParticles();
+  const sel = $('#formThemeSel');
+  if (sel && meta) {
+    const opt = [...sel.options].find(o => o.value.includes(meta.ar.split(' ')[0]));
+    if (opt) sel.value = opt.value;
+  }
+}
+
+function setFurLevel(lvl){
+  furLevel = lvl;
+  document.documentElement.dataset.fur = lvl;
+  try { localStorage.setItem('md2-fur', lvl); } catch(e){}
+  $$('#furRow .fx-pill').forEach(p => p.classList.toggle('active', p.dataset.fur === lvl));
+  resetParticles();
+}
+
+/* =========================================================
+   4. BILINGUAL I18N (AR / EN)
+   ========================================================= */
+const I18N = {
+  en: {
+    nav_about:'About', nav_services:'Services', nav_skills:'3D Skills', nav_work:'Work',
+    nav_samples:'Samples', nav_est:'Estimator', nav_pricing:'Pricing', nav_contact:'Contact',
+    nav_themes:'Themes', nav_cta:'Start Project', nav_faq:'FAQ',
+    st_title:'Theme & Fur Studio', st_fur:'Fur & Snow Density', fur_l:'Light', fur_m:'Thick', fur_h:'Blizzard',
+    st_audio:'Interactive FX', fx_on:'FX: On', fx_off:'FX: Off', btn_share:'Share Link',
+    fb1_t:'EdTech Platforms', fb1_s:'Exams · QR Certificates', fb2_t:'Stores + WhatsApp', fb2_s:'Cart & Direct Order',
+    fb3_t:'99% Performance', fb3_s:'Fast Load & SEO', fb4_t:'Admin Dashboards', fb4_s:'PDF & Excel Reports',
+    hero_tag:'Marwan Ahmed Hassan · Web, Platform & 3D Developer',
+    hero_h1a:'Your project from idea to launch', hero_h1b:'at world-class quality',
+    hero_lead:'I build fast, interactive company sites, online stores, educational platforms, and 3D web experiences for brands, shops, teachers, and centers.',
+    hero_cta1:'Estimate Your Project', hero_cta2:'Explore My Work',
+    hero_hint:'💡 Move pointer or drag the 3D scene to orbit — click any letter cube to spin 360°',
+    st_1:'Live Published Projects', st_2:'Interactive Themes + Fur 3D', st_3:'Mobile & Desktop Ready',
+    st_4:'Direct WhatsApp Support', st_5:'Zero to Launch',
+    ab_k:'About & Process', ab_h:'Your technical partner for interfaces that impress and convert',
+    ab_title:'Marwan Ahmed Hassan — MARWAN DEV',
+    ab_p:'Web and platform developer based in Egypt, turning ideas into real digital products combining speed, security, luxury design, and mobile-first usability.',
+    ab_m1_l:'Location', ab_m1_v:'Egypt (Remote Worldwide)', ab_m2_l:'Focus', ab_m2_v:'EdTech, Stores & 3D Web',
+    ab_m3_l:'Price Range', ab_m3_v:'1,000 – 15,000 EGP', ab_m4_l:'Availability', ab_m4_v:'● Open for New Projects',
+    p1_t:'Discovery', p1_p:'We clarify your goals, audience, required features, budget, and timeline.',
+    p2_t:'Design & Brand', p2_p:'A custom interface tailored to your brand with engaging themes and smooth UX.',
+    p3_t:'Build & Test', p3_p:'Clean fast code, responsive QA on all devices, and WhatsApp integration.',
+    p4_t:'Launch & Care', p4_p:'Go live on your link or domain with full handover and post-launch support.',
+    sv_k:'What I Offer', sv_h:'Services built to grow your business', sv_s:'Every project ships ready to run, mobile responsive, and blazing fast.',
+    sv1_t:'Company & Brand Websites', sv1_p:'Websites and landing pages with 3D craft that turn visitors into customers.',
+    sv2_t:'Stores & Catalogs', sv2_p:'Product showcases, smart filters, discounts, WhatsApp checkout, and admin panel.',
+    sv3_t:'Educational Platforms', sv3_p:'Lectures, online exams, content protection, PDF/Excel reports, and QR certificates.',
+    sv4_t:'Web Apps & Dashboards', sv4_p:'Interactive landing pages, browser games, and clear reporting dashboards.',
+    tag_cart:'Cart', tag_wa:'WhatsApp', tag_dash:'Dashboard', tag_ex:'Exams', tag_rep:'Reports', tag_spd:'Speed',
+    sk_k:'Interactive Stack', sk_h:'3D Interactive Skills Sphere', sk_s:'Drag to rotate the sphere and click any skill to see how it powers your project.',
+    sk_tip:'🖱 Drag to spin · Click any skill for details', cat_all:'All', cat_front:'Frontend', cat_sys:'Systems', cat_perf:'Perf',
+    sk_sel:'Selected Skill', sk_def:'Building dynamic UIs, interactive 3D canvases, smart estimators, and smooth browser games.',
+    wk_k:'Real Work', wk_h:'Published & live right now', wk_s:'Open any live project and test it yourself.',
+    wf_all:'All', wf_ed:'EdTech', wf_gm:'Games', wf_pf:'Portfolio', wk_feat:'Featured Project',
+    m1_t:'Markaz Al-Arab Platform', m1_p:'A full educational platform built and operated by MARWAN DEV, uniting students, teachers, and centers.',
+    m1_f1:'Virtual center and quick teacher search', m1_f2:'Online exams and progress tracking reports',
+    m1_f3:'Export grades to PDF and Excel', m1_f4:'Unique QR-verified certificates per student',
+    m1_btn:'Open Platform', btn_sim:'Request Similar', mk_qr:'QR Verified', mk_pdf:'Grade Export', mk_on:'Live Exams',
+    mk_chart:'Weekly Performance', mk_ver:'Verified Badge', mk_mob:'Student App', mk_ex:'Exam Ready ✓',
+    w2_k:'Browser Game', w2_p:'An interactive arcade game running directly in the browser with smooth controls.', w2_b:'Play Now',
+    w3_k:'Version 1 Archive', w3_t:'Previous Portfolio', w3_p:'The earlier version of my personal portfolio before this 3D upgrade.', w3_b:'Open Site',
+    w4_k:'Next Slot', w4_t:'Your Project Here', w4_p:'Company, store, or tutoring center — book the next featured showcase slot.', w4_b:'Start Project',
+    sm_k:'Ready Blueprints', sm_h:'6 customizable design samples', sm_s:'Click "Live Preview" to explore a miniature UI layout, features, and starting budget.',
+    es_k:'Instant Tool', es_h:'Project Cost & Timeline Estimator', es_s:'Pick your project type and add-ons to get an instant EGP estimate ready for WhatsApp.',
+    es_type:'1. Project Type', es_pages:'2. Number of Pages / Sections', es_add:'3. Optional Add-ons',
+    es_out_k:'Estimated Range', es_time:'Timeline', es_pkg:'Best Match',
+    es_note:'Initial estimate adjustable to final specs. Domain & paid hosting are quoted separately.',
+    es_wa:'Send Specs on WhatsApp', es_cp:'Copy Specs Summary',
+    pr_k:'Transparent Plans', pr_h:'Packages for every budget', pr_s:'Clear pricing from 1,000 to 15,000 EGP.',
+    pr_cards:'Packages', pr_cmp:'Quick Compare', from:'From', egp:'EGP', pl_hot:'Most Popular', pl_btn:'Choose Package',
+    pl1_t:'Launch Package', pl1_s:'Ideal for a fast, sharp start online.',
+    pl1_1:'Professional landing page or quick catalog', pl1_2:'Fully responsive on all screen sizes', pl1_3:'Direct WhatsApp & call links', pl1_4:'Delivery in 3 – 5 days',
+    pl2_t:'Business & Stores', pl2_s:'Built for growing companies and shops.',
+    pl2_1:'Multi-section site, store, or platform', pl2_2:'Admin panel for products & offers', pl2_3:'WhatsApp cart & core reports', pl2_4:'Multi-themes & smooth 3D effects',
+    pl3_t:'Platforms & Enterprise', pl3_s:'Complete EdTech or business systems.',
+    pl3_1:'Full educational or commercial systems', pl3_2:'Dashboards with PDF & Excel exports', pl3_3:'QR certificates & content protection', pl3_4:'Custom build & post-launch care',
+    cmp_feat:'Feature', c_r1:'Mobile & Desktop Responsive', c_r2:'Direct WhatsApp Integration', c_r3:'Admin Panel & CMS',
+    c_r4:'Multi-Themes & 3D FX', c_r5:'Bilingual (AR / EN)', c_r6:'Exams, QR Certs & PDF/Excel', c_opt:'Optional',
+    pr_note:'Custom domain, paid hosting, and external third-party services are priced separately based on client choice.',
+    fq_k:'Everything Clear', fq_h:'Frequently Asked Questions',
+    ct_k:'Let’s Build', ct_h:'Tell me about your idea', ct_s:'Fill the form or reach out directly — your brief opens ready in WhatsApp.',
+    ct_ph_l:'Phone & WhatsApp', btn_copy:'Copy', ct_wa:'WhatsApp Now', ct_call:'Call Me',
+    ci1_t:'Fast Same-Day Reply', ci1_s:'Direct talk with zero middlemen',
+    ci2_t:'Preview Before Final Delivery', ci2_s:'Follow progress live via staging link',
+    ci3_t:'Publish-Ready Link', ci3_s:'Ready for GitHub Pages or custom domain',
+    f_name:'Your Name', f_type:'Project Type', f_budget:'Approximate Budget', f_style:'Preferred Theme', f_desc:'Idea Details',
+    opt_co:'Company / Brand Site', opt_st:'Online Store / Catalog', opt_ed:'Educational Platform', opt_app:'Web App / Dashboard', opt_lp:'Landing Page',
+    opt_ns:'Not Decided Yet', f_send:'Send on WhatsApp',
+    ft_copy:'All rights reserved © MARWAN DEV — Designed & developed by Marwan Ahmed Hassan',
+    btn_sim_req:'Request Similar Site', btn_close:'Close',
+    sh_title:'🔗 Share & Publish Link', sh_desc:'Copy the current page link or upload index.html to GitHub Pages for a permanent live URL:',
+    sh_gh_t:'Free GitHub Pages Publish Steps:',
+    sh_s1:'Open your GitHub repository (e.g. my-portfolio- or a new repo).',
+    sh_s2:'Replace index.html with this upgraded file and Commit.',
+    sh_s3:'In Settings → Pages, enable the main branch to go live immediately.',
+    sh_open_old:'Open Current GitHub Link'
+  }
+};
+
+const origAR = {};
+function snapshotAR(){
+  $$('[data-i18n]').forEach(el => { origAR[el.dataset.i18n] = el.textContent; });
+}
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  $('#langBtn').textContent = l === 'ar' ? 'EN' : 'عربي';
+  document.title = l === 'ar'
+    ? 'MARWAN DEV | مروان أحمد حسن — مطور مواقع ومنصات 3D'
+    : 'MARWAN DEV | Marwan Ahmed Hassan — 3D Web & Platform Developer';
+  $$('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    el.textContent = (l === 'en' && I18N.en[k]) ? I18N.en[k] : (origAR[k] ?? el.textContent);
+  });
+  try { localStorage.setItem('md2-lang', l); } catch(e){}
+  renderThemeButtons();
+  renderSamples();
+  renderEstimatorUI();
+  updateEstimator();
+  renderFAQ();
+  renderSkillBars($('#skillTabs .tab-btn.active')?.dataset.cat || 'all');
+  const formSel = $('#formThemeSel');
+  if (formSel) {
+    const themeMap = {
+      'شتاء الفرو الكثيف': ['❄️ شتاء الفرو الكثيف', '❄️ Arctic Thick Fur'],
+      'فرو الثلج الأبيض': ['🧊 فرو الثلج الأبيض', '🧊 Snow Fox White'],
+      'كوزموس نيون 3D': ['🌌 كوزموس نيون 3D', '🌌 Cyber Obsidian 3D'],
+      'نهار رخامي فاخر': ['☀️ نهار رخامي فاخر', '☀️ Pearl Marble'],
+      'ساكورا الربيع': ['🌸 ساكورا الربيع', '🌸 Sakura Silk'],
+      'بركان الذهب': ['🔥 بركان الذهب', '🔥 Molten Gold']
+    };
+    [...formSel.options].forEach(opt => {
+      if (themeMap[opt.value]) opt.textContent = themeMap[opt.value][l === 'ar' ? 0 : 1];
+    });
+  }
+  const activeSk = SKILLS[activeSkillIdx];
+  if (activeSk) {
+    $('#selSkillName').textContent = `${activeSk.name} · ${activeSk.pct}%`;
+    $('#selSkillDesc').textContent = l === 'ar' ? activeSk.ar : activeSk.en;
+  }
+  $('#fxToggle').textContent = l==='ar'
+    ? (fxOn ? 'المؤثرات: شغالة' : 'المؤثرات: متوقفة')
+    : (fxOn ? 'FX: On' : 'FX: Off');
+}
+
+/* =========================================================
+   5. HERO 3D CUBES + INTERACTIVE CLICK SPIN
+   ========================================================= */
+function buildCubes(id, word, offset){
+  const row = document.getElementById(id);
+  row.innerHTML = '';
+  [...word].forEach((ch, i) => {
+    const d = document.createElement('div');
+    d.className = 'cube';
+    d.style.setProperty('--i', i + offset);
+    d.innerHTML = `<b>${ch}</b><b>${ch}</b><b>${ch}</b><b>.</b><b>${ch}</b><b>.</b>`;
+    d.addEventListener('click', (e) => {
+      e.stopPropagation();
+      d.classList.remove('spin');
+      void d.offsetWidth;
+      d.classList.add('spin');
+      spawnBurst(e.clientX, e.clientY, 16);
+    });
+    row.appendChild(d);
+  });
+}
+buildCubes('row1', 'MARWAN', 0);
+buildCubes('row2', 'DEV', 6);
+
+// Pointer tilt & drag orbit on hero stage
+const heroStage = $('#heroStage'), heroScene = $('#heroScene');
+let stageRX = 0, stageRY = 0, dragX = 0, dragY = 0, dragging = false, lastPX = 0, lastPY = 0;
+
+heroStage.addEventListener('pointerdown', e => {
+  if (e.target.closest('.cube')) return;
+  dragging = true; lastPX = e.clientX; lastPY = e.clientY;
+  spawnBurst(e.clientX, e.clientY, 10);
+});
+window.addEventListener('pointerup', () => dragging = false);
+heroStage.addEventListener('pointermove', e => {
+  const b = heroStage.getBoundingClientRect();
+  const nx = (e.clientX - b.left) / b.width - 0.5;
+  const ny = (e.clientY - b.top) / b.height - 0.5;
+  if (dragging) {
+    dragY += (e.clientX - lastPX) * 0.008;
+    dragX += (e.clientY - lastPY) * 0.008;
+    lastPX = e.clientX; lastPY = e.clientY;
+  }
+  stageRY = nx * 20; stageRX = -ny * 14;
+  heroScene.style.transform = `rotateY(${stageRY}deg) rotateX(${stageRX}deg)`;
+});
+heroStage.addEventListener('pointerleave', () => {
+  heroScene.style.transform = 'rotateY(0deg) rotateX(0deg)';
+});
+
+/* Global cursor sheen over fur + tilt cards spotlight */
+document.addEventListener('pointermove', e => {
+  document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+  document.documentElement.style.setProperty('--my', e.clientY + 'px');
+  windTarget = ((e.clientX / Math.max(1, innerWidth)) - 0.5) * 1.4;
+}, { passive:true });
+
+function bindTiltCards(){
+  $$('.tilt-card').forEach(card => {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = '1';
+    card.addEventListener('pointermove', e => {
+      if (REDUCED || innerWidth < 760) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--gx', (x * 100) + '%');
+      card.style.setProperty('--gy', (y * 100) + '%');
+      card.style.transform = `perspective(900px) rotateX(${(0.5-y)*6}deg) rotateY(${(x-0.5)*7}deg) translateY(-3px)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+}
+bindTiltCards();
+
+/* =========================================================
+   6. REAL-TIME 3D PROJECTION CANVAS BEHIND HERO CUBES
+   Custom 3D icosahedron crystal + dual orbital rings
+   ========================================================= */
+const hCanvas = $('#hero3d'), hCtx = hCanvas.getContext('2d');
+let hw = 0, hh = 0, hRotX = 0.2, hRotY = 0;
+
+function resizeHero3D(){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  hw = heroStage.clientWidth; hh = heroStage.clientHeight;
+  hCanvas.width = hw * dpr; hCanvas.height = hh * dpr;
+  hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+// Icosahedron vertices & edges
+const phi = (1 + Math.sqrt(5)) / 2;
+const icoV = [
+  [-1, phi, 0],[1, phi, 0],[-1,-phi, 0],[1,-phi, 0],
+  [0,-1, phi],[0, 1, phi],[0,-1,-phi],[0, 1,-phi],
+  [phi, 0,-1],[phi, 0, 1],[-phi, 0,-1],[-phi, 0, 1]
+].map(v => { const l = Math.hypot(...v); return v.map(x => x / l); });
+const icoE = [];
+for(let i = 0; i < icoV.length; i++){
+  for(let j = i + 1; j < icoV.length; j++){
+    const dist = Math.hypot(icoV[i][0]-icoV[j][0], icoV[i][1]-icoV[j][1], icoV[i][2]-icoV[j][2]);
+    if (dist < 1.1) icoE.push([i, j]);
+  }
+}
+// Orbital ring points
+const ring1 = Array.from({length: 48}, (_, i) => {
+  const a = (i / 48) * Math.PI * 2;
+  return [Math.cos(a) * 1.48, Math.sin(a) * 0.24, Math.sin(a) * 1.48];
+});
+const ring2 = Array.from({length: 36}, (_, i) => {
+  const a = (i / 36) * Math.PI * 2;
+  return [Math.cos(a) * 1.72, Math.cos(a) * 0.42, Math.sin(a) * 1.72];
+});
+
+function proj3D(p, rx, ry, scale, cx, cy){
+  const cy1 = Math.cos(ry), sy1 = Math.sin(ry);
+  const cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+  let x = p[0]*cy1 - p[2]*sy1;
+  let z = p[0]*sy1 + p[2]*cy1;
+  let y = p[1]*cx1 - z*sx1;
+  z = p[1]*sx1 + z*cx1;
+  const f = 4.2 / (4.2 + z);
+  return { x: cx + x * scale * f, y: cy + y * scale * f, z, f };
+}
+
+function drawHero3D(){
+  hCtx.clearRect(0, 0, hw, hh);
+  if (!REDUCED) {
+    hRotY += 0.0045 + dragY * 0.14;
+    hRotX += 0.0018 + dragX * 0.14;
+    dragX *= 0.92; dragY *= 0.92;
+  }
+  const styles = getComputedStyle(document.documentElement);
+  const colA = styles.getPropertyValue('--a').trim() || '#93d5ff';
+  const colB = styles.getPropertyValue('--b').trim() || '#f5c879';
+  const scale = Math.min(hw, hh) * 0.42;
+  const cx = hw / 2, cy = hh / 2;
+
+  // Soft core halo
+  const g = hCtx.createRadialGradient(cx, cy, 10, cx, cy, scale * 1.6);
+  g.addColorStop(0, theme==='snowfox' || theme==='pearl' ? 'rgba(22,104,184,0.12)' : 'rgba(147,213,255,0.16)');
+  g.addColorStop(1, 'transparent');
+  hCtx.fillStyle = g;
+  hCtx.fillRect(0, 0, hw, hh);
+
+  // Draw wireframe geodesic crystal
+  const pv = icoV.map(v => proj3D(v, hRotX, hRotY, scale, cx, cy));
+  hCtx.lineWidth = 1.25;
+  icoE.forEach(([i, j]) => {
+    const a = pv[i], b = pv[j];
+    const avgZ = (a.z + b.z) * 0.5;
+    hCtx.globalAlpha = Math.max(0.10, 0.42 - avgZ * 0.22);
+    hCtx.strokeStyle = avgZ < 0 ? colA : colB;
+    hCtx.beginPath(); hCtx.moveTo(a.x, a.y); hCtx.lineTo(b.x, b.y); hCtx.stroke();
+  });
+
+  // Vertices sparkle
+  pv.forEach(p => {
+    hCtx.globalAlpha = Math.max(0.2, 0.85 - p.z * 0.35);
+    hCtx.fillStyle = theme==='snowfox' || theme==='pearl' ? colA : '#ffffff';
+    hCtx.beginPath(); hCtx.arc(p.x, p.y, 2.6 * p.f, 0, Math.PI*2); hCtx.fill();
+  });
+
+  // Orbital rings
+  [[ring1, colA, 0.28, hRotY * 0.7], [ring2, colB, 0.22, -hRotY * 0.5]].forEach(([pts, col, al, ry]) => {
+    hCtx.strokeStyle = col; hCtx.globalAlpha = al; hCtx.lineWidth = 1.2;
+    hCtx.beginPath();
+    pts.forEach((pt, idx) => {
+      const q = proj3D(pt, hRotX * 0.5 + 0.35, ry, scale, cx, cy);
+      if (idx === 0) hCtx.moveTo(q.x, q.y); else hCtx.lineTo(q.x, q.y);
+    });
+    hCtx.closePath(); hCtx.stroke();
+  });
+  hCtx.globalAlpha = 1;
+}
+
+/* =========================================================
+   7. FULL-VIEWPORT ATMOSPHERIC FX CANVAS
+   Snowflakes (3D parallax) / Stars / Sakura Petals / Embers
+   + Interactive Click Burst Particles
+   ========================================================= */
+const fxCanvas = $('#fxCanvas'), fxCtx = fxCanvas.getContext('2d');
+let fw = 0, fh = 0, particles = [], bursts = [], wind = 0, windTarget = 0;
+
+function resizeFX(){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  fw = innerWidth; fh = innerHeight;
+  fxCanvas.width = fw * dpr; fxCanvas.height = fh * dpr;
+  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function particleCount(){
+  const base = innerWidth < 640 ? 48 : 95;
+  const mult = furLevel === 'light' ? 0.45 : furLevel === 'blizzard' ? 1.8 : 1;
+  return Math.round(base * mult);
+}
+
+function resetParticles(){
+  const n = particleCount();
+  particles = Array.from({length: n}, () => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    z: 0.3 + Math.random() * 1.1,
+    r: 1.4 + Math.random() * 4.2,
+    vy: 0.5 + Math.random() * 1.4,
+    vx: (Math.random() - 0.5) * 0.7,
+    rot: Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.03,
+    kind: Math.random() > 0.8 ? 'crystal' : 'soft'
+  }));
+}
+
+function spawnBurst(x, y, count=14){
+  if (!fxOn || REDUCED) return;
+  const col = getComputedStyle(document.documentElement).getPropertyValue('--a').trim();
+  for(let i = 0; i < count; i++){
+    const a = Math.random() * Math.PI * 2, sp = 1.6 + Math.random() * 4.2;
+    bursts.push({ x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: 1, r: 2 + Math.random()*3.5, col: i%3===0 ? '#fff' : col });
+  }
+}
+
+function drawCrystal(x, y, r, rot, col){
+  fxCtx.save();
+  fxCtx.translate(x, y); fxCtx.rotate(rot);
+  fxCtx.strokeStyle = col; fxCtx.lineWidth = Math.max(0.8, r * 0.16);
+  for(let k = 0; k < 3; k++){
+    fxCtx.beginPath(); fxCtx.moveTo(-r, 0); fxCtx.lineTo(r, 0); fxCtx.stroke();
+    fxCtx.rotate(Math.PI / 3);
+  }
+  fxCtx.restore();
+}
+
+function drawFX(){
+  fxCtx.clearRect(0, 0, fw, fh);
+  if (!fxOn) return;
+  wind += (windTarget - wind) * 0.04;
+  const isSnow = (theme === 'winter' || theme === 'snowfox');
+  const isSakura = theme === 'sakura';
+  const isVolcano = theme === 'volcano';
+  const isObsidian = theme === 'obsidian';
+
+  for(const p of particles){
+    if (!REDUCED){
+      if (isVolcano || isObsidian) {
+        p.y -= p.vy * p.z * (isVolcano ? 1.15 : 0.35);
+        p.x += p.vx + wind * 0.4;
+      } else {
+        p.y += p.vy * p.z * (isSnow ? (furLevel==='blizzard'?1.9:1.1) : 0.85);
+        p.x += Math.sin(p.rot) * 0.65 + wind * p.z * (isSnow ? 1.2 : 0.5);
+      }
+      p.rot += p.vr;
+    }
+    if (p.y > fh + 16) { p.y = -16; p.x = Math.random() * fw; }
+    if (p.y < -20) { p.y = fh + 14; p.x = Math.random() * fw; }
+    if (p.x > fw + 18) p.x = -16;
+    if (p.x < -18) p.x = fw + 16;
+
+    if (isSnow) {
+      const col = theme === 'snowfox' ? 'rgba(90,148,210,0.55)' : 'rgba(240,248,255,0.88)';
+      if (p.kind === 'crystal' && p.r > 3.2) {
+        fxCtx.globalAlpha = 0.72 * p.z;
+        drawCrystal(p.x, p.y, p.r * 1.45, p.rot, theme==='snowfox'?'#4f8ec9':'#e6f4ff');
+      } else {
+        fxCtx.globalAlpha = Math.min(0.95, 0.32 + p.z * 0.42);
+        fxCtx.fillStyle = col;
+        fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r * p.z * 0.85, 0, Math.PI * 2); fxCtx.fill();
+      }
+    } else if (isSakura) {
+      fxCtx.save();
+      fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+      fxCtx.scale(1, 0.55 + Math.sin(p.rot*1.5)*0.3);
+      fxCtx.globalAlpha = 0.72;
+      fxCtx.fillStyle = p.kind === 'crystal' ? '#ffd5e2' : '#ff94b4';
+      fxCtx.beginPath();
+      fxCtx.ellipse(0, 0, p.r * 1.8, p.r, 0, 0, Math.PI * 2);
+      fxCtx.fill();
+      fxCtx.restore();
+    } else if (isVolcano) {
+      fxCtx.globalAlpha = Math.min(0.9, 0.35 + p.z * 0.35);
+      fxCtx.fillStyle = p.kind === 'crystal' ? '#ffd166' : '#ff7b29';
+      fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r * 0.7, 0, Math.PI * 2); fxCtx.fill();
+    } else if (isObsidian) {
+      fxCtx.globalAlpha = 0.25 + 0.45 * Math.abs(Math.sin(p.rot * 2));
+      fxCtx.fillStyle = p.kind === 'crystal' ? '#f4c56a' : '#26e0ff';
+      fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r * 0.55, 0, Math.PI * 2); fxCtx.fill();
+    } else {
+      fxCtx.globalAlpha = 0.22 + p.z * 0.14;
+      fxCtx.fillStyle = p.kind === 'crystal' ? '#b07a24' : '#0d6e78';
+      fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r * 0.65, 0, Math.PI * 2); fxCtx.fill();
+    }
+  }
+
+  // Click bursts
+  for(let i = bursts.length - 1; i >= 0; i--){
+    const b = bursts[i];
+    b.x += b.vx; b.y += b.vy; b.vx *= 0.94; b.vy *= 0.94; b.life -= 0.032;
+    if (b.life <= 0) { bursts.splice(i, 1); continue; }
+    fxCtx.globalAlpha = b.life;
+    fxCtx.fillStyle = b.col;
+    fxCtx.beginPath(); fxCtx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2); fxCtx.fill();
+  }
+  fxCtx.globalAlpha = 1;
+}
+
+/* =========================================================
+   8. 3D INTERACTIVE SKILLS SPHERE
+   Fibonacci sphere with drag inertia & click-to-inspect
+   ========================================================= */
+const SKILLS = [
+  { name:'HTML5', cat:'front', pct:98, ar:'بناء هيكل دلالي نظيف ومتوافق مع محركات البحث SEO وقارئات الشاشة.', en:'Semantic, accessible markup engineered for SEO and speed.' },
+  { name:'CSS3 / 3D', cat:'front', pct:96, ar:'تصميمات زجاجية وثيمات متقدمة ومكعبات وحركات 3D ناعمة بدون بطء.', en:'Glassmorphism, multi-themes, and silky GPU-accelerated CSS 3D.' },
+  { name:'JavaScript', cat:'front', pct:94, ar:'بناء واجهات ديناميكية، مؤثرات Canvas، حاسبات ذكية، وألعاب متصفح.', en:'Dynamic UIs, custom Canvas engines, estimators, and web games.' },
+  { name:'Responsive UI', cat:'front', pct:99, ar:'توافق كامل مع الموبايل والتابلت والكمبيوتر بدون كسر أو تمرير جانبي.', en:'Fluid pixel-perfect layouts across phone, tablet, and desktop.' },
+  { name:'RTL / LTR', cat:'front', pct:97, ar:'دعم احترافي للغة العربية والإنجليزية مع تبديل فوري للاتجاه والمحتوى.', en:'Seamless bilingual Arabic/English interfaces with instant toggle.' },
+  { name:'UI / UX', cat:'front', pct:93, ar:'تجربة مستخدم واضحة تقود الزائر بسرعة للتواصل أو الشراء أو الحجز.', en:'Clear user journeys designed to boost engagement and conversion.' },
+  { name:'EdTech Systems', cat:'sys', pct:95, ar:'منصات تعليمية متكاملة للمدرسين والسناتر بالمحاضرات والامتحانات.', en:'Full tutoring platforms with courses, exams, and student tracking.' },
+  { name:'QR Certificates', cat:'sys', pct:94, ar:'توليد شهادات تقدير موثقة برمز QR فريد للتحقق الفوري.', en:'Tamper-proof QR-verified student certificates.' },
+  { name:'PDF / Excel', cat:'sys', pct:92, ar:'تصدير تقارير الدرجات والبيانات بضغطة زر للطباعة والأرشفة.', en:'One-click grade & business report exports in PDF and Excel.' },
+  { name:'Dashboards', cat:'sys', pct:93, ar:'لوحات تحكم عملية لإدارة المنتجات والأسعار والعروض والمستخدمين.', en:'Practical admin panels for products, offers, and analytics.' },
+  { name:'WhatsApp API', cat:'sys', pct:98, ar:'تحويل السلة والنماذج مباشرة إلى رسائل واتساب منسقة وجاهزة للرد.', en:'Turn carts and briefs into neatly formatted WhatsApp orders.' },
+  { name:'E-Commerce', cat:'sys', pct:91, ar:'متاجر وكتالوجات بفلاتر ذكية وخصومات وتجربة شراء سريعة.', en:'Fast online stores and catalogs with smart filters and discounts.' },
+  { name:'Performance', cat:'perf', pct:96, ar:'تحسين سرعة التحميل والأصول لتفتح الصفحة فورًا على باقات الموبايل.', en:'Lean code & optimized rendering for instant mobile loads.' },
+  { name:'SEO Ready', cat:'perf', pct:90, ar:'تهيئة العناوين والوصف وبنية الصفحة للظهور بشكل أقوى في جوجل.', en:'Structured meta tags and semantic headings for search visibility.' },
+  { name:'Security', cat:'perf', pct:89, ar:'حماية المحتوى التعليمي والنماذج والالتزام بأفضل ممارسات الويب.', en:'Content protection best practices and clean client-side validation.' },
+  { name:'3D Canvas', cat:'perf', pct:90, ar:'محركات ثلاثية الأبعاد مخصصة تعمل بسلاسة بدون مكتبات ثقيلة.', en:'Custom zero-dependency 3D projection visuals at smooth 60fps.' }
+];
+
+const sCanvas = $('#skillsCanvas'), sCtx = sCanvas.getContext('2d');
+let sw = 0, sh = 0, sRotX = 0.25, sRotY = 0, sDrag = false, sVX = 0.002, sVY = 0.005, sLPX = 0, sLPY = 0;
+let projectedSkills = [];
+let activeSkillIdx = 2;
+
+const spherePts = SKILLS.map((sk, i) => {
+  const N = SKILLS.length;
+  const y = 1 - (i / (N - 1)) * 2;
+  const rad = Math.sqrt(Math.max(0, 1 - y * y));
+  const theta = 2.3999632297 * i;
+  return { x: Math.cos(theta) * rad, y, z: Math.sin(theta) * rad, sk, idx: i };
+});
+
+function resizeSkills(){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  sw = sCanvas.clientWidth; sh = sCanvas.clientHeight;
+  sCanvas.width = sw * dpr; sCanvas.height = sh * dpr;
+  sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function drawSkills(){
+  sCtx.clearRect(0, 0, sw, sh);
+  if (!sDrag && !REDUCED) {
+    sRotY += sVY; sRotX += sVX;
+    sVX *= 0.992; sVY = sVY * 0.985 + 0.0045 * 0.015;
+  }
+  const cx = sw / 2, cy = sh / 2, R = Math.min(sw, sh) * 0.36;
+  const st = getComputedStyle(document.documentElement);
+  const colA = st.getPropertyValue('--a').trim();
+  const colB = st.getPropertyValue('--b').trim();
+  const colInk = st.getPropertyValue('--ink').trim();
+  const colCard = st.getPropertyValue('--card-strong').trim();
+
+  // Subtle sphere outline circle
+  sCtx.beginPath(); sCtx.arc(cx, cy, R * 1.02, 0, Math.PI * 2);
+  sCtx.strokeStyle = colA; sCtx.globalAlpha = 0.16; sCtx.lineWidth = 1; sCtx.stroke();
+
+  projectedSkills = spherePts.map(pt => {
+    const p = proj3D([pt.x, pt.y, pt.z], sRotX, sRotY, R, cx, cy);
+    return { ...p, sk: pt.sk, idx: pt.idx };
+  }).sort((a, b) => b.z - a.z);
+
+  // Connecting faint chords
+  sCtx.lineWidth = 0.7;
+  for(let i = 0; i < projectedSkills.length; i++){
+    for(let j = i + 1; j < projectedSkills.length; j++){
+      const a = projectedSkills[i], b = projectedSkills[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < R * 0.78) {
+        sCtx.globalAlpha = Math.max(0.03, 0.12 * (1 - d / (R * 0.78)));
+        sCtx.strokeStyle = colA;
+        sCtx.beginPath(); sCtx.moveTo(a.x, a.y); sCtx.lineTo(b.x, b.y); sCtx.stroke();
+      }
+    }
+  }
+
+  const orderedSkills = projectedSkills.slice().sort((a, b) => (a.idx === activeSkillIdx ? 1 : b.idx === activeSkillIdx ? -1 : 0));
+  orderedSkills.forEach(p => {
+    const isAct = p.idx === activeSkillIdx;
+    const alpha = Math.max(0.28, Math.min(1, 0.65 - p.z * 0.45));
+    const fs = Math.round((isAct ? 13 : 11.5) + (p.f - 0.75) * 8);
+    sCtx.font = `700 ${fs}px Poppins, Cairo, sans-serif`;
+    const tw = sCtx.measureText(p.sk.name).width;
+    const pw = tw + 18, ph = fs + 12;
+
+    sCtx.globalAlpha = isAct ? 1 : alpha;
+    sCtx.fillStyle = isAct ? colA : colCard;
+    sCtx.strokeStyle = isAct ? colB : colA;
+    sCtx.lineWidth = isAct ? 2.2 : 1;
+    roundRect(sCtx, p.x - pw/2, p.y - ph/2, pw, ph, ph/2);
+    sCtx.fill(); sCtx.stroke();
+
+    sCtx.fillStyle = isAct ? (theme==='snowfox'||theme==='pearl'?'#fff':'#061322') : colInk;
+    sCtx.textAlign = 'center'; sCtx.textBaseline = 'middle';
+    sCtx.fillText(p.sk.name, p.x, p.y + 0.5);
+    p.hitW = pw/2; p.hitH = ph/2;
+  });
+  sCtx.globalAlpha = 1;
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+}
+
+sCanvas.addEventListener('pointerdown', e => {
+  sDrag = true; sLPX = e.clientX; sLPY = e.clientY;
+  const r = sCanvas.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  for(let i = projectedSkills.length - 1; i >= 0; i--){
+    const p = projectedSkills[i];
+    if (Math.abs(mx - p.x) <= (p.hitW || 40) && Math.abs(my - p.y) <= (p.hitH || 16)){
+      activeSkillIdx = p.idx;
+      $('#selSkillName').textContent = `${p.sk.name} · ${p.sk.pct}%`;
+      $('#selSkillDesc').textContent = lang === 'ar' ? p.sk.ar : p.sk.en;
+      spawnBurst(e.clientX, e.clientY, 10);
+      break;
+    }
+  }
+});
+window.addEventListener('pointermove', e => {
+  if (!sDrag) return;
+  const dx = e.clientX - sLPX, dy = e.clientY - sLPY;
+  sRotY += dx * 0.008; sRotX += dy * 0.008;
+  sVY = dx * 0.002; sVX = dy * 0.002;
+  sLPX = e.clientX; sLPY = e.clientY;
+});
+window.addEventListener('pointerup', () => sDrag = false);
+
+function renderSkillBars(cat='all'){
+  const list = SKILLS.filter(s => cat==='all' ? true : s.cat === cat).slice(0, 6);
+  $('#skillBars').innerHTML = list.map(s => `
+    <div class="skill-bar-row">
+      <div class="skill-bar-head"><span>${s.name}</span><span style="color:var(--a)">${s.pct}%</span></div>
+      <div class="skill-track"><div class="skill-fill" style="width:${s.pct}%"></div></div>
+    </div>
+  `).join('');
+}
+
+$('#skillTabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab-btn'); if (!b) return;
+  $$('#skillTabs .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+  renderSkillBars(b.dataset.cat);
+});
+
+/* =========================================================
+   9. PORTFOLIO FILTERING
+   ========================================================= */
+$('#workFilters').addEventListener('click', e => {
+  const b = e.target.closest('.tab-btn'); if (!b) return;
+  $$('#workFilters .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+  const wf = b.dataset.wf;
+  $$('#work [data-cat]').forEach(el => {
+    el.style.display = (wf === 'all' || el.dataset.cat === wf) ? '' : 'none';
+  });
+});
+
+/* =========================================================
+   10. 6 SAMPLE BLUEPRINTS & INTERACTIVE PREVIEW MODAL
+   ========================================================= */
+const SAMPLES = [
+  {
+    e:'🧸', g:'linear-gradient(135deg,#e36da8,#5b4fc4)', price:'2,500+', daysAr:'5 – 8 أيام', daysEn:'5 – 8 days',
+    ar:{ n:'متجر ملابس أطفال', p:'كتالوج منتجات بفلاتر المقاس والعمر، عروض، وسلة طلب واتساب.', tag:'تجارة إلكترونية',
+         f:['كتالوج بفلاتر المقاس والعمر واللون','عروض وخصومات موسمية من لوحة التحكم','سلة شراء وإرسال الطلب مباشرة على واتساب'],
+         tiles:[['طقم شتوي فرو','450 ج.م'],['جاكيت مبطن','620 ج.م'],['أطقم مواليد','380 ج.م']] },
+    en:{ n:'Kids Clothing Store', p:'Product catalog with size/age filters, offers, and WhatsApp cart.', tag:'E-Commerce',
+         f:['Catalog filtered by size, age, and color','Seasonal offers controlled from dashboard','WhatsApp cart & direct order checkout'],
+         tiles:[['Fur Winter Set','450 EGP'],['Padded Jacket','620 EGP'],['Newborn Pack','380 EGP']] }
+  },
+  {
+    e:'🏙️', g:'linear-gradient(135deg,#c9963b,#35486e)', price:'4,500+', daysAr:'8 – 14 يوم', daysEn:'8 – 14 days',
+    ar:{ n:'شركة عقارات ومقاولات', p:'معرض مشاريع بصور عالية الجودة، مقارنة وحدات، وحجز معاينة.', tag:'شركات',
+         f:['معرض مشروعات مع فلاتر المنطقة والسعر','عرض تفاصيل الوحدات والمساحات وخطط الدفع','نموذج حجز معاينة وتواصل سريع بالواتساب'],
+         tiles:[['فيلا 320م²','جاهز للاستلام'],['شقة 165م²','مقدم 10%'],['محل تجاري','تسهيلات 5 سنين']] },
+    en:{ n:'Real Estate & Contracting', p:'Project showcase, unit comparisons, and viewing booking forms.', tag:'Corporate',
+         f:['Project gallery filtered by area & budget','Unit specs, floor plans, and payment terms','Instant viewing booking via WhatsApp'],
+         tiles:[['Villa 320m²','Ready Move'],['Flat 165m²','10% Down'],['Retail Unit','5-Year Plan']] }
+  },
+  {
+    e:'☕', g:'linear-gradient(135deg,#d96b38,#8f2d56)', price:'1,800+', daysAr:'4 – 7 أيام', daysEn:'4 – 7 days',
+    ar:{ n:'مطعم / كافيه', p:'منيو تفاعلي سريع بالأقسام، عروض اليوم، وطلب توصيل أونلاين.', tag:'ضيافة',
+         f:['منيو مقسم (مشروبات · وجبات · حلويات) بالصور','بانر عروض اليوم وساعات العمل','طلب سريع عبر واتساب مع حساب الإجمالي'],
+         tiles:[['موكا كراميل','65 ج.م'],['كريب سوبريم','120 ج.م'],['وافل نوتيلا','95 ج.م']] },
+    en:{ n:'Restaurant / Café', p:'Interactive categorized menu, daily specials, and quick ordering.', tag:'Hospitality',
+         f:['Categorized menu with photos and prices','Daily specials banner & opening hours','Direct WhatsApp order with live total'],
+         tiles:[['Caramel Mocha','65 EGP'],['Supreme Crepe','120 EGP'],['Nutella Waffle','95 EGP']] }
+  },
+  {
+    e:'🩺', g:'linear-gradient(135deg,#1d8aa8,#2f5fa8)', price:'3,000+', daysAr:'6 – 10 أيام', daysEn:'6 – 10 days',
+    ar:{ n:'عيادة ذكية', p:'حجز مواعيد بخطوات بسيطة، تعريف بالأطباء، وتأكيد واتساب.', tag:'طبي',
+         f:['صفحة لكل تخصص وملف تعريفي للأطباء','حجز موعد حسب اليوم والفترة المتاحة','تذكير وتأكيد مباشر عبر واتساب والموقع'],
+         tiles:[['د. باطنة','اليوم 5م'],['د. أطفال','اليوم 7م'],['د. أسنان','غداً 3م']] },
+    en:{ n:'Smart Clinic', p:'Easy appointment booking, doctor profiles, and instant confirmation.', tag:'Healthcare',
+         f:['Department pages and full doctor profiles','Appointment booking by day and slot','Direct WhatsApp confirmation & map'],
+         tiles:[['Internal Med','Today 5PM'],['Pediatrics','Today 7PM'],['Dental Care','Tom. 3PM']] }
+  },
+  {
+    e:'🎓', g:'linear-gradient(135deg,#215780,#263c66)', price:'5,500+', daysAr:'10 – 18 يوم', daysEn:'10 – 18 days',
+    ar:{ n:'منصة مدرس / سنتر', p:'محاضرات محمية، امتحانات بمؤقت، بنك أسئلة، وشهادات QR.', tag:'تعليمي',
+         f:['تنظيم الكورسات والمراجعات لكل صف دراسي','امتحانات إلكترونية بتصحيح فوري وتقارير درجات','شهادات QR وتصدير البيانات PDF و Excel'],
+         tiles:[['امتحان وحدة 3','20 سؤال'],['شهادة QR','معتمدة ✓'],['تقرير Excel','متاح للتحميل']] },
+    en:{ n:'Teacher / Center Platform', p:'Protected lessons, timed exams, question banks, and QR certs.', tag:'EdTech',
+         f:['Courses organized by grade and subject','Auto-graded online exams & reports','QR certificates & PDF/Excel exports'],
+         tiles:[['Unit 3 Quiz','20 Qs'],['QR Cert','Verified ✓'],['Excel Report','Export Ready']] }
+  },
+  {
+    e:'🏋️', g:'linear-gradient(135deg,#4f4640,#a36b24)', price:'2,500+', daysAr:'5 – 9 أيام', daysEn:'5 – 9 days',
+    ar:{ n:'جيم ومركز لياقة', p:'باقات اشتراك، جدول حصص أسبوعي، وحجز جلسة تجريبية.', tag:'لياقة',
+         f:['عرض باقات الشهر والـ 3 شهور والسنة بوضوح','جدول الحصص والمدربين مع حجز فوري','حاسبة BMI مدمجة وطلب اشتراك واتساب'],
+         tiles:[['شهري','450 ج.م'],['3 شهور','1,150 ج.م'],['VIP تدريب','2,000 ج.م']] },
+    en:{ n:'Gym & Fitness Studio', p:'Membership tiers, weekly class schedule, and trial bookings.', tag:'Fitness',
+         f:['Clear monthly, quarterly, and annual plans','Weekly class calendar & coach profiles','Built-in BMI tool & WhatsApp signup'],
+         tiles:[['Monthly','450 EGP'],['3 Months','1,150 EGP'],['VIP Coach','2,000 EGP']] }
+  }
+];
+
+function renderSamples(){
+  $('#mockGrid').innerHTML = SAMPLES.map((m, i) => {
+    const t = m[lang];
+    return `
+    <article class="plush tilt-card mock-card reveal in">
+      <div class="glare"></div>
+      <div class="mock-art" style="background:${m.g}">
+        <span class="mock-badge">${t.tag}</span>
+        <span class="mock-emoji">${m.e}</span>
+        <span class="mock-price-pill">${lang==='ar'?'من':'From'} ${m.price} ${lang==='ar'?'ج.م':'EGP'}</span>
+      </div>
+      <div class="mock-body">
+        <h3>${t.n}</h3>
+        <p>${t.p}</p>
+        <div class="mock-foot">
+          <button class="btn p s" data-preview="${i}">${lang==='ar'?'معاينة تفاعلية':'Live Preview'}</button>
+          <a class="btn s" target="_blank" rel="noopener" href="${waLink((lang==='ar'?'أريد موقعًا مشابهًا لـ: ':'I want a site similar to: ')+t.n)}">${lang==='ar'?'اطلب مشابه':'Request'}</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  bindTiltCards();
+}
+
+$('#mockGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-preview]'); if (!b) return;
+  const m = SAMPLES[b.dataset.preview], t = m[lang];
+  $('#sdTitle').textContent = `${m.e} ${t.n}`;
+  $('#sdContent').innerHTML = `
+    <div class="dlg-mock">
+      <div class="b-bar"><i class="b-dot"></i><i class="b-dot"></i><i class="b-dot"></i><span class="b-url">marwan-dev.preview/${t.tag.toLowerCase()}</span></div>
+      <div class="dlg-mock-body" style="background:${m.g}2e">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <strong style="font-size:16px">${m.e} ${t.n}</strong>
+          <span style="padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.16);font-size:11.5px">${lang==='ar'?'التنفيذ: '+m.daysAr:'Delivery: '+m.daysEn}</span>
+        </div>
+        <div class="mini-grid">
+          ${t.tiles.map(x => `<div class="mini-tile"><strong>${x[0]}</strong><span style="color:var(--a)">${x[1]}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>
+    <ul class="feat-list" style="margin:0">
+      ${t.f.map(x => `<li>${x}</li>`).join('')}
+    </ul>
+  `;
+  $('#sdWa').href = waLink((lang==='ar'?'أريد موقعًا مشابهًا لنموذج: ':'I want a site like the sample: ') + t.n);
+  sampleDlg.showModal();
+});
+$('#sdClose').onclick = () => sampleDlg.close();
+$('#sdClose2').onclick = () => sampleDlg.close();
+
+/* =========================================================
+   11. INTERACTIVE COST & TIMELINE ESTIMATOR
+   Calibrated to Marwan's exact 1,000 – 15,000 EGP pricing
+   ========================================================= */
+const EST_TYPES = [
+  { id:'lp',  e:'📄', base:1000, days:3, ar:'صفحة هبوط', en:'Landing Page' },
+  { id:'co',  e:'🏢', base:2400, days:6, ar:'موقع شركة', en:'Brand Site' },
+  { id:'st',  e:'🛍️', base:3600, days:9, ar:'متجر إلكتروني', en:'Online Store' },
+  { id:'ed',  e:'🎓', base:6500, days:14, ar:'منصة تعليمية', en:'EdTech Platform' },
+  { id:'app', e:'⚙️', base:7800, days:16, ar:'نظام / لوحة', en:'Custom System' }
+];
+const EST_ADDONS = [
+  { id:'dash', add:1200, days:3, ar:'لوحة تحكم كاملة', en:'Admin Dashboard' },
+  { id:'wa',   add:400,  days:1, ar:'سلة وطلبات واتساب', en:'WhatsApp Cart' },
+  { id:'qr',   add:1500, days:3, ar:'امتحانات وشهادات QR', en:'Exams & QR Certs' },
+  { id:'pdf',  add:800,  days:2, ar:'تصدير PDF / Excel', en:'PDF / Excel Export' },
+  { id:'i18n', add:700,  days:2, ar:'لغتين (عربي / إنجليزي)', en:'AR / EN Bilingual' },
+  { id:'fx3d', add:900,  days:2, ar:'سمات متعددة + 3D', en:'Themes & 3D FX' },
+  { id:'seo',  add:500,  days:1, ar:'تحسين SEO وسرعة', en:'SEO & Speed Boost' },
+  { id:'book', add:900,  days:2, ar:'نظام حجز مواعيد', en:'Booking System' }
+];
+let selType = 'st';
+const selAddons = new Set(['wa', 'fx3d']);
+
+function renderEstimatorUI(){
+  $('#estTypes').innerHTML = EST_TYPES.map(t => `
+    <button type="button" class="est-type ${t.id===selType?'active':''}" data-et="${t.id}">
+      <span class="em">${t.e}</span><span>${t[lang]}</span>
+    </button>
+  `).join('');
+  $('#estAddons').innerHTML = EST_ADDONS.map(a => `
+    <label class="addon-chk">
+      <input type="checkbox" value="${a.id}" ${selAddons.has(a.id)?'checked':''}>
+      <span>${a[lang]} <small style="color:var(--mut)"><bdi dir="ltr">(+${a.add.toLocaleString()})</bdi></small></span>
+    </label>
+  `).join('');
+}
+
+function calcEstimate(){
+  const t = EST_TYPES.find(x => x.id === selType) || EST_TYPES[0];
+  const pages = +$('#pagesRange').value;
+  let total = t.base + Math.max(0, pages - 1) * 220;
+  let days = t.days + Math.floor(Math.max(0, pages - 2) * 0.6);
+  const chosen = [];
+  EST_ADDONS.forEach(a => {
+    if (selAddons.has(a.id)){ total += a.add; days += a.days; chosen.push(a[lang]); }
+  });
+  const low = Math.round(total / 100) * 100;
+  const high = Math.min(18000, Math.round((total * 1.25) / 100) * 100);
+  const pkg = low < 2800
+    ? (lang==='ar'?'الانطلاقة':'Launch Package')
+    : low < 6500
+      ? (lang==='ar'?'الأعمال والمتاجر':'Business & Stores')
+      : (lang==='ar'?'المنصات والشركات':'Platforms & Enterprise');
+  return { t, pages, chosen, low, high, days, pkg };
+}
+
+function updateEstimator(){
+  const r = calcEstimate();
+  $('#pagesVal').textContent = r.pages;
+  $('#estPrice').textContent = `${r.low.toLocaleString()} – ${r.high.toLocaleString()} ${lang==='ar'?'ج.م':'EGP'}`;
+  $('#estDays').textContent = `${r.days} – ${r.days + 4} ${lang==='ar'?'يوم':'days'}`;
+  $('#estPkg').textContent = r.pkg;
+}
+
+$('#estTypes').addEventListener('click', e => {
+  const b = e.target.closest('[data-et]'); if (!b) return;
+  selType = b.dataset.et;
+  $$('#estTypes .est-type').forEach(x => x.classList.toggle('active', x.dataset.et === selType));
+  updateEstimator();
+});
+$('#estAddons').addEventListener('change', e => {
+  if (e.target.type !== 'checkbox') return;
+  if (e.target.checked) selAddons.add(e.target.value); else selAddons.delete(e.target.value);
+  updateEstimator();
+});
+$('#pagesRange').addEventListener('input', updateEstimator);
+
+function estSummaryText(){
+  const r = calcEstimate();
+  return lang === 'ar'
+    ? `السلام عليكم، عملت تقدير مبدئي لمشروعي عبر موقع MARWAN DEV:\n• النوع: ${r.t.ar}\n• عدد الأقسام/الصفحات: ${r.pages}\n• الإضافات: ${r.chosen.length?r.chosen.join('، '):'بدون إضافات'}\n• الميزانية التقريبية: ${r.low.toLocaleString()} – ${r.high.toLocaleString()} ج.م\n• الباقة المقترحة: ${r.pkg}\nعايز نبدأ نتفق على التفاصيل.`
+    : `Hello Marwan, here is my project estimate from MARWAN DEV:\n• Type: ${r.t.en}\n• Pages/Sections: ${r.pages}\n• Add-ons: ${r.chosen.length?r.chosen.join(', '):'None'}\n• Est. Budget: ${r.low.toLocaleString()} – ${r.high.toLocaleString()} EGP\n• Match: ${r.pkg}\nLet's discuss the details.`;
+}
+
+$('#estWaBtn').onclick = () => window.open(waLink(estSummaryText()), '_blank', 'noopener');
+$('#estCopyBtn').onclick = () => copyText(estSummaryText(), lang==='ar'?'تم نسخ ملخص المواصفات ✓':'Specs copied ✓');
+
+/* =========================================================
+   12. PRICING VIEW TOGGLE & PLAN SHORTCUT
+   ========================================================= */
+$('#pvCards').onclick = () => {
+  $('#pvCards').classList.add('active'); $('#pvTable').classList.remove('active');
+  $('#prCards').style.display = 'grid'; $('#prTable').classList.remove('show');
+};
+$('#pvTable').onclick = () => {
+  $('#pvTable').classList.add('active'); $('#pvCards').classList.remove('active');
+  $('#prCards').style.display = 'none'; $('#prTable').classList.add('show');
+};
+$$('[data-plan]').forEach(a => a.addEventListener('click', () => {
+  const ta = $('#contactForm textarea[name="d"]');
+  ta.value = (lang==='ar'?'مهتم بـ: ':'Interested in: ') + a.dataset.plan + '.\n';
+}));
+
+/* =========================================================
+   13. FAQ ACCORDION
+   ========================================================= */
+const FAQS = [
+  { ar:['ما مدة تنفيذ الموقع أو المنصة؟','تتراوح بين 3 إلى 5 أيام لصفحات الهبوط والكتالوجات السريعة، و7 إلى 14 يومًا للمتاجر، و14 إلى 28 يومًا للمنصات التعليمية والأنظمة المتكاملة.'],
+    en:['How long does it take to build a site?','3–5 days for landing pages and quick catalogs, 7–14 days for online stores, and 14–28 days for full educational platforms and systems.'] },
+  { ar:['هل الموقع سيعمل بشكل ممتاز على الموبايل؟','نعم 100% — كل موقع يُصمم ويُختبر أولًا على شاشات الموبايل والتابلت والكمبيوتر ليعمل بسلاسة وسرعة عالية.'],
+    en:['Will my site work smoothly on mobile?','Yes 100% — every project is built mobile-first and tested across phones, tablets, and desktops.'] },
+  { ar:['هل يشمل السعر الدومين والاستضافة المدفوعة؟','تكلفة التصميم والبرمجة واضحة داخل الباقة. أما الدومين الخاص والاستضافة المدفوعة أو الخدمات الخارجية الإضافية فتُحدد بشكل منفصل، مع إمكانية النشر المجاني على GitHub Pages للمواقع الثابتة.'],
+    en:['Are domain and paid hosting included?','Design and development are included in each package. Custom domains and paid hosting are priced separately, and static sites can be deployed free on GitHub Pages.'] },
+  { ar:['هل أستطيع طلب تعديلات بعد معاينة النسخة الأولى؟','بالتأكيد! تستلم رابط معاينة مباشر قبل التسليم النهائي لمراجعة التصميم والمحتوى وطلب التعديلات المتفق عليها.'],
+    en:['Can I request revisions after the first preview?','Absolutely. You receive a live staging link to review design and content and request agreed revisions before launch.'] },
+  { ar:['كيف أتابع حالة مشروعي وطريقة التواصل؟','التواصل يتم مباشرة مع مروان عبر واتساب أو الهاتف (01221599078) بدون أي وسطاء لضمان سرعة التنفيذ والرد.'],
+    en:['How do we communicate during the project?','Directly with Marwan via WhatsApp or phone (01221599078) with zero middlemen for fast updates.'] },
+  { ar:['هل يمكن إضافة أكثر من سمة (ثيم) ولغة عربية/إنجليزية؟','نعم، كما ترى في هذا الموقع بالضبط — يمكن تجهيز سمات متعددة مثل سمة الشتاء بالفرو الكثيف أو الوضع الداكن/الفاتح مع تبديل فوري بين العربي والإنجليزي.'],
+    en:['Can you add multiple themes and AR/EN switching?','Yes, just like this site — custom themes (including thick winter fur, dark, and light) and instant AR/EN toggles can be built right in.'] }
+];
+
+function renderFAQ(){
+  $('#faqList').innerHTML = FAQS.map((f, i) => `
+    <div class="plush faq-item ${i===0?'open':''}">
+      <button class="faq-q" type="button" aria-expanded="${i===0}">
+        <span>${f[lang][0]}</span>
+        <span class="faq-plus">+</span>
+      </button>
+      <div class="faq-a">${f[lang][1]}</div>
+    </div>
+  `).join('');
+}
+$('#faqList').addEventListener('click', e => {
+  const q = e.target.closest('.faq-q'); if (!q) return;
+  const item = q.parentElement;
+  const isOpen = item.classList.toggle('open');
+  q.setAttribute('aria-expanded', String(isOpen));
+});
+
+/* =========================================================
+   14. CONTACT FORM, COPY & SHARE MODAL
+   ========================================================= */
+async function copyText(text, msg){
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    toast(msg);
+  }
+}
+
+$('#copyPhoneBtn').onclick = () => copyText('01221599078', lang==='ar'?'تم نسخ الرقم 01221599078 ✓':'Copied 01221599078 ✓');
+
+$('#contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const msg = lang === 'ar'
+    ? `السلام عليكم، أنا ${f.n.value}\n• نوع المشروع: ${f.t.value}\n• الميزانية: ${f.b.value}\n• السمة المفضلة: ${f.s.value}\n• التفاصيل: ${f.d.value}`
+    : `Hello Marwan, I am ${f.n.value}\n• Project Type: ${f.t.value}\n• Budget: ${f.b.value}\n• Preferred Theme: ${f.s.value}\n• Details: ${f.d.value}`;
+  window.open(waLink(msg), '_blank', 'noopener');
+});
+
+function openShare(){
+  const url = /^https?:/.test(location.href) && !location.hostname.includes('localhost')
+    ? location.href
+    : 'https://cane-studio-dev.github.io/my-portfolio-/';
+  $('#shareUrlInp').value = url;
+  shareDlg.showModal();
+}
+$('#shareBtnTop').onclick = openShare;
+$('#shareBtnMob').onclick = () => { $('#mobDrawer').classList.remove('open'); openShare(); };
+$('#heroShareBtn').onclick = openShare;
+$('#copyUrlBtn').onclick = () => copyText($('#shareUrlInp').value, lang==='ar'?'تم نسخ الرابط بنجاح ✓':'Link copied ✓');
+
+/* =========================================================
+   15. STUDIO POPOVER, DRAWER, SCROLL PROGRESS & COUNTERS
+   ========================================================= */
+const studioPop = $('#studioPop'), studioBtn = $('#studioBtn');
+studioBtn.onclick = e => {
+  e.stopPropagation();
+  const o = studioPop.classList.toggle('open');
+  studioBtn.setAttribute('aria-expanded', String(o));
+};
+$('#closeStudio').onclick = () => { studioPop.classList.remove('open'); studioBtn.setAttribute('aria-expanded', 'false'); };
+document.addEventListener('click', e => {
+  if (!studioPop.contains(e.target) && !studioBtn.contains(e.target)) studioPop.classList.remove('open');
+});
+$('#furRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-fur]'); if (b) setFurLevel(b.dataset.fur);
+});
+$('#fxToggle').onclick = () => {
+  fxOn = !fxOn;
+  $('#fxToggle').textContent = lang==='ar' ? (fxOn?'المؤثرات: شغالة':'المؤثرات: متوقفة') : (fxOn?'FX: On':'FX: Off');
+  if (!fxOn) fxCtx.clearRect(0, 0, fw, fh);
+};
+$('#langBtn').onclick = () => setLang(lang === 'ar' ? 'en' : 'ar');
+$('#menuBtn').onclick = () => $('#mobDrawer').classList.add('open');
+$('#mobClose').onclick = () => $('#mobDrawer').classList.remove('open');
+$('#mobDrawer').addEventListener('click', e => { if (e.target === $('#mobDrawer') || e.target.closest('.mob-link')) $('#mobDrawer').classList.remove('open'); });
+$('#topBtn').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('#progBar').style.width = (h > 0 ? Math.min(100, (scrollY / h) * 100) : 0) + '%';
+}, { passive: true });
+
+// Click snow/sparkle burst anywhere on empty background
+document.addEventListener('click', e => {
+  if (e.target.closest('button,a,input,select,textarea,dialog,.studio-pop')) return;
+  spawnBurst(e.clientX, e.clientY, 10);
+});
+
+// Reveal on scroll + animated stat counters
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(el => {
+      if (el._done) return; el._done = true;
+      const target = +el.dataset.count, suf = el.dataset.suffix || '';
+      const t0 = performance.now(), dur = 900;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+    io.unobserve(en.target);
+  });
+}, { threshold: 0.12 });
+$$('.reveal').forEach(el => io.observe(el));
+
+/* =========================================================
+   16. INIT & MAIN ANIMATION LOOP
+   ========================================================= */
+snapshotAR();
+setTheme(theme);
+setFurLevel(furLevel);
+setLang(lang);
+
+function handleResize(){
+  resizeHero3D();
+  resizeFX();
+  resizeSkills();
+}
+window.addEventListener('resize', handleResize);
+handleResize();
+resetParticles();
+
+function tick(){
+  drawHero3D();
+  drawFX();
+  drawSkills();
+  requestAnimationFrame(tick);
+}
+tick();
+
+})();
 </script>
 </body>
 </html>

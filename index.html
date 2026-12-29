@@ -918,6 +918,819 @@ html[lang="en"] .dlg-mock-body{direction:ltr}
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* =========================================================
+   MOBILE STABILITY HARDENING (Zero Random Movement / Overflow)
+   ========================================================= */
+html,body{
+  overflow-x:clip;
+  max-width:100%;
+  overscroll-behavior-x:none;
+  -webkit-tap-highlight-color:transparent;
+}
+main{overflow-x:clip;max-width:100%}
+button,a,label,.app-tile,.t-chip{touch-action:manipulation}
+body.app-lock{overflow:hidden;overscroll-behavior:none}
+.hero-stage{max-width:100%;overflow:hidden}
+.plush{min-width:0}
+@media(max-width:1160px){
+  .nav-links{gap:13px;font-size:13px}
+}
+@media(max-width:900px){
+  .fur-cap:not(.nav-fur){left:0;right:0}
+  .plush{backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15)}
+  .toast{max-width:calc(100vw - 28px);white-space:normal;text-align:center;line-height:1.4;font-size:13px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 14px}
+  .sec-head{padding:14px 16px;margin-bottom:22px}
+  .btn{padding:11px 16px;font-size:14px}
+  nav.top .wrap{gap:8px;height:62px}
+  nav.top .brand{font-size:15.5px;gap:7px}
+  nav.top .nav-ctl{gap:6px}
+  nav.top .nav-ctl > a.btn.p.s{display:none}
+  nav.top .btn.s{padding:7px 10px;font-size:12.5px}
+  .fab-stack{inset-inline-start:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .fab{width:48px;height:48px}
+  .fab.sec{width:42px;height:42px}
+  input.inp,select.inp,textarea.inp,.t-inp,.t-sel,.t-ta{font-size:16px!important}
+}
+
+/* =========================================================
+   MARWAN DEV TOOLS HUB — APP LAUNCHER STYLE
+   ========================================================= */
+.tools-launcher{
+  padding:22px;
+  border-radius:28px;
+  overflow:hidden;
+  contain:layout style;
+}
+.tools-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding-bottom:16px;
+  margin-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.tools-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--a);
+  background:color-mix(in srgb,var(--a) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--a) 30%,transparent);
+  padding:6px 12px;
+  border-radius:99px;
+}
+.tools-status-dot{
+  width:7px;height:7px;border-radius:50%;background:#4ade80;
+  box-shadow:0 0 0 3px rgba(74,222,128,.2);flex-shrink:0;
+}
+.tools-trust-mini{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.tools-trust-mini button{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--mut);
+  cursor:pointer;
+  transition:border-color .18s ease,color .18s ease;
+}
+@media(hover:hover) and (pointer:fine){
+  .tools-trust-mini button:hover{border-color:var(--line-hot);color:var(--ink)}
+}
+
+.tools-controls{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  align-items:center;
+  margin-bottom:18px;
+}
+.t-search-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-width:0;
+}
+.t-search-wrap svg{
+  position:absolute;
+  inset-inline-start:13px;
+  width:17px;height:17px;
+  stroke:var(--mut);fill:none;stroke-width:2;
+  pointer-events:none;
+}
+.t-search{
+  width:100%;
+  padding:10px 36px 10px 38px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.22);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:600;
+  outline:none;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+html[data-theme="snowfox"] .t-search,
+html[data-theme="pearl"] .t-search{background:rgba(255,255,255,.86)}
+.t-search:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 20%,transparent)}
+.t-search-clr{
+  position:absolute;
+  inset-inline-end:8px;
+  width:24px;height:24px;border-radius:50%;
+  border:0;background:var(--glass);color:var(--mut);
+  display:none;place-items:center;cursor:pointer;font-size:12px;
+}
+.t-search-clr.show{display:grid}
+
+.t-cats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-bottom:2px;
+  min-width:0;
+}
+@media(max-width:700px){
+  .t-cats{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+.t-cats::-webkit-scrollbar{display:none}
+.t-chip{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 13px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--glass);
+  color:var(--mut);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
+}
+.t-chip span.cnt{
+  font-size:11px;
+  padding:1px 6px;
+  border-radius:99px;
+  background:rgba(255,255,255,.08);
+  color:inherit;
+  font-family:var(--font-en);
+}
+html[data-theme="snowfox"] .t-chip span.cnt,
+html[data-theme="pearl"] .t-chip span.cnt{background:rgba(16,34,56,.08)}
+.t-chip.active{
+  background:var(--a);
+  border-color:var(--a);
+  color:var(--btn-ink);
+}
+.t-chip.active span.cnt{background:rgba(0,0,0,.18)}
+html[data-theme="snowfox"] .t-chip.active span.cnt,
+html[data-theme="pearl"] .t-chip.active span.cnt{background:rgba(255,255,255,.25)}
+
+/* Recent / Favorites Quick Shelf */
+.tools-shelf{
+  display:none;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:10px 12px;
+  margin-bottom:16px;
+  border-radius:16px;
+  background:color-mix(in srgb,var(--glass) 90%,transparent);
+  border:1px solid var(--line);
+}
+.tools-shelf.show{display:flex}
+.tools-shelf::-webkit-scrollbar{display:none}
+.shelf-lbl{
+  flex:0 0 auto;
+  font-size:11.5px;
+  font-weight:800;
+  color:var(--b);
+  padding-inline-end:6px;
+  border-inline-end:1px solid var(--line);
+}
+.shelf-pill{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 10px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--card-strong);
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  color:var(--ink);
+}
+.shelf-pill i{
+  width:16px;height:16px;border-radius:5px;display:grid;place-items:center;flex-shrink:0;
+}
+.shelf-pill i svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.2}
+
+/* App Home-Screen Grid */
+.app-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:20px 14px;
+  padding:8px 2px 4px;
+}
+.app-tile{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  background:transparent;
+  border:0;
+  padding:6px 4px;
+  cursor:pointer;
+  min-width:0;
+  text-align:center;
+  position:relative;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.app-squircle{
+  width:72px;
+  height:72px;
+  border-radius:21px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:
+    0 12px 24px -10px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 -8px 16px rgba(0,0,0,.18);
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease;
+  flex-shrink:0;
+}
+html[data-theme="snowfox"] .app-squircle,
+html[data-theme="pearl"] .app-squircle{
+  box-shadow:
+    0 10px 20px -8px rgba(15,35,60,.32),
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -6px 14px rgba(0,0,0,.14);
+}
+.app-squircle::before{
+  content:"";
+  position:absolute;
+  inset:0 0 48% 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0));
+  pointer-events:none;
+}
+.app-squircle svg{
+  width:32px;height:32px;
+  stroke:#ffffff;fill:none;stroke-width:1.95;
+  stroke-linecap:round;stroke-linejoin:round;
+  position:relative;z-index:1;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));
+}
+.app-fav-dot{
+  position:absolute;
+  top:2px;
+  inset-inline-end:calc(50% - 42px);
+  width:18px;height:18px;border-radius:50%;
+  background:#f6c879;color:#1d1202;
+  font-size:10px;line-height:1;
+  display:grid;place-items:center;
+  border:2px solid var(--bg2);
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+  z-index:2;
+}
+.app-name{
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.35;
+  color:var(--ink);
+  max-width:100%;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.app-cat-sub{
+  font-size:10.5px;
+  font-weight:600;
+  color:var(--mut);
+  margin-top:-5px;
+  line-height:1.2;
+}
+.app-tile:active .app-squircle{transform:scale(.91)}
+@media(hover:hover) and (pointer:fine){
+  .app-tile:hover .app-squircle{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 16px 30px -10px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .app-tile:hover .app-name{color:var(--a)}
+}
+
+/* App Empty State */
+.app-empty{
+  grid-column:1 / -1;
+  text-align:center;
+  padding:42px 16px;
+  color:var(--mut);
+  font-weight:700;
+}
+
+/* App Dock Footer Hint */
+.tools-dock-note{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12.5px;
+  color:var(--mut);
+}
+
+/* =========================================================
+   APP WINDOW / NATIVE MOBILE FULL-SHEET MODAL
+   ========================================================= */
+.app-overlay{
+  position:fixed;
+  inset:0;
+  z-index:110;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(4,9,18,.74);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  padding:18px;
+  overscroll-behavior:none;
+}
+.app-overlay.open{display:flex;animation:appFade .18s ease-out}
+@keyframes appFade{from{opacity:0}to{opacity:1}}
+.app-window{
+  width:min(900px,100%);
+  max-height:min(90dvh,860px);
+  background:var(--bg2);
+  border:1px solid var(--line-hot);
+  border-radius:26px;
+  box-shadow:0 40px 100px -20px rgba(0,0,0,.85);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transform:translate3d(0,0,0);
+  animation:appRise .22s cubic-bezier(.2,.8,.2,1);
+}
+html[data-theme="snowfox"] .app-window,
+html[data-theme="pearl"] .app-window{
+  background:var(--bg2);
+  box-shadow:0 36px 90px -24px rgba(15,35,60,.45);
+}
+@keyframes appRise{from{transform:translate3d(0,22px,0);opacity:.75}to{transform:translate3d(0,0,0);opacity:1}}
+
+.app-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 18px;
+  background:var(--card-strong);
+  border-bottom:1px solid var(--line);
+  flex-shrink:0;
+  min-height:66px;
+}
+.app-head-ico{
+  width:42px;height:42px;border-radius:13px;
+  display:grid;place-items:center;flex-shrink:0;
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.app-head-ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app-head-info{min-width:0;flex:1}
+.app-head-info h3{
+  font-size:16.5px;font-weight:900;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.app-head-info p{
+  font-size:12px;color:var(--mut);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.app-head-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.app-act-btn{
+  width:38px;height:38px;border-radius:12px;
+  border:1px solid var(--line);background:var(--glass);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;font-size:16px;
+  transition:border-color .16s ease,background-color .16s ease;
+}
+.app-act-btn.fav-on{color:#f6c879;border-color:rgba(246,200,121,.5);background:rgba(246,200,121,.12)}
+.app-act-btn:active{transform:scale(.93)}
+
+.app-body{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding:20px;
+}
+.app-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px 18px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--card-strong);
+  border-top:1px solid var(--line);
+  font-size:11.5px;
+  color:var(--mut);
+  flex-shrink:0;
+}
+
+/* Tool Internal Design System (Mobile-First, Zero Jank) */
+.t-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.t-grid.as-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.t-grid.side{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+.t-panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  min-width:0;
+  display:grid;
+  gap:12px;
+  align-content:start;
+}
+.t-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.t-row.spread{justify-content:space-between}
+.t-col{display:grid;gap:6px;min-width:0}
+.t-lbl{
+  font-size:12.5px;font-weight:700;color:var(--mut);
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+}
+.t-lbl b{color:var(--a);font-family:var(--font-en);font-weight:800}
+.t-inp,.t-sel,.t-ta{
+  width:100%;
+  min-width:0;
+  padding:11px 13px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(0,0,0,.24);
+  color:var(--ink);
+  font-size:14.5px;
+  font-weight:600;
+  outline:none;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+html[data-theme="snowfox"] .t-inp,
+html[data-theme="snowfox"] .t-sel,
+html[data-theme="snowfox"] .t-ta,
+html[data-theme="pearl"] .t-inp,
+html[data-theme="pearl"] .t-sel,
+html[data-theme="pearl"] .t-ta{background:rgba(255,255,255,.92)}
+.t-inp:focus,.t-sel:focus,.t-ta:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 20%,transparent)}
+.t-sel option{background:var(--bg2);color:var(--ink)}
+.t-ta{resize:vertical;min-height:110px;line-height:1.65;font-weight:500}
+.t-ta.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;text-align:left;font-size:13px}
+.t-inp.ltr{direction:ltr;text-align:left}
+
+.t-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 15px;border-radius:12px;
+  border:1px solid var(--line);background:var(--glass);color:var(--ink);
+  font-size:13.5px;font-weight:800;cursor:pointer;
+  transition:border-color .15s ease,background-color .15s ease;
+  white-space:nowrap;
+}
+.t-btn:active{transform:scale(.96)}
+.t-btn.p{
+  background:linear-gradient(135deg,var(--a),var(--d));
+  color:var(--btn-ink);border:0;
+}
+html[data-theme="snowfox"] .t-btn.p,
+html[data-theme="pearl"] .t-btn.p{color:#fff}
+.t-btn.ok{background:#16a34a;color:#fff;border:0}
+.t-btn.sm{padding:7px 11px;font-size:12px;border-radius:10px}
+.t-btn.active{background:var(--a);color:var(--btn-ink);border-color:var(--a)}
+html[data-theme="snowfox"] .t-btn.active,
+html[data-theme="pearl"] .t-btn.active{color:#fff}
+.t-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.t-tabs{
+  display:flex;gap:6px;padding:4px;border-radius:14px;
+  background:rgba(0,0,0,.22);border:1px solid var(--line);
+  margin-bottom:14px;overflow-x:auto;scrollbar-width:none;
+}
+html[data-theme="snowfox"] .t-tabs,
+html[data-theme="pearl"] .t-tabs{background:rgba(16,34,56,.06)}
+.t-tabs::-webkit-scrollbar{display:none}
+.t-tab{
+  flex:1 0 auto;
+  padding:9px 14px;border-radius:10px;border:0;background:transparent;
+  color:var(--mut);font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:background-color .15s ease,color .15s ease;
+}
+.t-tab.active{background:var(--a);color:var(--btn-ink)}
+html[data-theme="snowfox"] .t-tab.active,
+html[data-theme="pearl"] .t-tab.active{color:#fff}
+
+.t-drop{
+  position:relative;
+  border:1.5px dashed var(--line-hot);
+  border-radius:16px;
+  padding:20px 14px;
+  text-align:center;
+  background:color-mix(in srgb,var(--a) 6%,transparent);
+  cursor:pointer;
+  display:grid;
+  gap:6px;
+  place-items:center;
+  transition:background-color .16s ease,border-color .16s ease;
+}
+.t-drop.over{background:color-mix(in srgb,var(--a) 16%,transparent);border-color:var(--a)}
+.t-drop input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.t-drop strong{font-size:14px;color:var(--ink)}
+.t-drop small{font-size:12px;color:var(--mut)}
+
+.t-canvas-box{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:repeating-conic-gradient(rgba(128,128,128,.12) 0% 25%,transparent 0% 50%) 50% / 18px 18px;
+  display:grid;
+  place-items:center;
+  min-height:200px;
+  max-height:380px;
+}
+.t-canvas-box canvas,.t-canvas-box img{
+  max-width:100%;
+  max-height:370px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+
+.t-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t-kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.t-kpi{
+  padding:13px 12px;border-radius:14px;
+  background:var(--glass);border:1px solid var(--line);
+  min-width:0;
+}
+.t-kpi.hl{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent)}
+.t-kpi small{display:block;font-size:11.5px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.t-kpi strong{display:block;font-size:clamp(16px,2.8vw,22px);font-weight:900;color:var(--ink);font-family:var(--font-en);line-height:1.25;word-break:break-word}
+.t-kpi.hl strong{color:var(--a)}
+
+.t-presets{display:flex;flex-wrap:wrap;gap:6px}
+.t-pill{
+  padding:6px 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--glass);color:var(--mut);font-size:12px;font-weight:700;cursor:pointer;
+}
+.t-pill.active{background:var(--a);color:var(--btn-ink);border-color:var(--a)}
+html[data-theme="snowfox"] .t-pill.active,
+html[data-theme="pearl"] .t-pill.active{color:#fff}
+
+.t-pos-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:180px;
+}
+.t-pos-btn{
+  height:34px;border-radius:8px;border:1px solid var(--line);background:var(--glass);
+  color:var(--mut);font-size:13px;cursor:pointer;display:grid;place-items:center;
+}
+.t-pos-btn.active{background:var(--a);color:var(--btn-ink);border-color:var(--a)}
+
+.t-note{
+  font-size:12.5px;color:var(--mut);padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--glass);line-height:1.55;
+}
+.t-note.err{border-color:#ef4444;color:#fca5a5;background:rgba(239,68,68,.12)}
+html[data-theme="snowfox"] .t-note.err,
+html[data-theme="pearl"] .t-note.err{color:#b91c1c;background:rgba(239,68,68,.08)}
+
+.t-out-code{
+  background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:14px;
+  padding:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:12.5px;line-height:1.6;direction:ltr;unicode-bidi:isolate;text-align:left;
+  white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;color:#e2f1ff;
+}
+html[data-theme="snowfox"] .t-out-code,
+html[data-theme="pearl"] .t-out-code{background:#0f172a;color:#e2f1ff}
+
+/* Before/After Slider Stage */
+.ba-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 10;
+  max-height:390px;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--line-hot);
+  background:#0a1220;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+  cursor:ew-resize;
+}
+.ba-stage.vert{cursor:ns-resize}
+.ba-stage img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
+}
+.ba-after-wrap{
+  position:absolute;inset:0;overflow:hidden;
+  clip-path:inset(0 0 0 50%);
+}
+.ba-stage.vert .ba-after-wrap{clip-path:inset(50% 0 0 0)}
+.ba-handle{
+  position:absolute;top:0;bottom:0;left:50%;width:3px;
+  background:#fff;transform:translateX(-50%);pointer-events:none;
+  box-shadow:0 0 12px rgba(0,0,0,.65);
+}
+.ba-handle::after{
+  content:"⇆";
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;color:#0b1526;font-weight:900;font-size:15px;
+  display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+.ba-stage.vert .ba-handle{
+  top:50%;left:0;right:0;bottom:auto;width:100%;height:3px;transform:translateY(-50%);
+}
+.ba-stage.vert .ba-handle::after{content:"⇅"}
+.ba-tag{
+  position:absolute;top:12px;padding:4px 10px;border-radius:99px;
+  background:rgba(5,10,20,.68);color:#fff;font-size:11.5px;font-weight:800;
+  backdrop-filter:blur(6px);pointer-events:none;z-index:2;
+}
+.ba-tag.b{left:12px}
+.ba-tag.a{right:12px}
+
+/* Data Table & Schedule Table */
+.t-table-wrap{
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  border-radius:14px;
+  border:1px solid var(--line);
+  max-height:360px;
+}
+.t-table{
+  width:100%;border-collapse:collapse;font-size:12.5px;min-width:420px;
+}
+.t-table th,.t-table td{
+  padding:9px 11px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap;
+}
+.t-table thead th{
+  position:sticky;top:0;background:var(--bg2);color:var(--a);font-weight:800;
+  cursor:pointer;z-index:2;user-select:none;
+}
+.t-table tbody tr:hover{background:var(--glass)}
+
+/* Diff Highlight */
+.diff-box{
+  border-radius:14px;border:1px solid var(--line);overflow:hidden;
+  max-height:320px;overflow-y:auto;font-size:13px;line-height:1.65;
+  background:rgba(0,0,0,.22);
+}
+html[data-theme="snowfox"] .diff-box,
+html[data-theme="pearl"] .diff-box{background:rgba(255,255,255,.85)}
+.diff-line{padding:4px 12px;border-bottom:1px solid rgba(255,255,255,.04);white-space:pre-wrap;word-break:break-word}
+.diff-line.add{background:rgba(34,197,94,.18);color:#86efac}
+.diff-line.del{background:rgba(239,68,68,.18);color:#fca5a5;text-decoration:line-through}
+html[data-theme="snowfox"] .diff-line.add,
+html[data-theme="pearl"] .diff-line.add{color:#166534;background:rgba(34,197,94,.16)}
+html[data-theme="snowfox"] .diff-line.del,
+html[data-theme="pearl"] .diff-line.del{color:#991b1b;background:rgba(239,68,68,.14)}
+.diff-word-add{background:rgba(34,197,94,.28);color:#bbf7d0;border-radius:4px;padding:0 3px}
+.diff-word-del{background:rgba(239,68,68,.28);color:#fecaca;border-radius:4px;padding:0 3px;text-decoration:line-through}
+html[data-theme="snowfox"] .diff-word-add,
+html[data-theme="pearl"] .diff-word-add{color:#14532d}
+html[data-theme="snowfox"] .diff-word-del,
+html[data-theme="pearl"] .diff-word-del{color:#7f1d1d}
+
+/* Regex Highlight */
+.rx-hl-box{
+  padding:12px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(0,0,0,.22);min-height:90px;white-space:pre-wrap;word-break:break-word;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.7;
+  direction:ltr;unicode-bidi:isolate;text-align:left;max-height:220px;overflow-y:auto;
+}
+html[data-theme="snowfox"] .rx-hl-box,
+html[data-theme="pearl"] .rx-hl-box{background:rgba(255,255,255,.9)}
+.rx-hl-box mark{
+  background:color-mix(in srgb,var(--b) 55%,transparent);
+  color:var(--ink);border-radius:4px;padding:1px 2px;
+  border-bottom:2px solid var(--b);
+}
+
+/* PDF Pages Preview Grid */
+.pdf-pages-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;
+}
+.pdf-pg-card{
+  border-radius:14px;border:1px solid var(--line);background:var(--glass);
+  padding:8px;display:grid;gap:6px;text-align:center;
+}
+.pdf-pg-card img{
+  width:100%;height:auto;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,.1);
+}
+
+/* Break-Even Visual Bar */
+.be-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;border:1px solid var(--line);background:var(--glass)}
+.be-bar i{display:block;height:100%;transition:width .25s ease}
+
+/* Social Meta Preview Cards */
+.seo-prev{
+  border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:#fff;color:#111827;direction:ltr;text-align:left;
+  font-family:Arial,sans-serif;
+}
+.seo-prev-g{padding:14px 16px}
+.seo-prev-g .u{font-size:12px;color:#202124;display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.seo-prev-g .t{font-size:18px;color:#1a0dab;line-height:1.3;margin-bottom:3px;font-weight:400}
+.seo-prev-g .d{font-size:13px;color:#4d5156;line-height:1.45}
+.seo-prev-fb .im{height:165px;background:linear-gradient(135deg,#0f2947,#1f5c8a);display:grid;place-items:center;color:#fff;font-weight:700;overflow:hidden}
+.seo-prev-fb .im img{width:100%;height:100%;object-fit:cover}
+.seo-prev-fb .tx{padding:12px 14px;background:#f0f2f5}
+.seo-prev-fb .dm{font-size:11px;color:#65676b;text-transform:uppercase}
+.seo-prev-fb .t{font-size:15px;font-weight:700;color:#050505;margin:3px 0}
+.seo-prev-fb .d{font-size:12.5px;color:#65676b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Timezone City Card */
+.tz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tz-card{
+  padding:13px 14px;border-radius:14px;border:1px solid var(--line);
+  background:var(--glass);display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;
+}
+.tz-card strong{font-size:13.5px;display:block}
+.tz-card small{font-size:11.5px;color:var(--mut);display:block}
+.tz-time{text-align:end;flex-shrink:0}
+.tz-time b{display:block;font-family:var(--font-en);font-size:18px;color:var(--a);line-height:1.2}
+.tz-time span{font-size:11px;color:var(--mut)}
+
+/* QR Box */
+.qr-wrap{
+  padding:14px;border-radius:16px;background:#fff;
+  display:grid;place-items:center;width:fit-content;margin:0 auto;
+  border:1px solid rgba(0,0,0,.1);
+}
+.qr-wrap img,.qr-wrap canvas{max-width:170px;height:auto}
+
+/* Trust Dialog */
+.trust-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.trust-body{font-size:14px;color:var(--mut);line-height:1.75;display:grid;gap:10px;max-height:56dvh;overflow-y:auto;padding-inline-end:4px}
+.trust-body h4{color:var(--ink);font-size:15px;margin-top:4px}
+
+/* Responsive App Launcher & Full-Screen Mobile App Sheet */
+@media(max-width:960px){
+  .app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}
+  .tools-controls{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .app-overlay{padding:0;align-items:stretch}
+  .app-window{
+    width:100%;max-width:100%;height:100dvh;max-height:100dvh;
+    border-radius:0;border:0;
+  }
+  .app-head{
+    padding:10px 12px;
+    padding-top:calc(10px + env(safe-area-inset-top,0px));
+    min-height:60px;
+  }
+  .app-body{padding:14px 12px 24px}
+  .t-grid,.t-grid.side,.t-grid.as-3,.tz-grid{grid-template-columns:1fr}
+  .t-kpis.k3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools-launcher{padding:16px 12px;border-radius:22px}
+}
+@media(max-width:480px){
+  .app-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 6px}
+  .app-squircle{width:60px;height:60px;border-radius:17px}
+  .app-squircle svg{width:27px;height:27px}
+  .app-fav-dot{inset-inline-end:calc(50% - 35px);width:16px;height:16px;font-size:9px}
+  .app-name{font-size:11.5px;line-height:1.3}
+  .app-cat-sub{display:none}
+}
+@media(max-width:350px){
+  .app-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -939,6 +1752,7 @@ html[lang="en"] .dlg-mock-body{direction:ltr}
       <li><a href="#skills" data-i18n="nav_skills">المهارات 3D</a></li>
       <li><a href="#work" data-i18n="nav_work">أعمالي</a></li>
       <li><a href="#samples" data-i18n="nav_samples">نماذج</a></li>
+      <li><a href="#tools" data-i18n="nav_tools">الأدوات</a></li>
       <li><a href="#estimator" data-i18n="nav_est">حاسبة التكلفة</a></li>
       <li><a href="#pricing" data-i18n="nav_pricing">الباقات</a></li>
       <li><a href="#contact" data-i18n="nav_contact">تواصل</a></li>
@@ -991,6 +1805,7 @@ html[lang="en"] .dlg-mock-body{direction:ltr}
     <a class="mob-link" href="#skills"><span data-i18n="nav_skills">المهارات 3D</span><span>←</span></a>
     <a class="mob-link" href="#work"><span data-i18n="nav_work">أعمالي</span><span>←</span></a>
     <a class="mob-link" href="#samples"><span data-i18n="nav_samples">نماذج</span><span>←</span></a>
+    <a class="mob-link" href="#tools"><span data-i18n="nav_tools">الأدوات (20 تطبيق)</span><span>←</span></a>
     <a class="mob-link" href="#estimator"><span data-i18n="nav_est">حاسبة التكلفة</span><span>←</span></a>
     <a class="mob-link" href="#pricing"><span data-i18n="nav_pricing">الباقات</span><span>←</span></a>
     <a class="mob-link" href="#faq"><span data-i18n="nav_faq">الأسئلة الشائعة</span><span>←</span></a>
@@ -1036,6 +1851,7 @@ html[lang="en"] .dlg-mock-body{direction:ltr}
         <p class="lead" data-i18n="hero_lead">أبني مواقع شركات، متاجر إلكترونية، منصات تعليمية، وأنظمة ويب سريعة وتفاعلية ثلاثية الأبعاد للمحلات والشركات والمدرسين والسناتر التعليمية.</p>
         <div class="ctas">
           <a class="btn p" href="#estimator" data-i18n="hero_cta1">احسب تكلفة مشروعك</a>
+          <a class="btn" href="#tools" data-i18n="hero_cta_tools">🧰 أدوات مروان ديف (20)</a>
           <a class="btn" href="#work" data-i18n="hero_cta2">استكشف أعمالي</a>
           <button class="btn" id="heroShareBtn">🔗 <span data-i18n="btn_share">مشاركة الرابط</span></button>
         </div>
@@ -1293,6 +2109,53 @@ html[lang="en"] .dlg-mock-body{direction:ltr}
     </div>
   </section>
 
+  <!-- ================= MARWAN DEV TOOLS HUB (20 APPS) ================= -->
+  <section id="tools" style="padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker" id="toolsKicker">منصة أدوات مجانية · عربي / إنجليزي</span>
+          <h2 class="h2" id="toolsHeading">أدوات مروان ديف</h2>
+          <p class="sub" id="toolsSub">20 تطبيق ويب سريع يعمل مباشرة داخل متصفحك بدون تسجيل أو رفع ملفات للسيرفر — مصممة خصيصاً للهاتف والكمبيوتر بسلاسة تامة.</p>
+        </div>
+      </div>
+
+      <div class="plush tools-launcher reveal">
+        <div class="fur-cap soft" aria-hidden="true"></div>
+
+        <div class="tools-topbar">
+          <div class="tools-status">
+            <span class="tools-status-dot" aria-hidden="true"></span>
+            <span id="toolsStatusTxt">20 تطبيق · معالجة محلية 100%</span>
+          </div>
+          <div class="tools-trust-mini">
+            <button type="button" data-open-trust="about" id="btnTrustAbout">عن المنصة</button>
+            <button type="button" data-open-trust="privacy" id="btnTrustPrivacy">الخصوصية</button>
+            <button type="button" data-open-trust="terms" id="btnTrustTerms">الشروط</button>
+          </div>
+        </div>
+
+        <div class="tools-controls">
+          <div class="t-search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" class="t-search" id="toolSearch" placeholder="ابحث عن أداة... (صور، PDF، واتساب، ربح)" autocomplete="off">
+            <button type="button" class="t-search-clr" id="toolSearchClr" aria-label="Clear search">✕</button>
+          </div>
+          <div class="t-cats" id="toolCats" role="tablist" aria-label="Tool categories"></div>
+        </div>
+
+        <div class="tools-shelf" id="toolsShelf" aria-label="Recent and favorite apps"></div>
+
+        <div class="app-grid" id="toolAppGrid" role="list"></div>
+
+        <div class="tools-dock-note">
+          <span id="toolsDockHint">🔒 جميع الصور والنصوص والحسابات تُعالج محلياً داخل جهازك لحماية خصوصيتك.</span>
+          <a class="btn p s" href="#contact" id="toolsCtaOwner">تحتاج أداة مخصصة لمشروعك؟</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= PROJECT ESTIMATOR ================= -->
   <section id="estimator" style="padding-top:30px">
     <div class="wrap">
@@ -1519,6 +2382,10 @@ html[lang="en"] .dlg-mock-body{direction:ltr}
       <a href="https://cane-studio-dev.github.io/monufia/" target="_blank" rel="noopener" data-i18n="m1_t">منصة سنتر العرب</a>
       <a href="https://cane-studio-dev.github.io/space-dodger/" target="_blank" rel="noopener">Space Dodger</a>
       <a href="https://cane-studio-dev.github.io/my-portfolio-/" target="_blank" rel="noopener" data-i18n="w3_t">البورتفوليو السابق</a>
+      <a href="#tools" data-i18n="nav_tools">الأدوات</a>
+      <a href="javascript:void(0)" data-open-trust="about" data-i18n="tr_about">عن المنصة</a>
+      <a href="javascript:void(0)" data-open-trust="privacy" data-i18n="tr_priv">الخصوصية</a>
+      <a href="javascript:void(0)" data-open-trust="terms" data-i18n="tr_terms">الشروط</a>
       <a href="https://wa.me/201221599078" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
@@ -1571,6 +2438,43 @@ html[lang="en"] .dlg-mock-body{direction:ltr}
     <a class="btn p s" href="https://cane-studio-dev.github.io/my-portfolio-/" target="_blank" rel="noopener" data-i18n="sh_open_old">فتح رابط GitHub الحالي</a>
     <button class="btn s" onclick="shareDlg.close()" data-i18n="btn_close">إغلاق</button>
   </div>
+</dialog>
+
+<!-- Full-Screen Mobile / Windowed Desktop Tool App Shell -->
+<div class="app-overlay" id="appOverlay" role="dialog" aria-modal="true" aria-labelledby="appHeadTitle" aria-hidden="true">
+  <div class="app-window" id="appWindow">
+    <header class="app-head">
+      <button type="button" class="app-act-btn" id="appBackBtn" aria-label="Close app" title="Close">✕</button>
+      <div class="app-head-ico" id="appHeadIco"></div>
+      <div class="app-head-info">
+        <h3 id="appHeadTitle"></h3>
+        <p id="appHeadSub"></p>
+      </div>
+      <div class="app-head-acts">
+        <button type="button" class="app-act-btn" id="appFavBtn" aria-label="Favorite" title="Favorite">☆</button>
+        <button type="button" class="app-act-btn" id="appShareBtn" aria-label="Copy app link" title="Share">🔗</button>
+      </div>
+    </header>
+    <div class="app-body" id="appBody"></div>
+    <footer class="app-foot">
+      <span id="appFootPrivacy">🔒 معالجة محلية 100% داخل جهازك — لا يتم رفع ملفاتك لأي سيرفر</span>
+      <span class="en" style="opacity:.75;font-size:11px">MARWAN DEV APPS</span>
+    </footer>
+  </div>
+</div>
+
+<!-- Trust Pages Dialog (About / Privacy / Terms) -->
+<dialog id="trustDlg">
+  <div class="dlg-head">
+    <h3 id="trustDlgTitle" style="font-size:19px;font-weight:900">عن منصة أدوات مروان ديف</h3>
+    <button class="btn s" id="trustDlgClose" type="button">✕</button>
+  </div>
+  <div class="trust-tabs" id="trustTabs">
+    <button type="button" class="t-pill active" data-tr="about">عن المنصة</button>
+    <button type="button" class="t-pill" data-tr="privacy">سياسة الخصوصية</button>
+    <button type="button" class="t-pill" data-tr="terms">شروط الاستخدام</button>
+  </div>
+  <div class="trust-body" id="trustDlgBody"></div>
 </dialog>
 
 <script>
@@ -1804,7 +2708,7 @@ function setFurLevel(lvl){
 const I18N = {
   en: {
     nav_about:'About', nav_services:'Services', nav_skills:'3D Skills', nav_work:'Work',
-    nav_samples:'Samples', nav_est:'Estimator', nav_pricing:'Pricing', nav_contact:'Contact',
+    nav_samples:'Samples', nav_tools:'Tools (20)', nav_est:'Estimator', tr_about:'About', tr_priv:'Privacy', tr_terms:'Terms', hero_cta_tools:'🧰 20 Free Tools', nav_pricing:'Pricing', nav_contact:'Contact',
     nav_themes:'Themes', nav_cta:'Start Project', nav_faq:'FAQ',
     st_title:'Theme & Fur Studio', st_fur:'Fur & Snow Density', fur_l:'Light', fur_m:'Thick', fur_h:'Blizzard',
     st_audio:'Interactive FX', fx_on:'FX: On', fx_off:'FX: Off', btn_share:'Share Link',
@@ -1928,6 +2832,7 @@ function setLang(l){
   $('#fxToggle').textContent = l==='ar'
     ? (fxOn ? 'المؤثرات: شغالة' : 'المؤثرات: متوقفة')
     : (fxOn ? 'FX: On' : 'FX: Off');
+  if (typeof window.mdSyncToolsLang === 'function') window.mdSyncToolsLang();
 }
 
 /* =========================================================
@@ -1992,7 +2897,7 @@ function bindTiltCards(){
     if (card.dataset.tiltBound) return;
     card.dataset.tiltBound = '1';
     card.addEventListener('pointermove', e => {
-      if (REDUCED || innerWidth < 760) return;
+      if (REDUCED || innerWidth < 900 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
@@ -2715,7 +3620,7 @@ window.addEventListener('scroll', () => {
 
 // Click snow/sparkle burst anywhere on empty background
 document.addEventListener('click', e => {
-  if (e.target.closest('button,a,input,select,textarea,dialog,.studio-pop')) return;
+  if (e.target.closest('button,a,input,select,textarea,dialog,.studio-pop,.app-overlay,#tools')) return;
   spawnBurst(e.clientX, e.clientY, 10);
 });
 
@@ -2766,6 +3671,2441 @@ function tick(){
 tick();
 
 })();
+</script>
+<script>
+/* =========================================================
+   MARWAN DEV TOOLS HUB — 20 CLIENT-SIDE MINI-APPS
+   100% Browser-Side · Mobile-First · Bilingual AR / EN
+   ========================================================= */
+(() => {
+'use strict';
+
+const t$ = (s, r=document) => r.querySelector(s);
+const t$$ = (s, r=document) => [...r.querySelectorAll(s)];
+const curLang = () => document.documentElement.lang === 'en' ? 'en' : 'ar';
+const L = (ar, en) => curLang() === 'en' ? en : ar;
+
+function notify(msg){
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._mdToastT);
+  window._mdToastT = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+async function copyStr(text, okMsg){
+  try {
+    await navigator.clipboard.writeText(text);
+    notify(okMsg || L('تم النسخ بنجاح ✓', 'Copied ✓'));
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch {}
+    ta.remove();
+    notify(okMsg || L('تم النسخ بنجاح ✓', 'Copied ✓'));
+  }
+}
+
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function downloadDataUrl(dataUrl, filename){
+  const a = document.createElement('a');
+  a.href = dataUrl; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function fmtBytes(b){
+  if (!b || b < 1024) return (b || 0) + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(2) + ' MB';
+}
+
+function fmtNum(n, dec=2){
+  if (!Number.isFinite(n)) return '0';
+  return n.toLocaleString(curLang()==='ar'?'en-US':'en-US', { maximumFractionDigits: dec });
+}
+
+/* Lazy Script Loader (PDF.js, pdf-lib, QRCode) */
+const _loadedScripts = {};
+function loadScript(src){
+  if (_loadedScripts[src]) return _loadedScripts[src];
+  _loadedScripts[src] = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true; s.crossOrigin = 'anonymous';
+    s.onload = () => resolve();
+    s.onerror = () => { delete _loadedScripts[src]; reject(new Error('Failed to load ' + src)); };
+    document.head.appendChild(s);
+  });
+  return _loadedScripts[src];
+}
+
+/* Built-in crisp Canvas Demo Artwork Generator (Instant testing without uploading!) */
+function makeDemoImageCanvas(w=960, h=600, variant='studio'){
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  if (variant === 'after'){
+    g.addColorStop(0, '#0ea5e9'); g.addColorStop(0.5, '#0284c7'); g.addColorStop(1, '#f59e0b');
+  } else {
+    g.addColorStop(0, '#1e3a5f'); g.addColorStop(0.55, '#0f5c78'); g.addColorStop(1, '#d97706');
+  }
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  // Soft layered hills / geometric studio shapes
+  ctx.fillStyle = variant === 'after' ? 'rgba(255,255,255,0.20)' : 'rgba(255,255,255,0.12)';
+  ctx.beginPath(); ctx.arc(w*0.76, h*0.26, h*0.18, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = variant === 'after' ? 'rgba(15,23,42,0.22)' : 'rgba(8,18,32,0.40)';
+  ctx.beginPath(); ctx.moveTo(0, h*0.72); ctx.quadraticCurveTo(w*0.28, h*0.42, w*0.56, h*0.68);
+  ctx.quadraticCurveTo(w*0.8, h*0.86, w, h*0.56); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = variant === 'after' ? 'rgba(255,255,255,0.85)' : 'rgba(241,245,249,0.75)';
+  ctx.beginPath(); ctx.moveTo(0, h*0.84); ctx.quadraticCurveTo(w*0.35, h*0.62, w*0.65, h*0.82);
+  ctx.quadraticCurveTo(w*0.85, h*0.92, w, h*0.76); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `900 ${Math.round(h*0.12)}px Poppins, sans-serif`;
+  ctx.fillText('MARWAN DEV', w/2, h*0.38);
+  ctx.font = `600 ${Math.round(h*0.045)}px Poppins, sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.fillText(variant==='after' ? 'ENHANCED · VIVID COLOR' : 'DEMO STUDIO SAMPLE', w/2, h*0.50);
+  if (variant === 'before'){
+    // Make before version intentionally desaturated/darker
+    const imgd = ctx.getImageData(0, 0, w, h);
+    const d = imgd.data;
+    for(let i = 0; i < d.length; i += 4){
+      const avg = (d[i]*0.3 + d[i+1]*0.59 + d[i+2]*0.11);
+      d[i] = avg * 0.85; d[i+1] = avg * 0.85; d[i+2] = avg * 0.88;
+    }
+    ctx.putImageData(imgd, 0, 0);
+  }
+  return c;
+}
+
+function readImageFile(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); res(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Image load failed')); };
+    img.src = url;
+  });
+}
+
+/* =========================================================
+   CATEGORIES & 20 TOOLS METADATA
+   ========================================================= */
+const CATS = [
+  { id:'all',     ar:'الكل',           en:'All',            icon:'⊞' },
+  { id:'image',   ar:'صور وتصميم',     en:'Images',         icon:'🎨' },
+  { id:'pdf',     ar:'PDF وملفات',     en:'PDF & Files',    icon:'📄' },
+  { id:'text',    ar:'نصوص ومحتوى',    en:'Text',           icon:'✍️' },
+  { id:'finance', ar:'حسابات ومالية',  en:'Finance',        icon:'🧮' },
+  { id:'dev',     ar:'مطورين وتسويق',  en:'Dev & Mktg',     icon:'⚡' }
+];
+
+const TOOLS = [
+  // ---- Images & Design (4) ----
+  {
+    id:'img-resize', cat:'image', bg:'linear-gradient(145deg,#0ea5e9,#0369a1)',
+    svg:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+    ar:'قص وتغيير الحجم', en:'Resize & Crop',
+    arSub:'مقاسات سوشيال ميديا وقص ذكي وتصدير WebP/JPG', enSub:'Social presets, smart crop & WebP/JPG export',
+    kw:'قص صورة resize crop instagram youtube dimensions مقاس ابعاد'
+  },
+  {
+    id:'img-watermark', cat:'image', bg:'linear-gradient(145deg,#0284c7,#0f766e)',
+    svg:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    ar:'علامة مائية', en:'Watermark',
+    arSub:'إضافة نص أو لوجو شفاف أو نمط مكرر لحماية صورك', enSub:'Add text, PNG logo, or tiled watermark',
+    kw:'watermark علامة مائية لوجو حماية حقوق صورة'
+  },
+  {
+    id:'img-filters', cat:'image', bg:'linear-gradient(145deg,#f59e0b,#c2410c)',
+    svg:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="rgba(255,255,255,.35)"/>',
+    ar:'فلاتر الصور', en:'Photo Filters',
+    arSub:'أبيض وأسود، نوير، سيبيا وتعديل الإضاءة والتباين', enSub:'B&W, Noir, Sepia, brightness & contrast sliders',
+    kw:'filter black white ابيض اسود فلتر تعديل صور vintage sepia'
+  },
+  {
+    id:'img-compare', cat:'image', bg:'linear-gradient(145deg,#e11d48,#9f1239)',
+    svg:'<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m9 10-2 2 2 2M15 10l2 2-2 2"/>',
+    ar:'مقارنة قبل وبعد', en:'Before / After',
+    arSub:'سلايدر تفاعلي لمقارنة صورتين مع حفظ لقطة PNG', enSub:'Interactive comparison slider with PNG snapshot',
+    kw:'before after slider مقارنة قبل بعد صورتين'
+  },
+
+  // ---- PDF & Files (3) ----
+  {
+    id:'pdf-to-img', cat:'pdf', bg:'linear-gradient(145deg,#dc2626,#7f1d1d)',
+    svg:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="14" r="1.5"/><path d="m17 18-3.5-3.5-2 2"/>',
+    ar:'PDF إلى صور', en:'PDF to Images',
+    arSub:'حوّل كل صفحة من ملف PDF إلى صورة PNG أو JPG', enSub:'Convert every PDF page to crisp PNG or JPG',
+    kw:'pdf image png jpg تحويل بي دي اف صور صفحات'
+  },
+  {
+    id:'pdf-stamp', cat:'pdf', bg:'linear-gradient(145deg,#be123c,#881337)',
+    svg:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h3"/>',
+    ar:'ترقيم ولوجو PDF', en:'PDF Stamp',
+    arSub:'إضافة أرقام صفحات أو نص عربي أو لوجو على PDF', enSub:'Add page numbers, text badge, or logo to PDF',
+    kw:'pdf page number watermark logo ترقيم صفحات لوجو'
+  },
+  {
+    id:'data-viewer', cat:'pdf', bg:'linear-gradient(145deg,#0d9488,#115e59)',
+    svg:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+    ar:'عارض CSV / JSON', en:'CSV / JSON Table',
+    arSub:'عرض وبحث وترتيب وتحويل CSV و JSON كجدول', enSub:'View, search, sort & convert CSV/JSON tables',
+    kw:'csv json table viewer excel جدول بيانات ملفات'
+  },
+
+  // ---- Text & Content (4) ----
+  {
+    id:'ar-clean', cat:'text', bg:'linear-gradient(145deg,#059669,#065f46)',
+    svg:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+    ar:'تنظيف النص العربي', en:'Arabic Normalizer',
+    arSub:'إزالة التشكيل وتوحيد الهمزات والأرقام وتنظيف الرموز', enSub:'Strip tashkeel, normalize hamza, digits & spaces',
+    kw:'arabic tashkeel تشكيل همزات تنظيف نص عربي تطويل'
+  },
+  {
+    id:'slug-gen', cat:'text', bg:'linear-gradient(145deg,#0284c7,#1d4ed8)',
+    svg:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    ar:'مولد Slug SEO', en:'SEO Slug Maker',
+    arSub:'روابط نظيفة للمقالات والمنتجات بالعربي أو الإنجليزي', enSub:'Clean SEO-friendly URL slugs (AR & EN)',
+    kw:'slug url seo رابط مقال نظيف permalink'
+  },
+  {
+    id:'text-diff', cat:'text', bg:'linear-gradient(145deg,#2563eb,#1e3a8a)',
+    svg:'<path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><line x1="12" y1="2" x2="12" y2="22"/>',
+    ar:'مقارن النصوص', en:'Text Diff',
+    arSub:'اكتشف الفروقات بين نسختين سطر بسطر أو كلمة بكلمة', enSub:'Compare two texts line-by-line or word-by-word',
+    kw:'diff compare text مقارن نصوص فرق نسختين'
+  },
+  {
+    id:'case-extract', cat:'text', bg:'linear-gradient(145deg,#0891b2,#155e75)',
+    svg:'<path d="M4 17l4-10 4 10M5.2 14h5.6"/><path d="M15 11h5l-5 6h5"/>',
+    ar:'الحروف والاستخراج', en:'Case & Extractor',
+    arSub:'تحويل UPPER/lower/Title واستخراج الإيميلات والروابط', enSub:'Convert letter case & extract emails, URLs, phones',
+    kw:'upper lower title case extract email url phone استخراج ايميل روابط'
+  },
+
+  // ---- Finance & Calculators (4) ----
+  {
+    id:'calc-profit', cat:'finance', bg:'linear-gradient(145deg,#d97706,#92400e)',
+    svg:'<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/>',
+    ar:'الربح والتعادل', en:'Profit & Break-Even',
+    arSub:'هامش الربح والتسعير ونقطة التعادل للمتاجر والمطاعم', enSub:'Margin, markup & break-even point calculator',
+    kw:'profit margin break even ربح هامش تعادل مطاعم متاجر تسعير'
+  },
+  {
+    id:'calc-discount', cat:'finance', bg:'linear-gradient(145deg,#ea580c,#9a3412)',
+    svg:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+    ar:'الخصم والضريبة', en:'Discount & VAT',
+    arSub:'احسب الخصم المزدوج والسعر شامل أو غير شامل الضريبة', enSub:'Stacked discounts & inclusive/exclusive VAT',
+    kw:'discount vat tax خصم ضريبة سعر قيمة مضافة'
+  },
+  {
+    id:'calc-install', cat:'finance', bg:'linear-gradient(145deg,#16a34a,#166534)',
+    svg:'<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>',
+    ar:'حاسبة التقسيط', en:'Installments',
+    arSub:'القسط الشهري وإجمالي الفائدة وجدول الدفعات الكامل', enSub:'Monthly payment, interest & amortization schedule',
+    kw:'installment loan تقسيط قسط شهري فائدة دفعات'
+  },
+  {
+    id:'calc-time', cat:'finance', bg:'linear-gradient(145deg,#0f766e,#1e3a5f)',
+    svg:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    ar:'فرق التوقيت', en:'Time & Timezones',
+    arSub:'تحويل المواعيد بين المدن والفرق بين تاريخين بدقة', enSub:'World timezone converter & date difference',
+    kw:'time timezone difference وقت مناطق زمنية فرق توقيت تاريخ'
+  },
+
+  // ---- Developers & Marketing (5) ----
+  {
+    id:'wa-link', cat:'dev', bg:'linear-gradient(145deg,#22c55e,#15803d)',
+    svg:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    ar:'روابط واتساب', en:'WhatsApp Link',
+    arSub:'مولد رابط واتساب مشفر مع كود QR وزر HTML جاهز', enSub:'Direct wa.me link, QR code & HTML button snippet',
+    kw:'whatsapp link wa.me qr واتساب رابط رسالة كود'
+  },
+  {
+    id:'utm-gen', cat:'dev', bg:'linear-gradient(145deg,#0284c7,#0f172a)',
+    svg:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#fff"/>',
+    ar:'مولد UTM', en:'UTM Builder',
+    arSub:'روابط تتبع الحملات الإعلانية مع حفظ آخر الحملات', enSub:'Track ad campaigns with saved recent links',
+    kw:'utm campaign tracking ads تسويق حملات روابط اعلانات'
+  },
+  {
+    id:'base64-tool', cat:'dev', bg:'linear-gradient(145deg,#334155,#0f172a)',
+    svg:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    ar:'محوّل Base64', en:'Base64 Studio',
+    arSub:'تشفير وفك نصوص عربية وملفات وصور صغيرة إلى Data URL', enSub:'UTF-8 safe text & small file Base64 encoder',
+    kw:'base64 encode decode data url تشفير فك ملفات'
+  },
+  {
+    id:'regex-uuid', cat:'dev', bg:'linear-gradient(145deg,#475569,#1e293b)',
+    svg:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6M9 12h6M9 15h3"/>',
+    ar:'Regex و UUID', en:'Regex & UUID',
+    arSub:'مختبر تعابير منتظمة حي + مولد UUID ومفاتيح تجريبية', enSub:'Live Regex tester + UUID v4 & sample API keys',
+    kw:'regex uuid api key password tester مطورين مفاتيح'
+  },
+  {
+    id:'meta-gen', cat:'dev', bg:'linear-gradient(145deg,#0369a1,#1e3a8a)',
+    svg:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+    ar:'مولد Meta Tags', en:'Meta Tags SEO',
+    arSub:'وسوم SEO و Open Graph مع معاينة جوجل والسوشيال', enSub:'SEO & Open Graph tags with live card previews',
+    kw:'meta tags seo open graph facebook google og معاينة'
+  }
+];
+
+/* =========================================================
+   STATE, FAVORITES, RECENTS & LAUNCHER RENDERING
+   ========================================================= */
+let activeCat = 'all';
+let searchQ = '';
+let openToolId = null;
+let favs = [];
+let recents = [];
+try {
+  favs = JSON.parse(localStorage.getItem('md-tools-favs') || '[]');
+  recents = JSON.parse(localStorage.getItem('md-tools-recent') || '[]');
+} catch {}
+
+function saveLists(){
+  try {
+    localStorage.setItem('md-tools-favs', JSON.stringify(favs));
+    localStorage.setItem('md-tools-recent', JSON.stringify(recents));
+  } catch {}
+}
+
+function catName(id){
+  const c = CATS.find(x => x.id === id);
+  return c ? (curLang()==='en'?c.en:c.ar) : '';
+}
+
+function renderLauncher(){
+  // Static labels
+  const elMap = {
+    toolsKicker: L('منصة أدوات مجانية · عربي / إنجليزي', 'Free Online Tools · AR / EN'),
+    toolsHeading: L('أدوات مروان ديف', 'MARWAN DEV Tools'),
+    toolsSub: L('20 تطبيق ويب سريع يعمل مباشرة داخل متصفحك بدون تسجيل أو رفع ملفات للسيرفر — مصممة خصيصاً للهاتف والكمبيوتر بسلاسة تامة.',
+                '20 fast browser-side mini-apps with zero sign-up or server uploads — crafted for silky-smooth mobile & desktop use.'),
+    toolsStatusTxt: L('20 تطبيق · معالجة محلية 100%', '20 Apps · 100% Client-Side'),
+    btnTrustAbout: L('عن المنصة', 'About'),
+    btnTrustPrivacy: L('الخصوصية', 'Privacy'),
+    btnTrustTerms: L('الشروط', 'Terms'),
+    toolsDockHint: L('🔒 جميع الصور والنصوص والحسابات تُعالج محلياً داخل جهازك لحماية خصوصيتك.',
+                     '🔒 All images, text & calculations stay locally on your device for full privacy.'),
+    toolsCtaOwner: L('تحتاج أداة مخصصة لمشروعك؟', 'Need a custom tool?'),
+    appFootPrivacy: L('🔒 معالجة محلية 100% داخل جهازك — لا يتم رفع ملفاتك لأي سيرفر',
+                      '🔒 100% local processing in your browser — files never leave your device')
+  };
+  Object.entries(elMap).forEach(([id, txt]) => {
+    const el = document.getElementById(id); if (el) el.textContent = txt;
+  });
+  const sInp = document.getElementById('toolSearch');
+  if (sInp) sInp.placeholder = L('ابحث عن أداة... (صور، PDF، واتساب، ربح)', 'Search apps... (image, PDF, WhatsApp, profit)');
+
+  // Categories
+  const catsEl = document.getElementById('toolCats');
+  if (catsEl) {
+    catsEl.innerHTML = CATS.map(c => {
+      const cnt = c.id === 'all' ? TOOLS.length : TOOLS.filter(t => t.cat === c.id).length;
+      return `<button type="button" class="t-chip ${c.id===activeCat?'active':''}" data-tcat="${c.id}" role="tab" aria-selected="${c.id===activeCat}">
+        <span>${c.icon}</span><span>${curLang()==='en'?c.en:c.ar}</span><span class="cnt">${cnt}</span>
+      </button>`;
+    }).join('');
+  }
+
+  // Recent / Favorites shelf
+  const shelf = document.getElementById('toolsShelf');
+  if (shelf) {
+    const merged = [...new Set([...favs, ...recents])].map(id => TOOLS.find(t => t.id === id)).filter(Boolean).slice(0, 7);
+    if (merged.length && !searchQ.trim()) {
+      shelf.classList.add('show');
+      shelf.innerHTML = `<span class="shelf-lbl">${favs.length ? L('المفضلة / مؤخراً','Pinned / Recent') : L('استخدمت مؤخراً','Recent')}</span>` +
+        merged.map(t => `<button type="button" class="shelf-pill" data-open-tool="${t.id}">
+          <i style="background:${t.bg}"><svg viewBox="0 0 24 24">${t.svg}</svg></i>
+          <span>${favs.includes(t.id)?'★ ':''}${curLang()==='en'?t.en:t.ar}</span>
+        </button>`).join('');
+    } else {
+      shelf.classList.remove('show');
+    }
+  }
+
+  // App Grid
+  const grid = document.getElementById('toolAppGrid');
+  if (!grid) return;
+  const q = searchQ.trim().toLowerCase();
+  const filtered = TOOLS.filter(t => {
+    if (activeCat !== 'all' && t.cat !== activeCat) return false;
+    if (!q) return true;
+    return [t.ar, t.en, t.arSub, t.enSub, t.kw, catName(t.cat)].join(' ').toLowerCase().includes(q);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="app-empty">${L('لا توجد أداة مطابقة للبحث — جرّب كلمة أخرى.', 'No matching app found — try another keyword.')}</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(t => `
+    <button type="button" class="app-tile" data-open-tool="${t.id}" role="listitem" aria-label="${escHtml(curLang()==='en'?t.en:t.ar)}">
+      ${favs.includes(t.id) ? '<span class="app-fav-dot" aria-hidden="true">★</span>' : ''}
+      <span class="app-squircle" style="background:${t.bg}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">${t.svg}</svg>
+      </span>
+      <span class="app-name">${curLang()==='en'?t.en:t.ar}</span>
+      <span class="app-cat-sub">${catName(t.cat)}</span>
+    </button>
+  `).join('');
+}
+
+/* =========================================================
+   APP MODAL OPEN / CLOSE + HARDWARE BACK SUPPORT
+   ========================================================= */
+let _pushingState = false;
+function openTool(id, fromHistory=false){
+  const tool = TOOLS.find(t => t.id === id);
+  if (!tool) return;
+  openToolId = id;
+  recents = [id, ...recents.filter(x => x !== id)].slice(0, 8);
+  saveLists();
+
+  const overlay = document.getElementById('appOverlay');
+  const headIco = document.getElementById('appHeadIco');
+  headIco.style.background = tool.bg;
+  headIco.innerHTML = `<svg viewBox="0 0 24 24">${tool.svg}</svg>`;
+  document.getElementById('appHeadTitle').textContent = curLang()==='en'?tool.en:tool.ar;
+  document.getElementById('appHeadSub').textContent = curLang()==='en'?tool.enSub:tool.arSub;
+  updateFavBtn();
+
+  const body = document.getElementById('appBody');
+  body.innerHTML = '';
+  body.scrollTop = 0;
+
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('app-lock');
+
+  if (!fromHistory && location.hash !== '#tool=' + id) {
+    _pushingState = true;
+    try { history.pushState({ mdTool: id }, '', '#tool=' + id); } catch {}
+    _pushingState = false;
+  }
+
+  const renderer = TOOL_RENDERERS[id];
+  if (renderer) renderer(body, tool);
+  renderLauncher();
+}
+
+function closeTool(fromHistory=false){
+  if (!openToolId) return;
+  openToolId = null;
+  const overlay = document.getElementById('appOverlay');
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('app-lock');
+  document.getElementById('appBody').innerHTML = '';
+  if (!fromHistory && location.hash.startsWith('#tool=')) {
+    try { history.replaceState(null, '', location.pathname + location.search + '#tools'); } catch {}
+  }
+}
+
+function updateFavBtn(){
+  const btn = document.getElementById('appFavBtn');
+  if (!btn || !openToolId) return;
+  const on = favs.includes(openToolId);
+  btn.textContent = on ? '★' : '☆';
+  btn.classList.toggle('fav-on', on);
+}
+
+/* =========================================================
+   TOOL RENDERERS REGISTRY (1 - 7: IMAGES & PDF/FILES)
+   ========================================================= */
+const TOOL_RENDERERS = {};
+
+/* ---- 1. IMAGE RESIZE & CROP ---- */
+TOOL_RENDERERS['img-resize'] = (root) => {
+  const presets = [
+    { n:'IG 1:1', w:1080, h:1080 }, { n:'Story 9:16', w:1080, h:1920 },
+    { n:'IG 4:5', w:1080, h:1350 }, { n:'YouTube', w:1280, h:720 },
+    { n:'FB Cover', w:851, h:315 }, { n:'X / 16:9', w:1600, h:900 },
+    { n:'LinkedIn', w:1200, h:627 }, { n:'Avatar', w:512, h:512 }
+  ];
+  root.innerHTML = `
+    <div class="t-grid side">
+      <div class="t-panel">
+        <div class="t-drop" id="rsDrop">
+          <input type="file" id="rsFile" accept="image/*">
+          <strong>${L('اختر صورة أو اسحبها هنا','Choose or drop an image')}</strong>
+          <small>${L('PNG · JPG · WEBP — معالجة محلية','PNG · JPG · WEBP — Local only')}</small>
+        </div>
+        <button type="button" class="t-btn sm" id="rsDemo">✨ ${L('تجربة بصورة جاهزة','Load Demo Image')}</button>
+        <div class="t-col">
+          <span class="t-lbl">${L('مقاسات السوشيال ميديا','Social Media Presets')}</span>
+          <div class="t-presets" id="rsPresets">${presets.map((p,i)=>`<button type="button" class="t-pill" data-p="${i}">${p.n} <small style="opacity:.7">${p.w}×${p.h}</small></button>`).join('')}</div>
+        </div>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('العرض (px)','Width (px)')}</span><input class="t-inp ltr" type="number" id="rsW" value="1080" min="16" max="6000"></label>
+          <label class="t-col"><span class="t-lbl">${L('الارتفاع (px)','Height (px)')}</span><input class="t-inp ltr" type="number" id="rsH" value="1080" min="16" max="6000"></label>
+        </div>
+        <div class="t-row spread">
+          <label class="t-row" style="font-size:13px;font-weight:700;cursor:pointer"><input type="checkbox" id="rsLock" checked> ${L('قفل النسبة','Lock ratio')}</label>
+          <select class="t-sel" id="rsFit" style="width:auto;min-width:140px">
+            <option value="cover">${L('قص ذكي (Cover)','Smart Crop (Cover)')}</option>
+            <option value="contain">${L('احتواء كامل (Contain)','Full Fit (Contain)')}</option>
+          </select>
+        </div>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('محاذاة X','Pan X')} <b id="rsXv">50%</b></span><input type="range" id="rsX" min="0" max="100" value="50"></label>
+          <label class="t-col"><span class="t-lbl">${L('محاذاة Y','Pan Y')} <b id="rsYv">50%</b></span><input type="range" id="rsY" min="0" max="100" value="50"></label>
+        </div>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('الصيغة','Format')}</span>
+            <select class="t-sel" id="rsFmt"><option value="image/jpeg">JPEG</option><option value="image/webp">WEBP</option><option value="image/png">PNG</option></select>
+          </label>
+          <label class="t-col"><span class="t-lbl">${L('الجودة','Quality')} <b id="rsQv">88%</b></span><input type="range" id="rsQ" min="30" max="100" value="88"></label>
+        </div>
+        <label class="t-row" style="font-size:12.5px;color:var(--mut);justify-content:space-between">
+          <span>${L('خلفية وضع Contain','Contain Background')}</span>
+          <input type="color" id="rsBg" value="#0f172a" style="width:42px;height:28px;border:0;background:transparent;cursor:pointer">
+        </label>
+      </div>
+      <div class="t-panel">
+        <div class="t-canvas-box"><canvas id="rsCanvas"></canvas></div>
+        <div class="t-kpis">
+          <div class="t-kpi"><small>${L('الأبعاد الجديدة','Output Size')}</small><strong id="rsDim">—</strong></div>
+          <div class="t-kpi hl"><small>${L('الحجم التقريبي','Est. File')}</small><strong id="rsSize">—</strong></div>
+        </div>
+        <button type="button" class="t-btn p" id="rsDl">⬇ ${L('تحميل الصورة','Download Image')}</button>
+      </div>
+    </div>`;
+
+  let src = makeDemoImageCanvas(1200, 800, 'studio');
+  let natW = src.width, natH = src.height, aspect = natW / natH;
+  const cvs = t$('#rsCanvas', root), ctx = cvs.getContext('2d');
+  let lastBlob = null;
+
+  function draw(){
+    const tw = Math.max(16, Math.min(4096, +t$('#rsW', root).value || 800));
+    const th = Math.max(16, Math.min(4096, +t$('#rsH', root).value || 800));
+    const fit = t$('#rsFit', root).value;
+    const px = +t$('#rsX', root).value / 100;
+    const py = +t$('#rsY', root).value / 100;
+    t$('#rsXv', root).textContent = Math.round(px*100) + '%';
+    t$('#rsYv', root).textContent = Math.round(py*100) + '%';
+    t$('#rsQv', root).textContent = t$('#rsQ', root).value + '%';
+    cvs.width = tw; cvs.height = th;
+    ctx.fillStyle = t$('#rsBg', root).value;
+    ctx.fillRect(0, 0, tw, th);
+    const sr = natW / natH, tr = tw / th;
+    if (fit === 'cover') {
+      let sx=0, sy=0, sw=natW, sh=natH;
+      if (sr > tr) { sw = natH * tr; sx = (natW - sw) * px; }
+      else { sh = natW / tr; sy = (natH - sh) * py; }
+      ctx.drawImage(src, sx, sy, sw, sh, 0, 0, tw, th);
+    } else {
+      let dw=tw, dh=th;
+      if (sr > tr) { dh = tw / sr; } else { dw = th * sr; }
+      ctx.drawImage(src, (tw - dw)*px, (th - dh)*py, dw, dh);
+    }
+    t$('#rsDim', root).textContent = `${tw} × ${th}`;
+    const fmt = t$('#rsFmt', root).value;
+    const q = +t$('#rsQ', root).value / 100;
+    cvs.toBlob(b => {
+      lastBlob = b;
+      t$('#rsSize', root).textContent = b ? fmtBytes(b.size) : '—';
+    }, fmt, fmt==='image/png'?undefined:q);
+  }
+
+  t$('#rsFile', root).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    src = await readImageFile(f); natW = src.width; natH = src.height; aspect = natW/natH;
+    t$('#rsW', root).value = Math.min(natW, 1600);
+    t$('#rsH', root).value = Math.round(Math.min(natW, 1600) / aspect);
+    draw();
+  };
+  t$('#rsDemo', root).onclick = () => { src = makeDemoImageCanvas(1200,800,'studio'); natW=1200; natH=800; aspect=1.5; draw(); };
+  t$('#rsPresets', root).onclick = e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    const p = presets[b.dataset.p];
+    t$('#rsLock', root).checked = false;
+    t$('#rsW', root).value = p.w; t$('#rsH', root).value = p.h;
+    t$$('#rsPresets .t-pill', root).forEach(x => x.classList.toggle('active', x===b));
+    draw();
+  };
+  t$('#rsW', root).oninput = () => { if (t$('#rsLock', root).checked) t$('#rsH', root).value = Math.max(16, Math.round((+t$('#rsW', root).value||16)/aspect)); draw(); };
+  t$('#rsH', root).oninput = () => { if (t$('#rsLock', root).checked) t$('#rsW', root).value = Math.max(16, Math.round((+t$('#rsH', root).value||16)*aspect)); draw(); };
+  ['rsFit','rsX','rsY','rsFmt','rsQ','rsBg'].forEach(id => t$('#'+id, root).addEventListener('input', draw));
+  t$('#rsDl', root).onclick = () => {
+    const fmt = t$('#rsFmt', root).value;
+    const ext = fmt.split('/')[1].replace('jpeg','jpg');
+    if (lastBlob) downloadBlob(lastBlob, `marwan-resized-${cvs.width}x${cvs.height}.${ext}`);
+  };
+  draw();
+};
+
+/* ---- 2. IMAGE WATERMARK ---- */
+TOOL_RENDERERS['img-watermark'] = (root) => {
+  root.innerHTML = `
+    <div class="t-grid side">
+      <div class="t-panel">
+        <div class="t-drop">
+          <input type="file" id="wmFile" accept="image/*">
+          <strong>${L('اختر الصورة الأساسية','Choose base image')}</strong>
+          <small>${L('تُضاف العلامة محلياً بجودة كاملة','Watermarked locally at full res')}</small>
+        </div>
+        <div class="t-tabs" id="wmModeTabs" style="margin:0">
+          <button type="button" class="t-tab active" data-m="text">${L('نص مائي','Text')}</button>
+          <button type="button" class="t-tab" data-m="logo">${L('لوجو (صورة)','Logo Image')}</button>
+        </div>
+        <div id="wmTextCfg" class="t-col">
+          <label class="t-col"><span class="t-lbl">${L('النص','Watermark Text')}</span><input class="t-inp" id="wmTxt" value="© MARWAN DEV"></label>
+          <div class="t-grid" style="gap:10px">
+            <label class="t-col"><span class="t-lbl">${L('الحجم','Size')} <b id="wmSzv">42px</b></span><input type="range" id="wmSz" min="14" max="140" value="42"></label>
+            <label class="t-col"><span class="t-lbl">${L('اللون','Color')}</span><input type="color" id="wmCol" value="#ffffff" style="width:100%;height:38px;border:1px solid var(--line);border-radius:10px;background:transparent;cursor:pointer"></label>
+          </div>
+        </div>
+        <div id="wmLogoCfg" class="t-col" style="display:none">
+          <div class="t-drop" style="padding:14px">
+            <input type="file" id="wmLogoFile" accept="image/*">
+            <strong>${L('ارفع اللوجو (يفضل PNG شفاف)','Upload logo (PNG transparent)')}</strong>
+          </div>
+          <label class="t-col"><span class="t-lbl">${L('حجم اللوجو','Logo Width')} <b id="wmLwv">22%</b></span><input type="range" id="wmLw" min="6" max="60" value="22"></label>
+        </div>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('الشفافية','Opacity')} <b id="wmOpv">55%</b></span><input type="range" id="wmOp" min="10" max="100" value="55"></label>
+          <label class="t-col"><span class="t-lbl">${L('الدوران','Angle')} <b id="wmAngv">-20°</b></span><input type="range" id="wmAng" min="-90" max="90" value="-20"></label>
+        </div>
+        <div class="t-row spread" style="align-items:flex-start">
+          <div class="t-col">
+            <span class="t-lbl">${L('الموضع','Position')}</span>
+            <div class="t-pos-grid" id="wmPos">
+              ${['tl','tc','tr','ml','mc','mr','bl','bc','br'].map((p,i)=>`<button type="button" class="t-pos-btn ${p==='br'?'active':''}" data-pos="${p}">${['↖','↑','↗','←','●','→','↙','↓','↘'][i]}</button>`).join('')}
+            </div>
+          </div>
+          <label class="t-row" style="font-size:13px;font-weight:700;cursor:pointer;margin-top:24px"><input type="checkbox" id="wmTile"> ${L('تكرار على الصورة','Tile Pattern')}</label>
+        </div>
+      </div>
+      <div class="t-panel">
+        <div class="t-canvas-box"><canvas id="wmCanvas"></canvas></div>
+        <div class="t-row">
+          <button type="button" class="t-btn p" style="flex:1" id="wmDlPng">⬇ PNG</button>
+          <button type="button" class="t-btn" style="flex:1" id="wmDlJpg">⬇ JPG</button>
+        </div>
+      </div>
+    </div>`;
+
+  let base = makeDemoImageCanvas(1080, 680, 'studio');
+  let logoImg = null, mode = 'text', pos = 'br';
+  const cvs = t$('#wmCanvas', root), ctx = cvs.getContext('2d');
+
+  function drawMark(x, y, ang, op){
+    ctx.save();
+    ctx.globalAlpha = op;
+    ctx.translate(x, y);
+    ctx.rotate(ang * Math.PI / 180);
+    if (mode === 'text') {
+      const sz = +t$('#wmSz', root).value;
+      ctx.font = `800 ${sz}px Cairo, Poppins, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 8;
+      ctx.fillStyle = t$('#wmCol', root).value;
+      ctx.fillText(t$('#wmTxt', root).value || 'MARWAN DEV', 0, 0);
+    } else if (logoImg) {
+      const w = cvs.width * (+t$('#wmLw', root).value / 100);
+      const h = w * (logoImg.height / logoImg.width);
+      ctx.drawImage(logoImg, -w/2, -h/2, w, h);
+    }
+    ctx.restore();
+  }
+
+  function render(){
+    cvs.width = base.width; cvs.height = base.height;
+    ctx.drawImage(base, 0, 0);
+    const op = +t$('#wmOp', root).value / 100;
+    const ang = +t$('#wmAng', root).value;
+    t$('#wmOpv', root).textContent = Math.round(op*100)+'%';
+    t$('#wmAngv', root).textContent = ang+'°';
+    t$('#wmSzv', root).textContent = t$('#wmSz', root).value+'px';
+    t$('#wmLwv', root).textContent = t$('#wmLw', root).value+'%';
+
+    if (t$('#wmTile', root).checked) {
+      const sx = Math.max(180, Math.round(cvs.width / 3.2));
+      const sy = Math.max(130, Math.round(cvs.height / 3.2));
+      for(let y = sy*0.4; y < cvs.height + sy; y += sy){
+        for(let x = sx*0.4; x < cvs.width + sx; x += sx){
+          drawMark(x, y, ang, op * 0.72);
+        }
+      }
+    } else {
+      const padX = Math.max(60, cvs.width * 0.14);
+      const padY = Math.max(46, cvs.height * 0.10);
+      const map = {
+        tl:[padX,padY], tc:[cvs.width/2,padY], tr:[cvs.width-padX,padY],
+        ml:[padX,cvs.height/2], mc:[cvs.width/2,cvs.height/2], mr:[cvs.width-padX,cvs.height/2],
+        bl:[padX,cvs.height-padY], bc:[cvs.width/2,cvs.height-padY], br:[cvs.width-padX,cvs.height-padY]
+      };
+      const [x,y] = map[pos] || map.br;
+      drawMark(x, y, ang, op);
+    }
+  }
+
+  t$('#wmFile', root).onchange = async e => { if(e.target.files[0]){ base = await readImageFile(e.target.files[0]); render(); } };
+  t$('#wmLogoFile', root).onchange = async e => { if(e.target.files[0]){ logoImg = await readImageFile(e.target.files[0]); render(); } };
+  t$('#wmModeTabs', root).onclick = e => {
+    const b = e.target.closest('.t-tab'); if (!b) return;
+    mode = b.dataset.m;
+    t$$('#wmModeTabs .t-tab', root).forEach(x => x.classList.toggle('active', x===b));
+    t$('#wmTextCfg', root).style.display = mode==='text'?'grid':'none';
+    t$('#wmLogoCfg', root).style.display = mode==='logo'?'grid':'none';
+    render();
+  };
+  t$('#wmPos', root).onclick = e => {
+    const b = e.target.closest('.t-pos-btn'); if (!b) return;
+    pos = b.dataset.pos;
+    t$$('#wmPos .t-pos-btn', root).forEach(x => x.classList.toggle('active', x===b));
+    t$('#wmTile', root).checked = false;
+    render();
+  };
+  ['wmTxt','wmSz','wmCol','wmLw','wmOp','wmAng','wmTile'].forEach(id => t$('#'+id, root).addEventListener('input', render));
+  t$('#wmDlPng', root).onclick = () => cvs.toBlob(b => downloadBlob(b, 'marwan-watermarked.png'), 'image/png');
+  t$('#wmDlJpg', root).onclick = () => cvs.toBlob(b => downloadBlob(b, 'marwan-watermarked.jpg'), 'image/jpeg', 0.92);
+  render();
+};
+
+/* ---- 3. IMAGE FILTERS & B&W ---- */
+TOOL_RENDERERS['img-filters'] = (root) => {
+  const presets = [
+    { ar:'أصلي', en:'Original', f:{br:100,co:100,sa:100,gr:0,se:0,bl:0,hu:0} },
+    { ar:'أبيض وأسود', en:'B&W', f:{br:104,co:112,sa:0,gr:100,se:0,bl:0,hu:0} },
+    { ar:'نوير', en:'Noir', f:{br:92,co:150,sa:0,gr:100,se:0,bl:0,hu:0} },
+    { ar:'سيبيا', en:'Sepia', f:{br:102,co:105,sa:85,gr:0,se:85,bl:0,hu:0} },
+    { ar:'دافئ', en:'Warm', f:{br:106,co:106,sa:122,gr:0,se:18,bl:0,hu:-8} },
+    { ar:'بارد', en:'Cool', f:{br:103,co:108,sa:110,gr:0,se:0,bl:0,hu:16} },
+    { ar:'فينتاج', en:'Vintage', f:{br:105,co:90,sa:70,gr:10,se:40,bl:0,hu:0} },
+    { ar:'حيوي', en:'Vivid', f:{br:106,co:118,sa:150,gr:0,se:0,bl:0,hu:0} }
+  ];
+  root.innerHTML = `
+    <div class="t-grid side">
+      <div class="t-panel">
+        <div class="t-drop">
+          <input type="file" id="flFile" accept="image/*">
+          <strong>${L('اختر صورة لتطبيق الفلاتر','Choose an image')}</strong>
+          <small>${L('معاينة فورية وحفظ بنفس الدقة','Instant preview, full-res download')}</small>
+        </div>
+        <div class="t-presets" id="flPresets">${presets.map((p,i)=>`<button type="button" class="t-pill ${i===1?'active':''}" data-p="${i}">${curLang()==='en'?p.en:p.ar}</button>`).join('')}</div>
+        <label class="t-col"><span class="t-lbl">${L('السطوع','Brightness')} <b id="flBrv">104%</b></span><input type="range" id="flBr" min="30" max="200" value="104"></label>
+        <label class="t-col"><span class="t-lbl">${L('التباين','Contrast')} <b id="flCov">112%</b></span><input type="range" id="flCo" min="30" max="220" value="112"></label>
+        <label class="t-col"><span class="t-lbl">${L('التشبع','Saturation')} <b id="flSav">0%</b></span><input type="range" id="flSa" min="0" max="240" value="0"></label>
+        <label class="t-col"><span class="t-lbl">${L('أبيض وأسود','Grayscale')} <b id="flGrv">100%</b></span><input type="range" id="flGr" min="0" max="100" value="100"></label>
+        <label class="t-col"><span class="t-lbl">${L('سيبيا','Sepia')} <b id="flSev">0%</b></span><input type="range" id="flSe" min="0" max="100" value="0"></label>
+        <label class="t-col"><span class="t-lbl">${L('ضبابية','Blur')} <b id="flBlv">0px</b></span><input type="range" id="flBl" min="0" max="12" value="0" step="0.5"></label>
+        <button type="button" class="t-btn sm" id="flReset">↺ ${L('إعادة ضبط','Reset')}</button>
+      </div>
+      <div class="t-panel">
+        <div class="t-canvas-box"><canvas id="flCanvas"></canvas></div>
+        <div class="t-row">
+          <button type="button" class="t-btn p" style="flex:1" id="flDlPng">⬇ PNG</button>
+          <button type="button" class="t-btn" style="flex:1" id="flDlJpg">⬇ JPG</button>
+        </div>
+      </div>
+    </div>`;
+
+  let src = makeDemoImageCanvas(1080, 680, 'after');
+  const cvs = t$('#flCanvas', root), ctx = cvs.getContext('2d');
+  let hue = 0;
+
+  function render(){
+    const br = t$('#flBr', root).value, co = t$('#flCo', root).value, sa = t$('#flSa', root).value;
+    const gr = t$('#flGr', root).value, se = t$('#flSe', root).value, bl = t$('#flBl', root).value;
+    t$('#flBrv', root).textContent = br+'%'; t$('#flCov', root).textContent = co+'%';
+    t$('#flSav', root).textContent = sa+'%'; t$('#flGrv', root).textContent = gr+'%';
+    t$('#flSev', root).textContent = se+'%'; t$('#flBlv', root).textContent = bl+'px';
+    cvs.width = src.width; cvs.height = src.height;
+    ctx.filter = `brightness(${br}%) contrast(${co}%) saturate(${sa}%) grayscale(${gr}%) sepia(${se}%) blur(${bl}px) hue-rotate(${hue}deg)`;
+    ctx.drawImage(src, 0, 0);
+    ctx.filter = 'none';
+  }
+  function applyPreset(f){
+    t$('#flBr', root).value = f.br; t$('#flCo', root).value = f.co; t$('#flSa', root).value = f.sa;
+    t$('#flGr', root).value = f.gr; t$('#flSe', root).value = f.se; t$('#flBl', root).value = f.bl;
+    hue = f.hu || 0; render();
+  }
+  t$('#flFile', root).onchange = async e => { if(e.target.files[0]){ src = await readImageFile(e.target.files[0]); render(); } };
+  t$('#flPresets', root).onclick = e => {
+    const b = e.target.closest('[data-p]'); if (!b) return;
+    t$$('#flPresets .t-pill', root).forEach(x => x.classList.toggle('active', x===b));
+    applyPreset(presets[b.dataset.p].f);
+  };
+  ['flBr','flCo','flSa','flGr','flSe','flBl'].forEach(id => t$('#'+id, root).addEventListener('input', render));
+  t$('#flReset', root).onclick = () => { applyPreset(presets[0].f); t$$('#flPresets .t-pill', root).forEach((x,i)=>x.classList.toggle('active',i===0)); };
+  t$('#flDlPng', root).onclick = () => cvs.toBlob(b => downloadBlob(b, 'marwan-filtered.png'), 'image/png');
+  t$('#flDlJpg', root).onclick = () => cvs.toBlob(b => downloadBlob(b, 'marwan-filtered.jpg'), 'image/jpeg', 0.92);
+  render();
+};
+
+/* ---- 4. BEFORE / AFTER SLIDER ---- */
+TOOL_RENDERERS['img-compare'] = (root) => {
+  const demoB = makeDemoImageCanvas(960, 600, 'before').toDataURL('image/jpeg', 0.9);
+  const demoA = makeDemoImageCanvas(960, 600, 'after').toDataURL('image/jpeg', 0.9);
+  root.innerHTML = `
+    <div class="t-panel" style="gap:14px">
+      <div class="t-grid" style="gap:10px">
+        <div class="t-drop" style="padding:12px">
+          <input type="file" id="baFileB" accept="image/*">
+          <strong>1. ${L('صورة قبل (Before)','Before Image')}</strong>
+          <small>${L('ارفع الصورة الأولى','Upload first image')}</small>
+        </div>
+        <div class="t-drop" style="padding:12px">
+          <input type="file" id="baFileA" accept="image/*">
+          <strong>2. ${L('صورة بعد (After)','After Image')}</strong>
+          <small>${L('ارفع الصورة الثانية','Upload second image')}</small>
+        </div>
+      </div>
+      <div class="ba-stage" id="baStage">
+        <img id="baImgB" src="${demoB}" alt="Before">
+        <div class="ba-after-wrap" id="baWrap"><img id="baImgA" src="${demoA}" alt="After"></div>
+        <span class="ba-tag b" id="baTagB">${L('قبل','Before')}</span>
+        <span class="ba-tag a" id="baTagA">${L('بعد','After')}</span>
+        <div class="ba-handle" id="baHandle"></div>
+      </div>
+      <div class="t-row spread">
+        <div class="t-row">
+          <button type="button" class="t-btn sm active" id="baHoriz">${L('يمين / يسار','Horizontal')}</button>
+          <button type="button" class="t-btn sm" id="baVert">${L('أعلى / أسفل','Vertical')}</button>
+        </div>
+        <span style="font-size:12.5px;font-weight:800;color:var(--a)" id="baPct">50%</span>
+        <button type="button" class="t-btn p sm" id="baSnap">📸 ${L('حفظ لقطة المقارنة','Save Snapshot')}</button>
+      </div>
+    </div>`;
+
+  const stage = t$('#baStage', root), wrap = t$('#baWrap', root), handle = t$('#baHandle', root);
+  let vertical = false, pct = 50, dragging = false;
+
+  function setPct(v){
+    pct = Math.max(0, Math.min(100, v));
+    t$('#baPct', root).textContent = Math.round(pct) + '%';
+    if (vertical) {
+      wrap.style.clipPath = `inset(${pct}% 0 0 0)`;
+      handle.style.top = pct + '%'; handle.style.left = '0';
+    } else {
+      wrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      handle.style.left = pct + '%'; handle.style.top = '0';
+    }
+  }
+  function updateFromEv(e){
+    const r = stage.getBoundingClientRect();
+    if (vertical) setPct(((e.clientY - r.top) / r.height) * 100);
+    else setPct(((e.clientX - r.left) / r.width) * 100);
+  }
+  stage.addEventListener('pointerdown', e => { dragging = true; stage.setPointerCapture(e.pointerId); updateFromEv(e); });
+  stage.addEventListener('pointermove', e => { if (dragging) updateFromEv(e); });
+  stage.addEventListener('pointerup', () => dragging = false);
+  stage.addEventListener('pointercancel', () => dragging = false);
+
+  t$('#baHoriz', root).onclick = () => {
+    vertical = false; stage.classList.remove('vert');
+    t$('#baHoriz', root).classList.add('active'); t$('#baVert', root).classList.remove('active');
+    setPct(pct);
+  };
+  t$('#baVert', root).onclick = () => {
+    vertical = true; stage.classList.add('vert');
+    t$('#baVert', root).classList.add('active'); t$('#baHoriz', root).classList.remove('active');
+    setPct(pct);
+  };
+  t$('#baFileB', root).onchange = e => { if(e.target.files[0]) t$('#baImgB', root).src = URL.createObjectURL(e.target.files[0]); };
+  t$('#baFileA', root).onchange = e => { if(e.target.files[0]) t$('#baImgA', root).src = URL.createObjectURL(e.target.files[0]); };
+  t$('#baSnap', root).onclick = () => {
+    const iB = t$('#baImgB', root), iA = t$('#baImgA', root);
+    const w = 1200, h = 750;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0a1220'; ctx.fillRect(0,0,w,h);
+    const drawFit = (im) => {
+      const r = Math.min(w/im.naturalWidth, h/im.naturalHeight);
+      const dw = im.naturalWidth*r, dh = im.naturalHeight*r;
+      ctx.drawImage(im, (w-dw)/2, (h-dh)/2, dw, dh);
+    };
+    drawFit(iB);
+    ctx.save();
+    ctx.beginPath();
+    if (vertical) ctx.rect(0, h*(pct/100), w, h);
+    else ctx.rect(w*(pct/100), 0, w, h);
+    ctx.clip();
+    drawFit(iA);
+    ctx.restore();
+    ctx.fillStyle = '#fff';
+    if (vertical) ctx.fillRect(0, h*(pct/100)-2, w, 4);
+    else ctx.fillRect(w*(pct/100)-2, 0, 4, h);
+    c.toBlob(b => downloadBlob(b, 'marwan-before-after.png'), 'image/png');
+  };
+  setPct(50);
+};
+
+/* ---- 5. PDF TO IMAGES ---- */
+TOOL_RENDERERS['pdf-to-img'] = (root) => {
+  root.innerHTML = `
+    <div class="t-panel" style="gap:14px">
+      <div class="t-drop">
+        <input type="file" id="p2iFile" accept="application/pdf,.pdf">
+        <strong>${L('اختر ملف PDF لتحويله إلى صور','Select a PDF file to convert')}</strong>
+        <small>${L('يتم التحويل محلياً داخل المتصفح — آمن 100%','Converted locally in your browser — 100% private')}</small>
+      </div>
+      <div class="t-grid as-3" style="gap:10px">
+        <label class="t-col"><span class="t-lbl">${L('الصيغة','Format')}</span>
+          <select class="t-sel" id="p2iFmt"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select>
+        </label>
+        <label class="t-col"><span class="t-lbl">${L('الدقة','Scale')}</span>
+          <select class="t-sel" id="p2iScale"><option value="1">1× (سريع)</option><option value="1.5" selected>1.5× (متوازن)</option><option value="2">2× (عالي الجودة)</option></select>
+        </label>
+        <label class="t-col"><span class="t-lbl">${L('جودة JPG','Quality')}</span><input class="t-inp ltr" id="p2iQ" type="number" min="40" max="100" value="90"></label>
+      </div>
+      <div class="t-row spread">
+        <span id="p2iStatus" style="font-size:13px;font-weight:700;color:var(--mut)">${L('بانتظار ملف PDF...','Waiting for a PDF file...')}</span>
+        <button type="button" class="t-btn p sm" id="p2iDlAll" disabled>⬇ ${L('تحميل الكل','Download All')}</button>
+      </div>
+      <div class="pdf-pages-grid" id="p2iOut"></div>
+    </div>`;
+
+  let pagesData = [];
+  t$('#p2iFile', root).onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    const status = t$('#p2iStatus', root), out = t$('#p2iOut', root), dlAll = t$('#p2iDlAll', root);
+    out.innerHTML = ''; pagesData = []; dlAll.disabled = true;
+    status.textContent = L('جاري تجهيز محرك PDF...','Loading PDF engine...');
+    try {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const buf = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      const fmt = t$('#p2iFmt', root).value;
+      const ext = fmt === 'image/png' ? 'png' : 'jpg';
+      const scale = +t$('#p2iScale', root).value || 1.5;
+      const q = Math.max(0.4, Math.min(1, (+t$('#p2iQ', root).value || 90)/100));
+      const baseName = file.name.replace(/\.pdf$/i, '') || 'page';
+
+      for(let i = 1; i <= pdf.numPages; i++){
+        status.textContent = L(`جاري تحويل صفحة ${i} من ${pdf.numPages}...`, `Rendering page ${i} of ${pdf.numPages}...`);
+        const pg = await pdf.getPage(i);
+        const vp = pg.getViewport({ scale });
+        const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+        await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        const url = c.toDataURL(fmt, fmt==='image/png'?undefined:q);
+        const name = `${baseName}-p${i}.${ext}`;
+        pagesData.push({ url, name });
+        const card = document.createElement('div'); card.className = 'pdf-pg-card';
+        card.innerHTML = `<img src="${url}" alt="Page ${i}"><small style="color:var(--mut)">${L('صفحة','Page')} ${i} · ${Math.round(vp.width)}×${Math.round(vp.height)}</small><button type="button" class="t-btn sm p" data-i="${i-1}">⬇ ${L('تحميل','Save')}</button>`;
+        out.appendChild(card);
+      }
+      status.textContent = L(`تم تحويل ${pdf.numPages} صفحة بنجاح ✓`, `Converted ${pdf.numPages} pages ✓`);
+      dlAll.disabled = !pagesData.length;
+    } catch (err) {
+      status.innerHTML = `<span style="color:#f87171">${L('تعذر تحميل محرك PDF (تأكد من الاتصال بالإنترنت أو صلاحية الملف).','Could not load PDF engine (check internet connection or PDF file).')}</span>`;
+    }
+  };
+  t$('#p2iOut', root).onclick = e => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    const item = pagesData[+b.dataset.i]; if (item) downloadDataUrl(item.url, item.name);
+  };
+  t$('#p2iDlAll', root).onclick = () => {
+    pagesData.forEach((p, idx) => setTimeout(() => downloadDataUrl(p.url, p.name), idx * 280));
+  };
+};
+
+/* ---- 6. PDF PAGE NUMBERS & LOGO / BADGE ---- */
+TOOL_RENDERERS['pdf-stamp'] = (root) => {
+  root.innerHTML = `
+    <div class="t-grid side">
+      <div class="t-panel">
+        <div class="t-drop">
+          <input type="file" id="psFile" accept="application/pdf,.pdf">
+          <strong id="psFileLbl">${L('اختر ملف PDF','Choose a PDF file')}</strong>
+          <small>${L('إضافة أرقام صفحات أو نص عربي أو لوجو PNG/JPG','Add page numbers, text badge, or PNG/JPG logo')}</small>
+        </div>
+        <label class="t-row" style="font-size:13.5px;font-weight:800;cursor:pointer">
+          <input type="checkbox" id="psNumOn" checked> ${L('إضافة ترقيم الصفحات','Add Page Numbers')}
+        </label>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('الصيغة','Format')}</span>
+            <select class="t-sel" id="psNumFmt">
+              <option value="n/t">1 / 5</option>
+              <option value="dash">- 1 -</option>
+              <option value="page">Page 1 of 5</option>
+              <option value="n">1</option>
+            </select>
+          </label>
+          <label class="t-col"><span class="t-lbl">${L('الموضع','Position')}</span>
+            <select class="t-sel" id="psNumPos">
+              <option value="bc">${L('أسفل المنتصف','Bottom Center')}</option>
+              <option value="br">${L('أسفل اليمين','Bottom Right')}</option>
+              <option value="bl">${L('أسفل اليسار','Bottom Left')}</option>
+              <option value="tc">${L('أعلى المنتصف','Top Center')}</option>
+              <option value="tr">${L('أعلى اليمين','Top Right')}</option>
+              <option value="tl">${L('أعلى اليسار','Top Left')}</option>
+            </select>
+          </label>
+        </div>
+        <label class="t-col"><span class="t-lbl">${L('علامة نصية اختيارية (تدعم العربي!)','Optional Text Stamp (Arabic supported!)')}</span>
+          <input class="t-inp" id="psStampTxt" placeholder="${L('مثال: نسخة مراجعة — مروان ديف','e.g. Draft — MARWAN DEV')}">
+        </label>
+        <div class="t-drop" style="padding:12px">
+          <input type="file" id="psLogo" accept="image/png,image/jpeg">
+          <strong id="psLogoLbl">${L('لوجو خفيف اختياري (PNG / JPG)','Optional Light Logo (PNG / JPG)')}</strong>
+        </div>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('الشفافية','Opacity')} <b id="psOpv">35%</b></span><input type="range" id="psOp" min="10" max="100" value="35"></label>
+          <label class="t-col"><span class="t-lbl">${L('عرض اللوجو %','Logo Width %')} <b id="psLwv">18%</b></span><input type="range" id="psLw" min="6" max="45" value="18"></label>
+        </div>
+        <label class="t-row" style="font-size:12.5px;color:var(--mut);cursor:pointer">
+          <input type="checkbox" id="psSkip1"> ${L('تخطي الصفحة الأولى (الغلاف)','Skip first page (cover)')}
+        </label>
+      </div>
+      <div class="t-panel">
+        <div class="t-note">${L('يدعم الملف الناتج العربية عبر تحويل النص إلى شارة عالية الدقة داخل المتصفح، والملف لا يغادر جهازك أبداً.','Arabic text stamps are rasterized at high DPI for crisp RTL rendering right inside your browser.')}</div>
+        <div class="t-kpis">
+          <div class="t-kpi"><small>${L('الملف المختار','Selected File')}</small><strong id="psMetaSz" style="font-size:15px">—</strong></div>
+          <div class="t-kpi hl"><small>${L('الحالة','Status')}</small><strong id="psStatus" style="font-size:15px">${L('جاهز','Ready')}</strong></div>
+        </div>
+        <button type="button" class="t-btn p" id="psRun" disabled>⬇ ${L('تطبيق التعديلات وتحميل PDF','Apply & Download PDF')}</button>
+      </div>
+    </div>`;
+
+  let pdfFile = null, logoFile = null;
+  t$('#psOp', root).oninput = e => t$('#psOpv', root).textContent = e.target.value + '%';
+  t$('#psLw', root).oninput = e => t$('#psLwv', root).textContent = e.target.value + '%';
+  t$('#psFile', root).onchange = e => {
+    pdfFile = e.target.files[0]; if (!pdfFile) return;
+    t$('#psFileLbl', root).textContent = pdfFile.name;
+    t$('#psMetaSz', root).textContent = fmtBytes(pdfFile.size);
+    t$('#psRun', root).disabled = false;
+  };
+  t$('#psLogo', root).onchange = e => {
+    logoFile = e.target.files[0]; if (!logoFile) return;
+    t$('#psLogoLbl', root).textContent = '✓ ' + logoFile.name;
+  };
+
+  function textToPngBytes(txt, fontSize=30, color='#334155'){
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    const scale = 3;
+    ctx.font = `700 ${fontSize*scale}px Cairo, Poppins, sans-serif`;
+    const m = ctx.measureText(txt);
+    c.width = Math.ceil(m.width + 24*scale);
+    c.height = Math.ceil(fontSize * 1.8 * scale);
+    ctx.font = `700 ${fontSize*scale}px Cairo, Poppins, sans-serif`;
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(txt, c.width/2, c.height/2);
+    const b64 = c.toDataURL('image/png').split(',')[1];
+    const bin = atob(b64), arr = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    return { bytes: arr, w: c.width/scale, h: c.height/scale };
+  }
+
+  t$('#psRun', root).onclick = async () => {
+    if (!pdfFile) return;
+    const st = t$('#psStatus', root), btn = t$('#psRun', root);
+    btn.disabled = true; st.textContent = L('جاري المعالجة...','Processing...');
+    try {
+      await loadScript('https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js');
+      const { PDFDocument, rgb, StandardFonts } = window.PDFLib;
+      const doc = await PDFDocument.load(await pdfFile.arrayBuffer());
+      const font = await doc.embedFont(StandardFonts.HelveticaBold);
+      const pages = doc.getPages();
+      const total = pages.length;
+      const numOn = t$('#psNumOn', root).checked;
+      const numFmt = t$('#psNumFmt', root).value;
+      const numPos = t$('#psNumPos', root).value;
+      const skip1 = t$('#psSkip1', root).checked;
+      const op = +t$('#psOp', root).value / 100;
+      const lwPct = +t$('#psLw', root).value / 100;
+
+      let embLogo = null;
+      if (logoFile) {
+        const ab = await logoFile.arrayBuffer();
+        embLogo = logoFile.type.includes('png') ? await doc.embedPng(ab) : await doc.embedJpg(ab);
+      }
+      const stampTxt = t$('#psStampTxt', root).value.trim();
+      let embStamp = null, stW = 0, stH = 0;
+      if (stampTxt) {
+        const png = textToPngBytes(stampTxt, 16, '#1e293b');
+        embStamp = await doc.embedPng(png.bytes);
+        stW = png.w; stH = png.h;
+      }
+
+      pages.forEach((pg, idx) => {
+        if (skip1 && idx === 0) return;
+        const { width, height } = pg.getSize();
+        const n = idx + 1;
+        if (numOn) {
+          const label = numFmt==='n/t' ? `${n} / ${total}` : numFmt==='dash' ? `- ${n} -` : numFmt==='page' ? `Page ${n} of ${total}` : `${n}`;
+          const fs = 10.5, tw = font.widthOfTextAtSize(label, fs);
+          let x = (width - tw)/2, y = 20;
+          if (numPos[1] === 'l') x = 26;
+          if (numPos[1] === 'r') x = width - tw - 26;
+          if (numPos[0] === 't') y = height - 26;
+          pg.drawText(label, { x, y, size: fs, font, color: rgb(0.25,0.32,0.42), opacity: Math.min(1, op+0.35) });
+        }
+        if (embLogo) {
+          const lw = width * lwPct;
+          const lh = lw * (embLogo.height / embLogo.width);
+          pg.drawImage(embLogo, { x: width - lw - 24, y: height - lh - 22, width: lw, height: lh, opacity: op });
+        }
+        if (embStamp) {
+          pg.drawImage(embStamp, { x: (width - stW)/2, y: 40, width: stW, height: stH, opacity: op });
+        }
+      });
+
+      const outBytes = await doc.save();
+      downloadBlob(new Blob([outBytes], { type:'application/pdf' }), pdfFile.name.replace(/\.pdf$/i,'') + '-stamped.pdf');
+      st.textContent = L('تم الحفظ ✓','Saved ✓');
+      notify(L('تم تحميل ملف PDF المعدّل ✓','Modified PDF downloaded ✓'));
+    } catch (e) {
+      st.textContent = L('خطأ','Error');
+      notify(L('تعذر تعديل ملف PDF — تأكد من الإنترنت أو الملف','Could not modify PDF'));
+    }
+    btn.disabled = false;
+  };
+};
+
+/* ---- 7. CSV / JSON TABLE VIEWER ---- */
+TOOL_RENDERERS['data-viewer'] = (root) => {
+  const sampleCSV = `المنتج,القسم,السعر,المخزون,الحالة
+هودي شتوي فرو,ملابس,650,24,متاح
+حذاء رياضي أبيض,أحذية,1200,8,منخفض
+ساعة ذكية Pro,إلكترونيات,1850,15,متاح
+حقيبة ظهر عملية,إكسسوارات,490,32,متاح
+تيشيرت قطن مصري,ملابس,280,0,نفد`;
+
+  root.innerHTML = `
+    <div class="t-panel" style="gap:12px">
+      <div class="t-row spread">
+        <div class="t-row">
+          <label class="t-btn sm" style="position:relative;overflow:hidden;cursor:pointer">
+            📂 ${L('رفع CSV / JSON','Upload CSV / JSON')}
+            <input type="file" id="dvFile" accept=".csv,.json,text/csv,application/json" style="position:absolute;inset:0;opacity:0;cursor:pointer">
+          </label>
+          <button type="button" class="t-btn sm" id="dvDemo">✨ ${L('بيانات تجريبية','Load Sample')}</button>
+        </div>
+        <div class="t-row">
+          <button type="button" class="t-btn sm" id="dvToJson">JSON ⬇</button>
+          <button type="button" class="t-btn sm" id="dvToCsv">CSV ⬇</button>
+        </div>
+      </div>
+      <textarea class="t-ta code" id="dvInput" style="min-height:95px" placeholder="${L('الصق بيانات CSV أو JSON هنا...','Paste CSV or JSON data here...')}"></textarea>
+      <div class="t-row spread">
+        <input class="t-inp" id="dvSearch" placeholder="🔍 ${L('ابحث داخل الجدول...','Search table rows...')}" style="max-width:260px;padding:8px 12px">
+        <span id="dvStats" style="font-size:12.5px;font-weight:800;color:var(--a)"></span>
+      </div>
+      <div class="t-table-wrap" id="dvTableWrap"></div>
+    </div>`;
+
+  let rows = [], cols = [], sortCol = -1, sortAsc = true;
+
+  function parseCSVLine(line){
+    const res = []; let cur = '', inQ = false;
+    for(let i=0; i<line.length; i++){
+      const ch = line[i];
+      if (ch === '"') { if (inQ && line[i+1]==='"'){ cur+='"'; i++; } else inQ=!inQ; }
+      else if (ch === ',' && !inQ) { res.push(cur.trim()); cur=''; }
+      else cur += ch;
+    }
+    res.push(cur.trim()); return res;
+  }
+
+  function parse(raw){
+    raw = raw.trim();
+    if (!raw) { cols=[]; rows=[]; renderTable(); return; }
+    try {
+      if (raw[0] === '[' || raw[0] === '{') {
+        const j = JSON.parse(raw);
+        const arr = Array.isArray(j) ? j : [j];
+        cols = [...new Set(arr.flatMap(o => (o && typeof o==='object') ? Object.keys(o) : ['value']))];
+        rows = arr.map(o => cols.map(k => (o && typeof o==='object') ? (typeof o[k]==='object'?JSON.stringify(o[k]):String(o[k]??'')) : String(o)));
+        renderTable(); return;
+      }
+    } catch {}
+    const lines = raw.split(/\r?\n/).filter(l => l.trim());
+    cols = parseCSVLine(lines[0]);
+    rows = lines.slice(1).map(parseCSVLine);
+    renderTable();
+  }
+
+  function renderTable(){
+    const q = t$('#dvSearch', root).value.trim().toLowerCase();
+    let view = rows.filter(r => !q || r.join(' ').toLowerCase().includes(q));
+    if (sortCol >= 0) {
+      view = [...view].sort((a,b) => {
+        const av = a[sortCol]||'', bv = b[sortCol]||'';
+        const an = Number(av), bn = Number(bv);
+        const cmp = (!isNaN(an) && !isNaN(bn) && av!=='' && bv!=='') ? an-bn : av.localeCompare(bv, 'ar');
+        return sortAsc ? cmp : -cmp;
+      });
+    }
+    t$('#dvStats', root).textContent = cols.length ? `${view.length} ${L('صف','rows')} · ${cols.length} ${L('عمود','cols')}` : '';
+    if (!cols.length) {
+      t$('#dvTableWrap', root).innerHTML = `<div style="padding:26px;text-align:center;color:var(--mut)">${L('أضف بيانات CSV أو JSON لعرضها كجدول','Paste or upload CSV / JSON to preview')}</div>`;
+      return;
+    }
+    t$('#dvTableWrap', root).innerHTML = `<table class="t-table"><thead><tr>${cols.map((c,i)=>`<th data-sc="${i}">${escHtml(c)} ${sortCol===i?(sortAsc?'▲':'▼'):''}</th>`).join('')}</tr></thead><tbody>${view.map(r=>`<tr>${cols.map((_,i)=>`<td>${escHtml(r[i]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+
+  t$('#dvInput', root).oninput = e => parse(e.target.value);
+  t$('#dvSearch', root).oninput = renderTable;
+  t$('#dvTableWrap', root).onclick = e => {
+    const th = e.target.closest('[data-sc]'); if (!th) return;
+    const i = +th.dataset.sc;
+    if (sortCol === i) sortAsc = !sortAsc; else { sortCol = i; sortAsc = true; }
+    renderTable();
+  };
+  t$('#dvFile', root).onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const txt = await f.text(); t$('#dvInput', root).value = txt; parse(txt);
+  };
+  t$('#dvDemo', root).onclick = () => { t$('#dvInput', root).value = sampleCSV; parse(sampleCSV); };
+  t$('#dvToJson', root).onclick = () => {
+    if (!cols.length) return;
+    const out = rows.map(r => Object.fromEntries(cols.map((c,i)=>[c, r[i]??''])));
+    downloadBlob(new Blob([JSON.stringify(out, null, 2)], { type:'application/json' }), 'marwan-data.json');
+  };
+  t$('#dvToCsv', root).onclick = () => {
+    if (!cols.length) return;
+    const esc = v => `"${String(v??'').replace(/"/g,'""')}"`;
+    const csv = [cols.map(esc).join(','), ...rows.map(r => cols.map((_,i)=>esc(r[i])).join(','))].join('\n');
+    downloadBlob(new Blob(['\uFEFF'+csv], { type:'text/csv;charset=utf-8' }), 'marwan-data.csv');
+  };
+  t$('#dvInput', root).value = sampleCSV; parse(sampleCSV);
+};
+
+window._MD_TOOLS_CTX = { t$, t$$, curLang, L, notify, copyStr, downloadBlob, downloadDataUrl, escHtml, fmtBytes, fmtNum, loadScript, CATS, TOOLS, TOOL_RENDERERS, renderLauncher, openTool, closeTool, updateFavBtn, getOpenToolId: ()=>openToolId, toggleFav: () => { if(!openToolId)return; if(favs.includes(openToolId)) favs=favs.filter(x=>x!==openToolId); else favs.unshift(openToolId); saveLists(); updateFavBtn(); renderLauncher(); }, setCat: c => { activeCat=c; renderLauncher(); }, setSearch: q => { searchQ=q; renderLauncher(); } };
+})();
+
+</script>
+<script>
+/* =========================================================
+   MARWAN DEV TOOLS HUB — PART 2 (TOOLS 8 - 20 + INIT)
+   ========================================================= */
+(() => {
+'use strict';
+const X = window._MD_TOOLS_CTX;
+if (!X) return;
+const { t$, t$$, curLang, L, notify, copyStr, downloadBlob, escHtml, fmtBytes, fmtNum, loadScript, TOOL_RENDERERS, renderLauncher, openTool, closeTool, getOpenToolId, toggleFav, setCat, setSearch, TOOLS } = X;
+
+/* ---- 8. ARABIC TEXT NORMALIZER ---- */
+TOOL_RENDERERS['ar-clean'] = (root) => {
+  root.innerHTML = `
+    <div class="t-panel" style="gap:12px">
+      <textarea class="t-ta" id="arIn" style="min-height:135px" placeholder="${L('الصق النص العربي هنا لتنظيفه أو توحيده...','Paste Arabic text here to normalize...')}">السَّلامُ عَلَيْكُمْ،  أهلاً بِكُمْ في مَنَصَّةِ مَرْوَانْ دِيفْ —   نسخة ٢٠٢٦!!!   إحصائياتٌ دقيقةٌ جداً</textarea>
+      <div class="t-presets">
+        <button type="button" class="t-btn p sm" id="arAll">✨ ${L('تنظيف شامل','Full Clean')}</button>
+        <button type="button" class="t-btn sm" data-ar="tashkeel">${L('إزالة التشكيل','Strip Tashkeel')}</button>
+        <button type="button" class="t-btn sm" data-ar="tatweel">${L('إزالة التطويل','Strip Tatweel')}</button>
+        <button type="button" class="t-btn sm" data-ar="hamza">${L('توحيد الهمزات (ا)','Normalize Hamza')}</button>
+        <button type="button" class="t-btn sm" data-ar="taa">${L('ة → ه','ة → ه')}</button>
+        <button type="button" class="t-btn sm" data-ar="yaa">${L('ى → ي','ى → ي')}</button>
+        <button type="button" class="t-btn sm" data-ar="ar2en">${L('٠١٢ → 012','٠١٢ → 012')}</button>
+        <button type="button" class="t-btn sm" data-ar="en2ar">${L('012 → ٠١٢','012 → ٠١٢')}</button>
+        <button type="button" class="t-btn sm" data-ar="sym">${L('تنظيف الرموز','Strip Symbols')}</button>
+        <button type="button" class="t-btn sm" data-ar="space">${L('تنظيم المسافات','Trim Spaces')}</button>
+      </div>
+      <div class="t-kpis k3">
+        <div class="t-kpi"><small>${L('الأحرف','Chars')}</small><strong id="arCh">0</strong></div>
+        <div class="t-kpi"><small>${L('الكلمات','Words')}</small><strong id="arWd">0</strong></div>
+        <div class="t-kpi"><small>${L('الأسطر','Lines')}</small><strong id="arLn">0</strong></div>
+      </div>
+      <div class="t-row">
+        <button type="button" class="t-btn p" style="flex:1" id="arCopy">📋 ${L('نسخ النص','Copy Text')}</button>
+        <button type="button" class="t-btn" id="arUndo">↺ ${L('تراجع','Undo')}</button>
+        <button type="button" class="t-btn" id="arClr">🗑</button>
+      </div>
+    </div>`;
+
+  const ta = t$('#arIn', root);
+  let hist = [];
+  function stats(){
+    const v = ta.value;
+    t$('#arCh', root).textContent = v.length;
+    t$('#arWd', root).textContent = v.trim() ? v.trim().split(/\s+/).length : 0;
+    t$('#arLn', root).textContent = v ? v.split(/\r?\n/).length : 0;
+  }
+  const mapAr = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  const mapEn = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+  const ops = {
+    tashkeel: s => s.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, ''),
+    tatweel:  s => s.replace(/\u0640/g, ''),
+    hamza:    s => s.replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي'),
+    taa:      s => s.replace(/ة/g, 'ه'),
+    yaa:      s => s.replace(/ى/g, 'ي'),
+    ar2en:    s => s.replace(/[٠-٩]/g, d => mapAr[d]),
+    en2ar:    s => s.replace(/[0-9]/g, d => mapEn[d]),
+    sym:      s => s.replace(/[^\u0600-\u06FFa-zA-Z0-9\s.,،؛؟!]/g, ' '),
+    space:    s => s.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').split('\n').map(l=>l.trim()).join('\n').trim()
+  };
+  function apply(fn){ hist.push(ta.value); ta.value = fn(ta.value); stats(); }
+  t$$('[data-ar]', root).forEach(b => b.onclick = () => apply(ops[b.dataset.ar]));
+  t$('#arAll', root).onclick = () => apply(s => ops.space(ops.sym(ops.ar2en(ops.hamza(ops.tatweel(ops.tashkeel(s)))))));
+  t$('#arUndo', root).onclick = () => { if(hist.length){ ta.value = hist.pop(); stats(); } };
+  t$('#arClr', root).onclick = () => apply(() => '');
+  t$('#arCopy', root).onclick = () => copyStr(ta.value);
+  ta.oninput = stats; stats();
+};
+
+/* ---- 9. SEO SLUG GENERATOR ---- */
+TOOL_RENDERERS['slug-gen'] = (root) => {
+  root.innerHTML = `
+    <div class="t-panel" style="gap:14px">
+      <label class="t-col"><span class="t-lbl">${L('عنوان المقال أو المنتج (عربي أو إنجليزي)','Article or Product Title (AR / EN)')}</span>
+        <input class="t-inp" id="slIn" value="أفضل 10 نصائح لتصميم متجر إلكتروني سريع 2026!">
+      </label>
+      <div class="t-grid as-3" style="gap:10px">
+        <label class="t-col"><span class="t-lbl">${L('النمط','Mode')}</span>
+          <select class="t-sel" id="slMode">
+            <option value="en">${L('تحويل لإنجليزي (SEO)','Transliterate (Latin)')}</option>
+            <option value="ar">${L('إبقاء العربي نظيف','Keep Clean Arabic')}</option>
+          </select>
+        </label>
+        <label class="t-col"><span class="t-lbl">${L('الفاصل','Separator')}</span>
+          <select class="t-sel" id="slSep"><option value="-">- (Hyphen)</option><option value="_">_ (Underscore)</option></select>
+        </label>
+        <label class="t-col"><span class="t-lbl">${L('الحد الأقصى','Max Length')}</span>
+          <input class="t-inp ltr" type="number" id="slMax" value="65" min="15" max="150">
+        </label>
+      </div>
+      <label class="t-row" style="font-size:13px;font-weight:700;cursor:pointer">
+        <input type="checkbox" id="slStop" checked> ${L('حذف كلمات الربط (في، من، على، the, a, of...)','Remove stop words (the, a, of, في, من...)')}
+      </label>
+      <div class="t-col">
+        <span class="t-lbl">${L('الـ Slug الناتج','Generated Slug')} <b id="slLen">0</b></span>
+        <div class="t-out-code" id="slOut" style="font-size:15px;font-weight:700"></div>
+      </div>
+      <div class="t-note" style="direction:ltr;text-align:left;word-break:break-all" id="slPrev"></div>
+      <div class="t-row">
+        <button type="button" class="t-btn p" style="flex:1" id="slCp">📋 ${L('نسخ الـ Slug','Copy Slug')}</button>
+        <button type="button" class="t-btn" id="slCpUrl">🔗 ${L('نسخ الرابط الكامل','Copy Full URL')}</button>
+      </div>
+    </div>`;
+
+  const arMap = {
+    'ا':'a','أ':'a','إ':'i','آ':'a','ٱ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh',
+    'د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z',
+    'ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a',
+    'و':'w','ؤ':'w','ي':'y','ى':'a','ئ':'y','ء':'','٠':'0','١':'1','٢':'2','٣':'3','٤':'4',
+    '٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'
+  };
+  const stopWords = new Set(['the','a','an','and','or','of','to','in','for','on','with','at','by','from','is','are','في','من','على','إلى','الى','عن','مع','أو','و','هذا','هذه','التي','الذي','كل']);
+
+  let curSlug = '';
+  function build(){
+    let s = t$('#slIn', root).value.trim().toLowerCase();
+    s = s.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+    const mode = t$('#slMode', root).value;
+    const sep = t$('#slSep', root).value;
+    const maxL = Math.max(15, +t$('#slMax', root).value || 65);
+    if (mode === 'en') {
+      s = [...s].map(ch => arMap[ch] !== undefined ? arMap[ch] : ch).join('');
+      s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s-]/g, ' ');
+    } else {
+      s = s.replace(/[^\u0621-\u064Aa-z0-9\s-]/g, ' ');
+    }
+    let words = s.split(/[\s_-]+/).filter(Boolean);
+    if (t$('#slStop', root).checked) {
+      const f = words.filter(w => !stopWords.has(w));
+      if (f.length) words = f;
+    }
+    let slug = words.join(sep);
+    if (slug.length > maxL) slug = slug.slice(0, maxL).replace(new RegExp(`\\${sep}[^\\${sep}]*$`), '');
+    curSlug = slug;
+    t$('#slOut', root).textContent = slug || '—';
+    t$('#slLen', root).textContent = `${slug.length} chars`;
+    t$('#slPrev', root).textContent = `https://marwandev.com/blog/${slug || 'your-post-slug'}`;
+  }
+  ['slIn','slMode','slSep','slMax','slStop'].forEach(id => t$('#'+id, root).addEventListener('input', build));
+  t$('#slCp', root).onclick = () => copyStr(curSlug);
+  t$('#slCpUrl', root).onclick = () => copyStr(`https://marwandev.com/blog/${curSlug}`);
+  build();
+};
+
+/* ---- 10. TEXT DIFF ---- */
+TOOL_RENDERERS['text-diff'] = (root) => {
+  root.innerHTML = `
+    <div class="t-panel" style="gap:12px">
+      <div class="t-row spread">
+        <div class="t-row">
+          <button type="button" class="t-btn sm active" id="dfLine">${L('سطر بسطر','Line Diff')}</button>
+          <button type="button" class="t-btn sm" id="dfWord">${L('كلمة بكلمة','Word Diff')}</button>
+        </div>
+        <label class="t-row" style="font-size:12.5px;font-weight:700;cursor:pointer">
+          <input type="checkbox" id="dfOnly"> ${L('الفروقات فقط','Changes only')}
+        </label>
+      </div>
+      <div class="t-grid" style="gap:10px">
+        <label class="t-col"><span class="t-lbl">${L('النص الأصلي (القديم)','Original Text')}</span>
+          <textarea class="t-ta" id="dfA" style="min-height:110px">مرحبا بكم في موقعنا
+السعر: 500 جنيه
+التوصيل خلال 3 أيام
+شكراً لثقتكم</textarea>
+        </label>
+        <label class="t-col"><span class="t-lbl">${L('النص الجديد (المعدّل)','Modified Text')}</span>
+          <textarea class="t-ta" id="dfB" style="min-height:110px">مرحبا بكم في منصة مروان ديف
+السعر: 450 جنيه (خصم!)
+التوصيل خلال 24 ساعة
+شكراً لثقتكم</textarea>
+        </label>
+      </div>
+      <div class="t-kpis k3">
+        <div class="t-kpi" style="border-color:rgba(34,197,94,.4)"><small>${L('مضاف +','Added +')}</small><strong id="dfAdd" style="color:#4ade80">0</strong></div>
+        <div class="t-kpi" style="border-color:rgba(239,68,68,.4)"><small>${L('محذوف -','Removed -')}</small><strong id="dfDel" style="color:#f87171">0</strong></div>
+        <div class="t-kpi"><small>${L('متطابق =','Same =')}</small><strong id="dfSame">0</strong></div>
+      </div>
+      <div class="diff-box" id="dfOut"></div>
+    </div>`;
+
+  let mode = 'line';
+  function lcs(a, b){
+    if(a.length>350) a=a.slice(0,350); if(b.length>350) b=b.slice(0,350);
+    const m=a.length, n=b.length;
+    const dp = Array.from({length:m+1}, ()=>new Int32Array(n+1));
+    for(let i=m-1;i>=0;i--)
+      for(let j=n-1;j>=0;j--)
+        dp[i][j] = a[i]===b[j] ? 1+dp[i+1][j+1] : Math.max(dp[i+1][j], dp[i][j+1]);
+    const out = []; let i=0, j=0;
+    while(i<m && j<n){
+      if(a[i]===b[j]){ out.push({t:'eq',v:a[i]}); i++; j++; }
+      else if(dp[i+1][j] >= dp[i][j+1]){ out.push({t:'del',v:a[i]}); i++; }
+      else { out.push({t:'add',v:b[j]}); j++; }
+    }
+    while(i<m) out.push({t:'del',v:a[i++]});
+    while(j<n) out.push({t:'add',v:b[j++]});
+    return out;
+  }
+
+  function render(){
+    const aTxt = t$('#dfA', root).value, bTxt = t$('#dfB', root).value;
+    const only = t$('#dfOnly', root).checked;
+    const out = t$('#dfOut', root);
+    let add=0, del=0, eq=0;
+    if (mode === 'line') {
+      const diffs = lcs(aTxt.split(/\r?\n/), bTxt.split(/\r?\n/));
+      diffs.forEach(d => { if(d.t==='add')add++; else if(d.t==='del')del++; else eq++; });
+      out.innerHTML = diffs.filter(d => !only || d.t!=='eq')
+        .map(d => `<div class="diff-line ${d.t}">${d.t==='add'?'+ ':d.t==='del'?'- ':'  '}${escHtml(d.v)}</div>`).join('') || `<div class="diff-line">${L('النصان متطابقان تماماً ✓','Texts are identical ✓')}</div>`;
+    } else {
+      const diffs = lcs(aTxt.split(/(\s+)/), bTxt.split(/(\s+)/));
+      diffs.forEach(d => { if(!d.v.trim())return; if(d.t==='add')add++; else if(d.t==='del')del++; else eq++; });
+      out.innerHTML = `<div class="diff-line" style="padding:12px">${diffs.map(d => {
+        if (d.t==='add') return `<span class="diff-word-add">${escHtml(d.v)}</span>`;
+        if (d.t==='del') return `<span class="diff-word-del">${escHtml(d.v)}</span>`;
+        return only ? ' ' : escHtml(d.v);
+      }).join('')}</div>`;
+    }
+    t$('#dfAdd', root).textContent = add;
+    t$('#dfDel', root).textContent = del;
+    t$('#dfSame', root).textContent = eq;
+  }
+  t$('#dfLine', root).onclick = () => { mode='line'; t$('#dfLine',root).classList.add('active'); t$('#dfWord',root).classList.remove('active'); render(); };
+  t$('#dfWord', root).onclick = () => { mode='word'; t$('#dfWord',root).classList.add('active'); t$('#dfLine',root).classList.remove('active'); render(); };
+  ['dfA','dfB','dfOnly'].forEach(id => t$('#'+id, root).addEventListener('input', render));
+  render();
+};
+
+/* ---- 11. CASE CONVERTER & EXTRACTOR ---- */
+TOOL_RENDERERS['case-extract'] = (root) => {
+  root.innerHTML = `
+    <div class="t-tabs" id="ceTabs">
+      <button type="button" class="t-tab active" data-tab="case">${L('تحويل الحروف (Case)','Case Converter')}</button>
+      <button type="button" class="t-tab" data-tab="ext">${L('استخراج الإيميلات والروابط','Email / URL Extractor')}</button>
+    </div>
+    <div id="ceCase" class="t-panel">
+      <textarea class="t-ta ltr" id="ceIn" style="min-height:130px" placeholder="Paste your English text or list here...">hello world from marwan dev tools hub</textarea>
+      <div class="t-presets">
+        <button type="button" class="t-btn sm" data-cs="upper">UPPER</button>
+        <button type="button" class="t-btn sm" data-cs="lower">lower</button>
+        <button type="button" class="t-btn sm" data-cs="title">Title Case</button>
+        <button type="button" class="t-btn sm" data-cs="sent">Sentence case</button>
+        <button type="button" class="t-btn sm" data-cs="camel">camelCase</button>
+        <button type="button" class="t-btn sm" data-cs="snake">snake_case</button>
+        <button type="button" class="t-btn sm" data-cs="kebab">kebab-case</button>
+        <button type="button" class="t-btn sm" data-cs="uniq">${L('حذف المكرر','Dedupe Lines')}</button>
+        <button type="button" class="t-btn sm" data-cs="sort">${L('ترتيب A-Z','Sort Lines')}</button>
+      </div>
+      <div class="t-row">
+        <button type="button" class="t-btn p" style="flex:1" id="ceCp">📋 ${L('نسخ النتيجة','Copy Result')}</button>
+        <button type="button" class="t-btn" id="ceClr">🗑</button>
+      </div>
+    </div>
+    <div id="ceExt" class="t-panel" style="display:none">
+      <textarea class="t-ta" id="exIn" style="min-height:110px" placeholder="${L('الصق أي نص عشوائي يحتوي على إيميلات أو روابط أو أرقام...','Paste messy text with emails, URLs, or phones...')}">تواصل مع المبيعات على sales@marwandev.com أو support@example.org
+موقعنا: https://marwandev.com/tools و http://github.com/cane-studio-dev
+هاتف: 01221599078 أو +201001234567 #تطوير_مواقع #SEO</textarea>
+      <div class="t-row">
+        <button type="button" class="t-btn p sm" id="exRun">🔍 ${L('استخراج الكل','Extract All')}</button>
+      </div>
+      <div id="exOut" class="t-grid" style="gap:10px"></div>
+    </div>`;
+
+  t$('#ceTabs', root).onclick = e => {
+    const b = e.target.closest('.t-tab'); if (!b) return;
+    t$$('#ceTabs .t-tab', root).forEach(x => x.classList.toggle('active', x===b));
+    t$('#ceCase', root).style.display = b.dataset.tab==='case'?'grid':'none';
+    t$('#ceExt', root).style.display = b.dataset.tab==='ext'?'grid':'none';
+    if (b.dataset.tab==='ext') runExtract();
+  };
+  const ceIn = t$('#ceIn', root);
+  const words = s => s.trim().replace(/[_-]+/g,' ').split(/\s+/).filter(Boolean);
+  const csOps = {
+    upper: s => s.toUpperCase(),
+    lower: s => s.toLowerCase(),
+    title: s => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()),
+    sent:  s => s.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase()),
+    camel: s => words(s).map((w,i)=>i?w[0].toUpperCase()+w.slice(1).toLowerCase():w.toLowerCase()).join(''),
+    snake: s => words(s).map(w=>w.toLowerCase()).join('_'),
+    kebab: s => words(s).map(w=>w.toLowerCase()).join('-'),
+    uniq:  s => [...new Set(s.split(/\r?\n/))].join('\n'),
+    sort:  s => s.split(/\r?\n/).sort((a,b)=>a.localeCompare(b)).join('\n')
+  };
+  t$$('[data-cs]', root).forEach(b => b.onclick = () => { ceIn.value = csOps[b.dataset.cs](ceIn.value); });
+  t$('#ceCp', root).onclick = () => copyStr(ceIn.value);
+  t$('#ceClr', root).onclick = () => ceIn.value = '';
+
+  function runExtract(){
+    const txt = t$('#exIn', root).value;
+    const uniq = arr => [...new Set(arr || [])];
+    const groups = [
+      { k: L('إيميلات','Emails'), list: uniq(txt.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)) },
+      { k: L('روابط URL','URLs'), list: uniq(txt.match(/https?:\/\/[^\s"'<>]+/g)) },
+      { k: L('أرقام هواتف','Phones'), list: uniq(txt.match(/(?:\+?\d[\d\s-]{8,14}\d)/g)?.map(s=>s.trim())) },
+      { k: L('هاشتاجات #','Hashtags'), list: uniq(txt.match(/#[\u0600-\u06FFa-zA-Z0-9_]+/g)) }
+    ];
+    t$('#exOut', root).innerHTML = groups.map((g,i) => `
+      <div class="t-panel" style="padding:12px;gap:8px">
+        <div class="t-row spread">
+          <strong style="font-size:13px">${g.k} <span style="color:var(--a)">(${g.list.length})</span></strong>
+          <button type="button" class="t-btn sm" data-exc="${i}" ${!g.list.length?'disabled':''}>${L('نسخ','Copy')}</button>
+        </div>
+        <div class="t-out-code" style="max-height:110px;font-size:12px">${g.list.length ? escHtml(g.list.join('\n')) : '—'}</div>
+      </div>`).join('');
+    t$$('[data-exc]', root).forEach(b => b.onclick = () => copyStr(groups[b.dataset.exc].list.join('\n')));
+  }
+  t$('#exRun', root).onclick = runExtract;
+};
+
+/* ---- 12. PROFIT MARGIN & BREAK-EVEN ---- */
+TOOL_RENDERERS['calc-profit'] = (root) => {
+  root.innerHTML = `
+    <div class="t-tabs" id="pfTabs">
+      <button type="button" class="t-tab active" data-t="margin">${L('هامش الربح والتسعير','Margin & Pricing')}</button>
+      <button type="button" class="t-tab" data-t="be">${L('نقطة التعادل (متجر/مطعم)','Break-Even Point')}</button>
+    </div>
+    <div class="t-row spread" style="margin-bottom:10px">
+      <span style="font-size:12.5px;color:var(--mut);font-weight:700">${L('العملة','Currency')}</span>
+      <select class="t-sel" id="pfCur" style="width:auto;min-width:110px;padding:6px 10px">
+        <option value="ج.م">EGP ج.م</option><option value="ر.س">SAR ر.س</option><option value="د.إ">AED د.إ</option><option value="$">USD $</option>
+      </select>
+    </div>
+    <div id="pfMargin" class="t-grid side">
+      <div class="t-panel">
+        <label class="t-col"><span class="t-lbl">${L('تكلفة المنتج / الوجبة','Unit Cost')}</span><input class="t-inp ltr" type="number" id="pmCost" value="180"></label>
+        <label class="t-col"><span class="t-lbl">${L('سعر البيع للعميل','Selling Price')}</span><input class="t-inp ltr" type="number" id="pmSell" value="320"></label>
+        <label class="t-col"><span class="t-lbl">${L('عمولة منصة / توصيل (%)','Platform / Fee (%)')}</span><input class="t-inp ltr" type="number" id="pmFee" value="5" step="0.5"></label>
+        <label class="t-col"><span class="t-lbl">${L('تكلفة إعلان للقطعة','Ad Cost / Unit')}</span><input class="t-inp ltr" type="number" id="pmAd" value="30"></label>
+        <div class="t-col"><span class="t-lbl">${L('احسب سعر بيع لهامش ربح مستهدف:','Quick Target Margin Price:')}</span>
+          <div class="t-presets">
+            <button type="button" class="t-pill" data-tg="25">25%</button>
+            <button type="button" class="t-pill" data-tg="35">35%</button>
+            <button type="button" class="t-pill" data-tg="45">45%</button>
+            <button type="button" class="t-pill" data-tg="55">55%</button>
+          </div>
+        </div>
+      </div>
+      <div class="t-panel">
+        <div class="t-kpis">
+          <div class="t-kpi hl"><small>${L('صافي الربح للقطعة','Net Profit / Unit')}</small><strong id="pmNet">—</strong></div>
+          <div class="t-kpi hl"><small>${L('هامش الربح %','Margin %')}</small><strong id="pmMrg">—</strong></div>
+          <div class="t-kpi"><small>${L('نسبة الإضافة Markup','Markup %')}</small><strong id="pmMrk">—</strong></div>
+          <div class="t-kpi"><small>${L('إجمالي التكلفة','Total Cost')}</small><strong id="pmTotC">—</strong></div>
+        </div>
+        <div class="be-bar"><i id="pmBarC" style="background:#ef4444;width:60%"></i><i id="pmBarP" style="background:#22c55e;width:40%"></i></div>
+        <small style="color:var(--mut);font-size:12px" id="pmTip"></small>
+      </div>
+    </div>
+    <div id="pfBe" class="t-grid side" style="display:none">
+      <div class="t-panel">
+        <label class="t-col"><span class="t-lbl">${L('المصاريف الثابتة شهرياً (إيجار، رواتب، كهرباء)','Monthly Fixed Costs')}</span><input class="t-inp ltr" type="number" id="beFix" value="35000"></label>
+        <label class="t-col"><span class="t-lbl">${L('متوسط سعر الطلب / القطعة','Avg Selling Price')}</span><input class="t-inp ltr" type="number" id="beSell" value="250"></label>
+        <label class="t-col"><span class="t-lbl">${L('التكلفة المتغيرة للطلب (خامات، تغليف)','Variable Cost / Unit')}</span><input class="t-inp ltr" type="number" id="beVar" value="135"></label>
+        <label class="t-col"><span class="t-lbl">${L('ربح شهري مستهدف (اختياري)','Target Monthly Profit')}</span><input class="t-inp ltr" type="number" id="beTgt" value="20000"></label>
+      </div>
+      <div class="t-panel">
+        <div class="t-kpis">
+          <div class="t-kpi hl"><small>${L('نقطة التعادل (طلب/شهر)','Break-Even / Month')}</small><strong id="beUnits">—</strong></div>
+          <div class="t-kpi hl"><small>${L('مبيعات التعادل/يوم','Units / Day')}</small><strong id="beDay">—</strong></div>
+          <div class="t-kpi"><small>${L('إيراد التعادل الشهري','Break-Even Revenue')}</small><strong id="beRev">—</strong></div>
+          <div class="t-kpi"><small>${L('مطلوب للربح المستهدف','For Target Profit')}</small><strong id="beGoal">—</strong></div>
+        </div>
+        <div class="t-note" id="beNote"></div>
+      </div>
+    </div>`;
+
+  function calcMargin(){
+    const cur = t$('#pfCur', root).value;
+    const cost = +t$('#pmCost', root).value || 0;
+    const sell = +t$('#pmSell', root).value || 0;
+    const fee = sell * ((+t$('#pmFee', root).value || 0)/100);
+    const ad = +t$('#pmAd', root).value || 0;
+    const totC = cost + fee + ad;
+    const net = sell - totC;
+    const mrg = sell > 0 ? (net / sell) * 100 : 0;
+    const mrk = cost > 0 ? (net / cost) * 100 : 0;
+    t$('#pmNet', root).textContent = `${fmtNum(net,1)} ${cur}`;
+    t$('#pmMrg', root).textContent = `${fmtNum(mrg,1)}%`;
+    t$('#pmMrk', root).textContent = `${fmtNum(mrk,1)}%`;
+    t$('#pmTotC', root).textContent = `${fmtNum(totC,1)} ${cur}`;
+    const cPct = sell > 0 ? Math.min(100, Math.max(0, (totC/sell)*100)) : 100;
+    t$('#pmBarC', root).style.width = cPct + '%';
+    t$('#pmBarP', root).style.width = Math.max(0, 100 - cPct) + '%';
+    t$('#pmTip', root).textContent = net >= 0
+      ? L(`تحقق ${fmtNum(mrg,1)}% صافي ربح بعد الإعلانات والعمولات.`,`You keep ${fmtNum(mrg,1)}% net profit after ads & fees.`)
+      : L('⚠️ السعر الحالي يحقق خسارة — ارفع السعر أو قلل التكاليف.','⚠️ Current price loses money — raise price or lower cost.');
+  }
+  function calcBE(){
+    const cur = t$('#pfCur', root).value;
+    const fix = +t$('#beFix', root).value || 0;
+    const sell = +t$('#beSell', root).value || 0;
+    const vr = +t$('#beVar', root).value || 0;
+    const tgt = +t$('#beTgt', root).value || 0;
+    const cm = sell - vr;
+    if (cm <= 0) {
+      ['beUnits','beDay','beRev','beGoal'].forEach(id => t$('#'+id,root).textContent = '—');
+      t$('#beNote', root).textContent = L('⚠️ سعر البيع يجب أن يكون أعلى من التكلفة المتغيرة!','⚠️ Price must exceed variable cost!');
+      return;
+    }
+    const units = Math.ceil(fix / cm);
+    const goal = Math.ceil((fix + tgt) / cm);
+    t$('#beUnits', root).textContent = fmtNum(units,0);
+    t$('#beDay', root).textContent = fmtNum(Math.ceil(units/30),0);
+    t$('#beRev', root).textContent = `${fmtNum(units*sell,0)} ${cur}`;
+    t$('#beGoal', root).textContent = `${fmtNum(goal,0)} ${L('طلب','units')}`;
+    t$('#beNote', root).textContent = L(`كل طلب يغطي ${fmtNum(cm,1)} ${cur} من المصاريف الثابتة. تحتاج ${Math.ceil(units/30)} طلب يومياً فقط لعدم الخسارة.`,
+      `Each sale contributes ${fmtNum(cm,1)} ${cur} toward fixed costs (~${Math.ceil(units/30)} sales/day to break even).`);
+  }
+  t$('#pfTabs', root).onclick = e => {
+    const b = e.target.closest('.t-tab'); if (!b) return;
+    t$$('#pfTabs .t-tab', root).forEach(x => x.classList.toggle('active', x===b));
+    t$('#pfMargin', root).style.display = b.dataset.t==='margin'?'grid':'none';
+    t$('#pfBe', root).style.display = b.dataset.t==='be'?'grid':'none';
+  };
+  t$$('[data-tg]', root).forEach(b => b.onclick = () => {
+    const targetM = +b.dataset.tg / 100;
+    const feeR = (+t$('#pmFee', root).value || 0) / 100;
+    const base = (+t$('#pmCost', root).value || 0) + (+t$('#pmAd', root).value || 0);
+    const denom = 1 - targetM - feeR;
+    if (denom > 0.02) { t$('#pmSell', root).value = Math.ceil(base / denom); calcMargin(); }
+  });
+  ['pfCur','pmCost','pmSell','pmFee','pmAd'].forEach(id => t$('#'+id, root).addEventListener('input', calcMargin));
+  ['pfCur','beFix','beSell','beVar','beTgt'].forEach(id => t$('#'+id, root).addEventListener('input', calcBE));
+  calcMargin(); calcBE();
+};
+
+/* ---- 13. DISCOUNT & VAT ---- */
+TOOL_RENDERERS['calc-discount'] = (root) => {
+  root.innerHTML = `
+    <div class="t-grid side">
+      <div class="t-panel">
+        <label class="t-col"><span class="t-lbl">${L('السعر الأصلي','Original Price')}</span><input class="t-inp ltr" type="number" id="dcPrice" value="1500"></label>
+        <div class="t-col">
+          <span class="t-lbl">${L('نسبة الخصم %','Discount %')}</span>
+          <input class="t-inp ltr" type="number" id="dcP1" value="20" min="0" max="100">
+          <div class="t-presets">${[10,15,20,30,50].map(p=>`<button type="button" class="t-pill" data-dp="${p}">${p}%</button>`).join('')}</div>
+        </div>
+        <label class="t-col"><span class="t-lbl">${L('خصم إضافي (اختياري %)','Extra Stacked Discount (%)')}</span><input class="t-inp ltr" type="number" id="dcP2" value="0" min="0" max="100"></label>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('الضريبة / VAT (%)','VAT / Tax (%)')}</span>
+            <input class="t-inp ltr" type="number" id="dcVat" value="14" step="0.5">
+          </label>
+          <label class="t-col"><span class="t-lbl">${L('نوع السعر','Tax Mode')}</span>
+            <select class="t-sel" id="dcMode">
+              <option value="ex">${L('غير شامل الضريبة','Excl. VAT')}</option>
+              <option value="in">${L('شامل الضريبة','Incl. VAT')}</option>
+            </select>
+          </label>
+        </div>
+        <div class="t-presets">
+          <button type="button" class="t-pill" data-vt="14">🇪🇬 14%</button>
+          <button type="button" class="t-pill" data-vt="15">🇸🇦 15%</button>
+          <button type="button" class="t-pill" data-vt="5">🇦🇪 5%</button>
+          <button type="button" class="t-pill" data-vt="0">0%</button>
+        </div>
+      </div>
+      <div class="t-panel">
+        <div class="t-kpis">
+          <div class="t-kpi hl"><small>${L('السعر النهائي للدفع','Final Price')}</small><strong id="dcFinal">—</strong></div>
+          <div class="t-kpi" style="border-color:rgba(34,197,94,.4)"><small>${L('وفّرت','You Save')}</small><strong id="dcSave" style="color:#4ade80">—</strong></div>
+          <div class="t-kpi"><small>${L('قبل الضريبة','Subtotal')}</small><strong id="dcSub">—</strong></div>
+          <div class="t-kpi"><small>${L('قيمة الضريبة','VAT Amount')}</small><strong id="dcTaxAmt">—</strong></div>
+        </div>
+        <button type="button" class="t-btn p" id="dcCopy">📋 ${L('نسخ ملخص الحساب','Copy Breakdown')}</button>
+      </div>
+    </div>`;
+
+  let lastSummary = '';
+  function calc(){
+    const orig = +t$('#dcPrice', root).value || 0;
+    const p1 = Math.min(100, Math.max(0, +t$('#dcP1', root).value || 0));
+    const p2 = Math.min(100, Math.max(0, +t$('#dcP2', root).value || 0));
+    const vat = Math.max(0, +t$('#dcVat', root).value || 0) / 100;
+    const incl = t$('#dcMode', root).value === 'in';
+    const afterDisc = orig * (1 - p1/100) * (1 - p2/100);
+    const saved = orig - afterDisc;
+    let sub, taxAmt, fin;
+    if (incl) { fin = afterDisc; sub = afterDisc / (1 + vat); taxAmt = fin - sub; }
+    else { sub = afterDisc; taxAmt = sub * vat; fin = sub + taxAmt; }
+    t$('#dcFinal', root).textContent = fmtNum(fin, 2);
+    t$('#dcSave', root).textContent = fmtNum(saved, 2);
+    t$('#dcSub', root).textContent = fmtNum(sub, 2);
+    t$('#dcTaxAmt', root).textContent = fmtNum(taxAmt, 2);
+    lastSummary = L(`السعر الأصلي: ${fmtNum(orig)}\nالخصم: ${fmtNum(saved)}\nقبل الضريبة: ${fmtNum(sub)}\nالضريبة (${Math.round(vat*100)}%): ${fmtNum(taxAmt)}\nالنهائي: ${fmtNum(fin)}`,
+                    `Original: ${fmtNum(orig)}\nSaved: ${fmtNum(saved)}\nSubtotal: ${fmtNum(sub)}\nVAT (${Math.round(vat*100)}%): ${fmtNum(taxAmt)}\nFinal: ${fmtNum(fin)}`);
+  }
+  t$$('[data-dp]', root).forEach(b => b.onclick = () => { t$('#dcP1',root).value = b.dataset.dp; calc(); });
+  t$$('[data-vt]', root).forEach(b => b.onclick = () => { t$('#dcVat',root).value = b.dataset.vt; calc(); });
+  ['dcPrice','dcP1','dcP2','dcVat','dcMode'].forEach(id => t$('#'+id, root).addEventListener('input', calc));
+  t$('#dcCopy', root).onclick = () => copyStr(lastSummary);
+  calc();
+};
+
+/* ---- 14. INSTALLMENT CALCULATOR ---- */
+TOOL_RENDERERS['calc-install'] = (root) => {
+  root.innerHTML = `
+    <div class="t-grid side">
+      <div class="t-panel">
+        <label class="t-col"><span class="t-lbl">${L('السعر الإجمالي','Total Price')}</span><input class="t-inp ltr" type="number" id="inTotal" value="24000"></label>
+        <label class="t-col"><span class="t-lbl">${L('المقدم المدفوع','Down Payment')}</span><input class="t-inp ltr" type="number" id="inDown" value="4000"></label>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('الفائدة السنوية (%)','Annual Rate (%)')}</span><input class="t-inp ltr" type="number" id="inRate" value="12" step="0.5" min="0"></label>
+          <label class="t-col"><span class="t-lbl">${L('نوع الفائدة','Rate Type')}</span>
+            <select class="t-sel" id="inType">
+              <option value="flat">${L('ثابتة (مرابحة/محلات)','Flat Rate')}</option>
+              <option value="red">${L('متناقصة (بنكية)','Reducing (EMI)')}</option>
+            </select>
+          </label>
+        </div>
+        <div class="t-col">
+          <span class="t-lbl">${L('عدد الشهور','Months')} <b id="inMv">12</b></span>
+          <input type="range" id="inMonths" min="2" max="60" value="12">
+          <div class="t-presets">${[3,6,9,12,18,24,36].map(m=>`<button type="button" class="t-pill" data-m="${m}">${m} ${L('ش','m')}</button>`).join('')}</div>
+        </div>
+      </div>
+      <div class="t-panel">
+        <div class="t-kpis">
+          <div class="t-kpi hl"><small>${L('القسط الشهري','Monthly Payment')}</small><strong id="inMonthly">—</strong></div>
+          <div class="t-kpi"><small>${L('إجمالي المدفوع','Total Paid')}</small><strong id="inGrand">—</strong></div>
+          <div class="t-kpi"><small>${L('مبلغ التقسيط','Principal')}</small><strong id="inPrin">—</strong></div>
+          <div class="t-kpi"><small>${L('إجمالي الفائدة','Total Interest')}</small><strong id="inInt">—</strong></div>
+        </div>
+        <div class="t-table-wrap" style="max-height:200px"><table class="t-table" id="inSched"></table></div>
+      </div>
+    </div>`;
+
+  function calc(){
+    const total = +t$('#inTotal', root).value || 0;
+    const down = Math.min(total, +t$('#inDown', root).value || 0);
+    const rate = Math.max(0, +t$('#inRate', root).value || 0) / 100;
+    const m = Math.max(1, +t$('#inMonths', root).value || 12);
+    const type = t$('#inType', root).value;
+    t$('#inMv', root).textContent = m;
+    const P = Math.max(0, total - down);
+    let monthly, totInt, schedRows = [];
+    if (rate === 0) {
+      monthly = P / m; totInt = 0;
+      let rem = P;
+      for(let i=1;i<=m;i++){ rem = Math.max(0, rem - monthly); schedRows.push([i, monthly, 0, rem]); }
+    } else if (type === 'flat') {
+      totInt = P * rate * (m / 12);
+      monthly = (P + totInt) / m;
+      const mInt = totInt / m, mPr = P / m; let rem = P;
+      for(let i=1;i<=m;i++){ rem = Math.max(0, rem - mPr); schedRows.push([i, monthly, mInt, rem]); }
+    } else {
+      const r = rate / 12;
+      monthly = P * (r * Math.pow(1+r, m)) / (Math.pow(1+r, m) - 1);
+      totInt = (monthly * m) - P;
+      let rem = P;
+      for(let i=1;i<=m;i++){ const ii = rem * r; rem = Math.max(0, rem - (monthly - ii)); schedRows.push([i, monthly, ii, rem]); }
+    }
+    t$('#inMonthly', root).textContent = fmtNum(monthly, 0);
+    t$('#inGrand', root).textContent = fmtNum(down + P + totInt, 0);
+    t$('#inPrin', root).textContent = fmtNum(P, 0);
+    t$('#inInt', root).textContent = fmtNum(totInt, 0);
+    t$('#inSched', root).innerHTML = `<thead><tr><th>#</th><th>${L('القسط','Pay')}</th><th>${L('فائدة','Int.')}</th><th>${L('المتبقي','Balance')}</th></tr></thead><tbody>` +
+      schedRows.slice(0, 60).map(r => `<tr><td>${r[0]}</td><td>${fmtNum(r[1],0)}</td><td>${fmtNum(r[2],0)}</td><td>${fmtNum(r[3],0)}</td></tr>`).join('') + '</tbody>';
+  }
+  t$$('[data-m]', root).forEach(b => b.onclick = () => { t$('#inMonths',root).value = b.dataset.m; calc(); });
+  ['inTotal','inDown','inRate','inType','inMonths'].forEach(id => t$('#'+id, root).addEventListener('input', calc));
+  calc();
+};
+
+/* ---- 15. TIME & TIMEZONES ---- */
+TOOL_RENDERERS['calc-time'] = (root) => {
+  const cities = [
+    { tz:'Africa/Cairo', ar:'القاهرة', en:'Cairo', fl:'🇪🇬' },
+    { tz:'Asia/Riyadh', ar:'الرياض', en:'Riyadh', fl:'🇸🇦' },
+    { tz:'Asia/Dubai', ar:'دبي', en:'Dubai', fl:'🇦🇪' },
+    { tz:'Asia/Kuwait', ar:'الكويت', en:'Kuwait', fl:'🇰🇼' },
+    { tz:'Asia/Amman', ar:'عمّان', en:'Amman', fl:'🇯🇴' },
+    { tz:'Africa/Casablanca', ar:'الدار البيضاء', en:'Casablanca', fl:'🇲🇦' },
+    { tz:'Europe/Istanbul', ar:'إسطنبول', en:'Istanbul', fl:'🇹🇷' },
+    { tz:'Europe/London', ar:'لندن', en:'London', fl:'🇬🇧' },
+    { tz:'Europe/Berlin', ar:'برلين / باريس', en:'Berlin / Paris', fl:'🇪🇺' },
+    { tz:'America/New_York', ar:'نيويورك', en:'New York', fl:'🇺🇸' },
+    { tz:'Asia/Tokyo', ar:'طوكيو', en:'Tokyo', fl:'🇯🇵' },
+    { tz:'UTC', ar:'توقيت UTC', en:'UTC', fl:'🌐' }
+  ];
+  const nowLocal = new Date();
+  const isoLocal = new Date(nowLocal.getTime() - nowLocal.getTimezoneOffset()*60000).toISOString().slice(0,16);
+  const isoPlus = new Date(nowLocal.getTime() - nowLocal.getTimezoneOffset()*60000 + 86400000*7).toISOString().slice(0,16);
+
+  root.innerHTML = `
+    <div class="t-tabs" id="tzTabs">
+      <button type="button" class="t-tab active" data-t="world">${L('المناطق الزمنية','World Clocks')}</button>
+      <button type="button" class="t-tab" data-t="diff">${L('الفرق بين تاريخين','Date Difference')}</button>
+    </div>
+    <div id="tzWorld" class="t-panel" style="gap:12px">
+      <div class="t-grid" style="gap:10px">
+        <label class="t-col"><span class="t-lbl">${L('مدينة الأساس','Base City')}</span>
+          <select class="t-sel" id="tzBase">${cities.map(c=>`<option value="${c.tz}">${c.fl} ${curLang()==='en'?c.en:c.ar}</option>`).join('')}</select>
+        </label>
+        <label class="t-col"><span class="t-lbl">${L('التاريخ والوقت','Date & Time')}</span>
+          <input class="t-inp ltr" type="datetime-local" id="tzDT" value="${isoLocal}">
+        </label>
+      </div>
+      <div class="t-row"><button type="button" class="t-btn sm" id="tzNow">⏱ ${L('الوقت الآن','Set to Now')}</button></div>
+      <div class="tz-grid" id="tzGrid"></div>
+    </div>
+    <div id="tzDiff" class="t-panel" style="display:none;gap:12px">
+      <div class="t-grid" style="gap:10px">
+        <label class="t-col"><span class="t-lbl">${L('من','From')}</span><input class="t-inp ltr" type="datetime-local" id="dt1" value="${isoLocal}"></label>
+        <label class="t-col"><span class="t-lbl">${L('إلى','To')}</span><input class="t-inp ltr" type="datetime-local" id="dt2" value="${isoPlus}"></label>
+      </div>
+      <div class="t-kpis">
+        <div class="t-kpi hl"><small>${L('الأيام','Days')}</small><strong id="ddDays">—</strong></div>
+        <div class="t-kpi hl"><small>${L('الساعات','Hours')}</small><strong id="ddHrs">—</strong></div>
+        <div class="t-kpi"><small>${L('الدقائق','Minutes')}</small><strong id="ddMin">—</strong></div>
+        <div class="t-kpi"><small>${L('الصيغة','Breakdown')}</small><strong id="ddTxt" style="font-size:14px">—</strong></div>
+      </div>
+    </div>`;
+
+  function tzOffsetMin(date, tz){
+    const dtf = new Intl.DateTimeFormat('en-US', { timeZone:tz, year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false });
+    const p = Object.fromEntries(dtf.formatToParts(date).map(x=>[x.type,x.value]));
+    const asUTC = Date.UTC(+p.year, +p.month-1, +p.day, (+p.hour)%24, +p.minute);
+    return (asUTC - date.getTime()) / 60000;
+  }
+  function renderWorld(){
+    const baseTz = t$('#tzBase', root).value;
+    const raw = t$('#tzDT', root).value;
+    if (!raw) return;
+    const naive = new Date(raw + 'Z');
+    const baseOff = tzOffsetMin(naive, baseTz);
+    const utcDate = new Date(naive.getTime() - baseOff * 60000);
+    const baseDay = new Intl.DateTimeFormat('en-CA', { timeZone:baseTz }).format(utcDate);
+
+    t$('#tzGrid', root).innerHTML = cities.map(c => {
+      const timeStr = new Intl.DateTimeFormat('en-US', { timeZone:c.tz, hour:'2-digit', minute:'2-digit', hour12:true }).format(utcDate);
+      const dayStr = new Intl.DateTimeFormat('en-CA', { timeZone:c.tz }).format(utcDate);
+      const offDiff = Math.round((tzOffsetMin(utcDate, c.tz) - baseOff) / 6) / 10;
+      const diffLbl = offDiff === 0 ? L('نفس التوقيت','Same') : (offDiff>0?`+${offDiff}h`:`${offDiff}h`);
+      const dayBadge = dayStr > baseDay ? L('غداً','+1 day') : dayStr < baseDay ? L('أمس','-1 day') : L('نفس اليوم','Today');
+      return `<div class="tz-card">
+        <div><strong>${c.fl} ${curLang()==='en'?c.en:c.ar}</strong><small>${diffLbl} · ${dayBadge}</small></div>
+        <div class="tz-time"><b>${timeStr}</b><span>${dayStr.slice(5)}</span></div>
+      </div>`;
+    }).join('');
+  }
+  function renderDiff(){
+    const d1 = new Date(t$('#dt1',root).value), d2 = new Date(t$('#dt2',root).value);
+    if (isNaN(d1) || isNaN(d2)) return;
+    const ms = Math.abs(d2 - d1);
+    const mins = Math.floor(ms/60000), hrs = ms/3600000, days = ms/86400000;
+    const fd = Math.floor(days), fh = Math.floor((ms%86400000)/3600000), fm = Math.floor((ms%3600000)/60000);
+    t$('#ddDays', root).textContent = fmtNum(days, 1);
+    t$('#ddHrs', root).textContent = fmtNum(hrs, 1);
+    t$('#ddMin', root).textContent = fmtNum(mins, 0);
+    t$('#ddTxt', root).textContent = `${fd}d ${fh}h ${fm}m`;
+  }
+  t$('#tzTabs', root).onclick = e => {
+    const b = e.target.closest('.t-tab'); if (!b) return;
+    t$$('#tzTabs .t-tab', root).forEach(x => x.classList.toggle('active', x===b));
+    t$('#tzWorld', root).style.display = b.dataset.t==='world'?'grid':'none';
+    t$('#tzDiff', root).style.display = b.dataset.t==='diff'?'grid':'none';
+  };
+  t$('#tzNow', root).onclick = () => {
+    const n = new Date();
+    t$('#tzDT', root).value = new Date(n.getTime() - n.getTimezoneOffset()*60000).toISOString().slice(0,16);
+    renderWorld();
+  };
+  ['tzBase','tzDT'].forEach(id => t$('#'+id, root).addEventListener('input', renderWorld));
+  ['dt1','dt2'].forEach(id => t$('#'+id, root).addEventListener('input', renderDiff));
+  renderWorld(); renderDiff();
+};
+
+/* ---- 16. WHATSAPP LINK & QR GENERATOR ---- */
+TOOL_RENDERERS['wa-link'] = (root) => {
+  root.innerHTML = `
+    <div class="t-grid side">
+      <div class="t-panel">
+        <div class="t-grid" style="grid-template-columns:130px 1fr;gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('كود الدولة','Code')}</span>
+            <select class="t-sel" id="waCC">
+              <option value="20">🇪🇬 +20</option><option value="966">🇸🇦 +966</option><option value="971">🇦🇪 +971</option>
+              <option value="965">🇰🇼 +965</option><option value="962">🇯🇴 +962</option><option value="974">🇶🇦 +974</option>
+              <option value="212">🇲🇦 +212</option>
+            </select>
+          </label>
+          <label class="t-col"><span class="t-lbl">${L('رقم الواتساب','Phone Number')}</span>
+            <input class="t-inp ltr" type="tel" id="waNum" value="01221599078" placeholder="01xxxxxxxxx">
+          </label>
+        </div>
+        <label class="t-col"><span class="t-lbl">${L('الرسالة الجاهزة','Pre-filled Message')}</span>
+          <textarea class="t-ta" id="waMsg" style="min-height:95px">السلام عليكم، حابب أستفسر عن تفاصيل الخدمة والسعر.</textarea>
+        </label>
+        <div class="t-presets">
+          <button type="button" class="t-pill" data-wm="السلام عليكم، عايز أطلب منتج من المتجر.">${L('طلب منتج','Order')}</button>
+          <button type="button" class="t-pill" data-wm="السلام عليكم، ممكن حجز موعد؟">${L('حجز موعد','Booking')}</button>
+          <button type="button" class="t-pill" data-wm="Hello, I would like to ask about your pricing.">${L('استفسار إنجليزي','EN Inquiry')}</button>
+        </div>
+        <div class="t-out-code" id="waUrl" style="max-height:90px"></div>
+        <div class="t-row">
+          <button type="button" class="t-btn p" style="flex:1" id="waCopy">📋 ${L('نسخ الرابط','Copy Link')}</button>
+          <a class="t-btn ok" id="waOpen" target="_blank" rel="noopener">↗ ${L('فتح واتساب','Open')}</a>
+        </div>
+        <button type="button" class="t-btn sm" id="waHtml">⟨/⟩ ${L('نسخ كود زر HTML','Copy HTML Button')}</button>
+      </div>
+      <div class="t-panel" style="text-align:center">
+        <span class="t-lbl" style="justify-content:center">${L('كود QR جاهز للمسح والطباعة','Scannable QR Code')}</span>
+        <div class="qr-wrap" id="waQrBox"><span style="color:#475569;font-size:12px">${L('اضغط لتوليد QR','Click to generate QR')}</span></div>
+        <button type="button" class="t-btn p sm" id="waQrBtn">▣ ${L('توليد / تحديث كود QR','Generate / Refresh QR')}</button>
+        <button type="button" class="t-btn sm" id="waQrDl" style="display:none">⬇ ${L('تحميل QR كصورة','Download QR PNG')}</button>
+      </div>
+    </div>`;
+
+  let link = '';
+  function build(){
+    const cc = t$('#waCC', root).value;
+    let num = t$('#waNum', root).value.replace(/\D/g, '').replace(/^0+/, '');
+    if (num.startsWith(cc) && num.length > 10) num = num.slice(cc.length);
+    const msg = t$('#waMsg', root).value.trim();
+    link = `https://wa.me/${cc}${num}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
+    t$('#waUrl', root).textContent = link;
+    t$('#waOpen', root).href = link;
+  }
+  async function genQR(){
+    build();
+    const box = t$('#waQrBox', root);
+    box.innerHTML = `<span style="color:#475569;font-size:12px">${L('جاري التوليد...','Generating...')}</span>`;
+    try {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');
+      box.innerHTML = '';
+      new window.QRCode(box, { text: link, width: 170, height: 170, colorDark:'#0b1526', colorLight:'#ffffff', correctLevel: window.QRCode.CorrectLevel.M });
+      t$('#waQrDl', root).style.display = 'inline-flex';
+    } catch {
+      box.innerHTML = `<span style="color:#b91c1c;font-size:12px">${L('تحتاج اتصال إنترنت لتوليد QR','Internet required for QR library')}</span>`;
+    }
+  }
+  t$$('[data-wm]', root).forEach(b => b.onclick = () => { t$('#waMsg',root).value = b.dataset.wm; build(); });
+  ['waCC','waNum','waMsg'].forEach(id => t$('#'+id, root).addEventListener('input', build));
+  t$('#waCopy', root).onclick = () => copyStr(link);
+  t$('#waHtml', root).onclick = () => copyStr(`<a href="${link}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 20px;background:#25D366;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold">تواصل واتساب</a>`, L('تم نسخ كود زر HTML ✓','HTML button copied ✓'));
+  t$('#waQrBtn', root).onclick = genQR;
+  t$('#waQrDl', root).onclick = () => {
+    const img = t$('#waQrBox img', root), cvs = t$('#waQrBox canvas', root);
+    const url = cvs ? cvs.toDataURL('image/png') : (img ? img.src : '');
+    if (url) { const a=document.createElement('a'); a.href=url; a.download='whatsapp-qr.png'; a.click(); }
+  };
+  build();
+};
+
+/* ---- 17. UTM LINK BUILDER ---- */
+TOOL_RENDERERS['utm-gen'] = (root) => {
+  root.innerHTML = `
+    <div class="t-panel" style="gap:12px">
+      <label class="t-col"><span class="t-lbl">${L('رابط الصفحة المستهدفة','Destination URL')}</span><input class="t-inp ltr" id="utUrl" value="https://marwandev.com/offers"></label>
+      <div class="t-grid" style="gap:10px">
+        <div class="t-col">
+          <span class="t-lbl">utm_source *</span>
+          <input class="t-inp ltr" id="utSrc" value="facebook">
+          <div class="t-presets">${['facebook','instagram','tiktok','google','whatsapp','email'].map(s=>`<button type="button" class="t-pill" data-us="${s}">${s}</button>`).join('')}</div>
+        </div>
+        <div class="t-col">
+          <span class="t-lbl">utm_medium *</span>
+          <input class="t-inp ltr" id="utMed" value="cpc">
+          <div class="t-presets">${['cpc','social','story','bio','banner'].map(s=>`<button type="button" class="t-pill" data-um="${s}">${s}</button>`).join('')}</div>
+        </div>
+      </div>
+      <div class="t-grid as-3" style="gap:10px">
+        <label class="t-col"><span class="t-lbl">utm_campaign</span><input class="t-inp ltr" id="utCmp" value="winter_sale_2026"></label>
+        <label class="t-col"><span class="t-lbl">utm_content</span><input class="t-inp ltr" id="utCnt" placeholder="video_ad_1"></label>
+        <label class="t-col"><span class="t-lbl">utm_term</span><input class="t-inp ltr" id="utTrm" placeholder="web design"></label>
+      </div>
+      <div class="t-out-code" id="utOut"></div>
+      <div class="t-row">
+        <button type="button" class="t-btn p" style="flex:1" id="utCopy">📋 ${L('نسخ وحفظ الرابط','Copy & Save')}</button>
+        <button type="button" class="t-btn" id="utReset">↺</button>
+      </div>
+      <div id="utHist" class="t-col"></div>
+    </div>`;
+
+  let outUrl = '';
+  let hist = []; try { hist = JSON.parse(localStorage.getItem('md-utm-hist') || '[]'); } catch {}
+  function cleanParam(v){ return v.trim().toLowerCase().replace(/\s+/g, '_'); }
+  function build(){
+    let base = t$('#utUrl', root).value.trim();
+    if (!base) { outUrl=''; t$('#utOut',root).textContent='—'; return; }
+    if (!/^https?:\/\//i.test(base)) base = 'https://' + base;
+    try {
+      const u = new URL(base);
+      const map = { utm_source:'utSrc', utm_medium:'utMed', utm_campaign:'utCmp', utm_content:'utCnt', utm_term:'utTrm' };
+      Object.entries(map).forEach(([k,id]) => { const v = cleanParam(t$('#'+id,root).value); if(v) u.searchParams.set(k, v); });
+      outUrl = u.toString();
+      t$('#utOut', root).textContent = outUrl;
+    } catch {
+      outUrl = ''; t$('#utOut', root).textContent = L('رابط غير صالح','Invalid URL');
+    }
+  }
+  function renderHist(){
+    const el = t$('#utHist', root);
+    if (!hist.length) { el.innerHTML = ''; return; }
+    el.innerHTML = `<span class="t-lbl">${L('آخر الروابط المحفوظة','Recent Saved Links')}</span>` +
+      hist.map((u,i)=>`<div class="t-row spread" style="padding:7px 10px;border:1px solid var(--line);border-radius:10px;font-size:12px"><span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">${escHtml(u)}</span><button type="button" class="t-btn sm" data-hc="${i}">${L('نسخ','Copy')}</button></div>`).join('');
+    t$$('[data-hc]', el).forEach(b => b.onclick = () => copyStr(hist[b.dataset.hc]));
+  }
+  t$$('[data-us]', root).forEach(b => b.onclick = () => { t$('#utSrc',root).value = b.dataset.us; build(); });
+  t$$('[data-um]', root).forEach(b => b.onclick = () => { t$('#utMed',root).value = b.dataset.um; build(); });
+  ['utUrl','utSrc','utMed','utCmp','utCnt','utTrm'].forEach(id => t$('#'+id, root).addEventListener('input', build));
+  t$('#utCopy', root).onclick = () => {
+    if (!outUrl) return;
+    copyStr(outUrl);
+    hist = [outUrl, ...hist.filter(x=>x!==outUrl)].slice(0,5);
+    try { localStorage.setItem('md-utm-hist', JSON.stringify(hist)); } catch {}
+    renderHist();
+  };
+  t$('#utReset', root).onclick = () => { ['utCnt','utTrm'].forEach(id=>t$('#'+id,root).value=''); build(); };
+  build(); renderHist();
+};
+
+/* ---- 18. BASE64 STUDIO ---- */
+TOOL_RENDERERS['base64-tool'] = (root) => {
+  root.innerHTML = `
+    <div class="t-tabs" id="b64Tabs">
+      <button type="button" class="t-tab active" data-t="txt">${L('نصوص (يدعم العربي UTF-8)','Text (UTF-8 Safe)')}</button>
+      <button type="button" class="t-tab" data-t="file">${L('ملفات وصور صغيرة','Small Files / Images')}</button>
+    </div>
+    <div id="b64Txt" class="t-panel" style="gap:12px">
+      <textarea class="t-ta" id="b64In" style="min-height:105px" placeholder="${L('اكتب النص أو Base64 هنا...','Enter text or Base64 here...')}">أهلاً بك في أدوات مروان ديف 🚀</textarea>
+      <div class="t-row">
+        <button type="button" class="t-btn p" style="flex:1" id="b64Enc">🔒 ${L('تشفير (Encode)','Encode')}</button>
+        <button type="button" class="t-btn" style="flex:1" id="b64Dec">🔓 ${L('فك (Decode)','Decode')}</button>
+      </div>
+      <div class="t-out-code" id="b64Out" style="min-height:70px"></div>
+      <button type="button" class="t-btn sm" id="b64Cp">📋 ${L('نسخ النتيجة','Copy Output')}</button>
+    </div>
+    <div id="b64File" class="t-panel" style="display:none;gap:12px">
+      <div class="t-drop">
+        <input type="file" id="b64FInp">
+        <strong>${L('اختر صورة أو ملف صغير (حتى 2MB)','Pick an image or small file (max 2MB)')}</strong>
+        <small>${L('تحويل إلى Data URL جاهز لـ HTML و CSS','Convert to Data URL for HTML & CSS')}</small>
+      </div>
+      <div id="b64FMeta" style="font-size:12.5px;color:var(--a);font-weight:700"></div>
+      <div id="b64FPrev" style="text-align:center"></div>
+      <div class="t-out-code" id="b64FOut" style="max-height:170px"></div>
+      <div class="t-row">
+        <button type="button" class="t-btn p sm" id="b64FCp">📋 Data URL</button>
+        <button type="button" class="t-btn sm" id="b64FCpImg">&lt;img&gt;</button>
+        <button type="button" class="t-btn sm" id="b64FCpCss">CSS url()</button>
+      </div>
+    </div>`;
+
+  t$('#b64Tabs', root).onclick = e => {
+    const b = e.target.closest('.t-tab'); if (!b) return;
+    t$$('#b64Tabs .t-tab', root).forEach(x => x.classList.toggle('active', x===b));
+    t$('#b64Txt', root).style.display = b.dataset.t==='txt'?'grid':'none';
+    t$('#b64File', root).style.display = b.dataset.t==='file'?'grid':'none';
+  };
+  function encUtf8(str){
+    const bytes = new TextEncoder().encode(str);
+    let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+    return btoa(bin);
+  }
+  function decUtf8(b64){
+    const bin = atob(b64.trim());
+    const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  t$('#b64Enc', root).onclick = () => {
+    try { t$('#b64Out',root).textContent = encUtf8(t$('#b64In',root).value); }
+    catch { t$('#b64Out',root).textContent = L('تعذر التشفير','Encoding failed'); }
+  };
+  t$('#b64Dec', root).onclick = () => {
+    try { t$('#b64Out',root).textContent = decUtf8(t$('#b64In',root).value); }
+    catch { t$('#b64Out',root).textContent = L('⚠️ كود Base64 غير صالح','⚠️ Invalid Base64 string'); }
+  };
+  t$('#b64Cp', root).onclick = () => copyStr(t$('#b64Out',root).textContent);
+  t$('#b64Out', root).textContent = encUtf8(t$('#b64In',root).value);
+
+  let dataUrl = '';
+  t$('#b64FInp', root).onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > 2.5 * 1024 * 1024) {
+      t$('#b64FMeta', root).textContent = L('⚠️ الملف أكبر من 2.5MB — قد يبطئ المتصفح','⚠️ File > 2.5MB');
+    }
+    const r = new FileReader();
+    r.onload = () => {
+      dataUrl = r.result;
+      t$('#b64FMeta', root).textContent = `${f.name} · ${fmtBytes(f.size)} → Base64: ${fmtBytes(dataUrl.length)}`;
+      t$('#b64FOut', root).textContent = dataUrl.slice(0, 6000) + (dataUrl.length > 6000 ? ' ...' : '');
+      t$('#b64FPrev', root).innerHTML = f.type.startsWith('image/') ? `<img src="${dataUrl}" style="max-height:140px;margin:0 auto;border-radius:10px" alt="preview">` : '';
+    };
+    r.readAsDataURL(f);
+  };
+  t$('#b64FCp', root).onclick = () => dataUrl && copyStr(dataUrl);
+  t$('#b64FCpImg', root).onclick = () => dataUrl && copyStr(`<img src="${dataUrl}" alt="image">`);
+  t$('#b64FCpCss', root).onclick = () => dataUrl && copyStr(`background-image: url("${dataUrl}");`);
+};
+
+/* ---- 19. REGEX TESTER & UUID / API KEY GENERATOR ---- */
+TOOL_RENDERERS['regex-uuid'] = (root) => {
+  root.innerHTML = `
+    <div class="t-tabs" id="ruTabs">
+      <button type="button" class="t-tab active" data-t="rx">${L('مختبر Regex','Regex Tester')}</button>
+      <button type="button" class="t-tab" data-t="id">${L('مولد UUID / API Key','UUID / API Key')}</button>
+    </div>
+    <div id="ruRx" class="t-panel" style="gap:12px">
+      <div class="t-grid" style="grid-template-columns:1fr 120px;gap:10px">
+        <label class="t-col"><span class="t-lbl">Pattern</span><input class="t-inp ltr" id="rxPat" value="[\\w.-]+@[\\w.-]+\\.[a-z]{2,}"></label>
+        <label class="t-col"><span class="t-lbl">Flags</span><input class="t-inp ltr" id="rxFlg" value="gi"></label>
+      </div>
+      <div class="t-presets">
+        <button type="button" class="t-pill" data-rp="[\\w.-]+@[\\w.-]+\\.[a-z]{2,}">Email</button>
+        <button type="button" class="t-pill" data-rp="https?://[^\\s]+">URL</button>
+        <button type="button" class="t-pill" data-rp="01[0125]\\d{8}">EG Phone</button>
+        <button type="button" class="t-pill" data-rp="\\d+">Numbers</button>
+        <button type="button" class="t-pill" data-rp="#\\w+">#Hashtag</button>
+      </div>
+      <textarea class="t-ta ltr" id="rxTxt" style="min-height:95px">Email: marwan@dev.com, hello@example.org
+Phone: 01221599078 · Web: https://marwandev.com #WebDev #3D</textarea>
+      <div class="t-row spread"><span class="t-lbl">${L('النتائج المظللة','Highlighted Matches')}</span><b id="rxCnt" style="color:var(--a);font-size:13px">0</b></div>
+      <div class="rx-hl-box" id="rxOut"></div>
+    </div>
+    <div id="ruId" class="t-panel" style="display:none;gap:12px">
+      <div class="t-grid as-3" style="gap:10px">
+        <label class="t-col"><span class="t-lbl">${L('النوع','Type')}</span>
+          <select class="t-sel" id="idType">
+            <option value="uuid">UUID v4</option>
+            <option value="api">API Key (md_live_...)</option>
+            <option value="hex">Hex Secret (32B)</option>
+            <option value="pass">${L('كلمة مرور قوية','Strong Password')}</option>
+          </select>
+        </label>
+        <label class="t-col"><span class="t-lbl">${L('العدد','Count')}</span><input class="t-inp ltr" type="number" id="idCnt" min="1" max="25" value="5"></label>
+        <label class="t-col"><span class="t-lbl">${L('بادئة (Prefix)','Prefix')}</span><input class="t-inp ltr" id="idPre" value="md_live_"></label>
+      </div>
+      <div class="t-row">
+        <button type="button" class="t-btn p" style="flex:1" id="idGen">⚡ ${L('توليد الآن','Generate')}</button>
+        <button type="button" class="t-btn" id="idCp">📋 ${L('نسخ الكل','Copy All')}</button>
+      </div>
+      <div class="t-out-code" id="idOut"></div>
+      <div class="t-note">${L('ملاحظة: يتم التوليد باستخدام crypto.getRandomValues الآمن داخل المتصفح للاستخدام البرمجي والتجريبي.','Generated locally with Web Crypto API for development and testing.')}</div>
+    </div>`;
+
+  t$('#ruTabs', root).onclick = e => {
+    const b = e.target.closest('.t-tab'); if (!b) return;
+    t$$('#ruTabs .t-tab', root).forEach(x => x.classList.toggle('active', x===b));
+    t$('#ruRx', root).style.display = b.dataset.t==='rx'?'grid':'none';
+    t$('#ruId', root).style.display = b.dataset.t==='id'?'grid':'none';
+  };
+  function runRx(){
+    const pat = t$('#rxPat', root).value, flg = t$('#rxFlg', root).value.replace(/[^gimsuy]/g,'');
+    const txt = t$('#rxTxt', root).value;
+    if (!pat) { t$('#rxOut',root).textContent = txt; t$('#rxCnt',root).textContent='0'; return; }
+    try {
+      const rx = new RegExp(pat, flg.includes('g') ? flg : flg+'g');
+      let count = 0, last = 0, html = '', m;
+      while((m = rx.exec(txt)) !== null){
+        if (m[0] === '') { rx.lastIndex++; continue; }
+        html += escHtml(txt.slice(last, m.index)) + `<mark>${escHtml(m[0])}</mark>`;
+        last = m.index + m[0].length; count++;
+        if (count > 200) break;
+      }
+      html += escHtml(txt.slice(last));
+      t$('#rxOut', root).innerHTML = html;
+      t$('#rxCnt', root).textContent = `${count} ${L('تطابق','matches')}`;
+    } catch (e) {
+      t$('#rxOut', root).innerHTML = `<span style="color:#f87171">${escHtml(e.message)}</span>`;
+      t$('#rxCnt', root).textContent = 'ERR';
+    }
+  }
+  t$$('[data-rp]', root).forEach(b => b.onclick = () => { t$('#rxPat',root).value = b.dataset.rp; runRx(); });
+  ['rxPat','rxFlg','rxTxt'].forEach(id => t$('#'+id, root).addEventListener('input', runRx));
+  runRx();
+
+  function randBytes(n){ const a=new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  function genUUID(){
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const b = randBytes(16); b[6]=(b[6]&15)|64; b[8]=(b[8]&63)|128;
+    const h = [...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+  }
+  function genIds(){
+    const type = t$('#idType', root).value;
+    const cnt = Math.max(1, Math.min(25, +t$('#idCnt',root).value || 5));
+    const pre = t$('#idPre', root).value || 'md_live_';
+    const out = [];
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const pchars = chars + '!@#$%^&*-_+=?';
+    for(let i=0;i<cnt;i++){
+      if (type==='uuid') out.push(genUUID());
+      else if (type==='api') out.push(pre + [...randBytes(32)].map(x=>chars[x%chars.length]).join(''));
+      else if (type==='hex') out.push([...randBytes(24)].map(x=>x.toString(16).padStart(2,'0')).join(''));
+      else out.push([...randBytes(18)].map(x=>pchars[x%pchars.length]).join(''));
+    }
+    t$('#idOut', root).textContent = out.join('\n');
+  }
+  t$('#idGen', root).onclick = genIds;
+  t$('#idCp', root).onclick = () => copyStr(t$('#idOut',root).textContent);
+  genIds();
+};
+
+/* ---- 20. META TAGS (SEO + OPEN GRAPH) ---- */
+TOOL_RENDERERS['meta-gen'] = (root) => {
+  root.innerHTML = `
+    <div class="t-grid side">
+      <div class="t-panel">
+        <label class="t-col"><span class="t-lbl">${L('عنوان الصفحة (50–60 حرف)','Page Title (50–60 chars)')} <b id="mtTL">0</b></span>
+          <input class="t-inp" id="mtT" value="أدوات مروان ديف — 20 أداة أونلاين مجانية سريعة">
+        </label>
+        <label class="t-col"><span class="t-lbl">${L('الوصف (140–160 حرف)','Meta Description')} <b id="mtDL">0</b></span>
+          <textarea class="t-ta" id="mtD" style="min-height:80px">منصة عربية وإنجليزية تضم 20 أداة مجانية للصور وPDF والنصوص والحسابات تعمل مباشرة داخل المتصفح بدون رفع ملفات.</textarea>
+        </label>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">${L('رابط الصفحة','Page URL')}</span><input class="t-inp ltr" id="mtU" value="https://marwandev.com/tools"></label>
+          <label class="t-col"><span class="t-lbl">${L('اسم الموقع','Site Name')}</span><input class="t-inp" id="mtS" value="MARWAN DEV"></label>
+        </div>
+        <label class="t-col"><span class="t-lbl">${L('رابط صورة المعاينة (OG Image)','OG Image URL (1200×630)')}</span>
+          <input class="t-inp ltr" id="mtI" placeholder="https://marwandev.com/og-cover.jpg">
+        </label>
+        <div class="t-grid" style="gap:10px">
+          <label class="t-col"><span class="t-lbl">OG Type</span><select class="t-sel" id="mtType"><option value="website">website</option><option value="article">article</option><option value="product">product</option></select></label>
+          <label class="t-col"><span class="t-lbl">Locale</span><select class="t-sel" id="mtLoc"><option value="ar_EG">ar_EG</option><option value="en_US">en_US</option></select></label>
+        </div>
+      </div>
+      <div class="t-panel">
+        <div class="t-tabs" id="mtPrevTabs" style="margin:0">
+          <button type="button" class="t-tab active" data-pv="google">Google</button>
+          <button type="button" class="t-tab" data-pv="social">Social / WA</button>
+        </div>
+        <div id="mtPrevBox"></div>
+        <div class="t-out-code" id="mtCode" dir="ltr" style="max-height:195px;font-size:11.5px"></div>
+        <button type="button" class="t-btn p" id="mtCopy">📋 ${L('نسخ كود Meta Tags','Copy Meta Tags')}</button>
+      </div>
+    </div>`;
+
+  let pv = 'google';
+  function render(){
+    const t = t$('#mtT',root).value.trim(), d = t$('#mtD',root).value.trim();
+    const u = t$('#mtU',root).value.trim(), s = t$('#mtS',root).value.trim();
+    const im = t$('#mtI',root).value.trim(), ty = t$('#mtType',root).value, loc = t$('#mtLoc',root).value;
+    t$('#mtTL',root).textContent = t.length; t$('#mtDL',root).textContent = d.length;
+    let host = 'marwandev.com';
+    try { host = new URL(u).hostname; } catch {}
+
+    t$('#mtPrevBox',root).innerHTML = pv==='google'
+      ? `<div class="seo-prev seo-prev-g"><div class="u">🌐 ${escHtml(u || host)}</div><div class="t">${escHtml(t || 'Page Title')}</div><div class="d">${escHtml(d || 'Description preview...')}</div></div>`
+      : `<div class="seo-prev seo-prev-fb"><div class="im">${im ? `<img src="${escHtml(im)}" alt="OG">` : `<span>${escHtml(s || 'OG IMAGE 1200×630')}</span>`}</div><div class="tx"><div class="dm">${escHtml(host)}</div><div class="t">${escHtml(t)}</div><div class="d">${escHtml(d)}</div></div></div>`;
+
+    const code = [
+      `<title>${t}</title>`,
+      `<meta name="description" content="${d}">`,
+      `<link rel="canonical" href="${u}">`,
+      `<meta name="robots" content="index, follow">`,
+      ``,
+      `<!-- Open Graph / WhatsApp / Facebook -->`,
+      `<meta property="og:type" content="${ty}">`,
+      `<meta property="og:locale" content="${loc}">`,
+      `<meta property="og:site_name" content="${s}">`,
+      `<meta property="og:title" content="${t}">`,
+      `<meta property="og:description" content="${d}">`,
+      `<meta property="og:url" content="${u}">`,
+      im ? `<meta property="og:image" content="${im}">` : '',
+      ``,
+      `<!-- Twitter / X -->`,
+      `<meta name="twitter:card" content="${im?'summary_large_image':'summary'}">`,
+      `<meta name="twitter:title" content="${t}">`,
+      `<meta name="twitter:description" content="${d}">`,
+      im ? `<meta name="twitter:image" content="${im}">` : ''
+    ].filter((x,i,arr)=> !(x==='' && arr[i-1]==='')).join('\n');
+    lastCode = code;
+    const vis = code.split('\n').map(ln => {
+      const e = escHtml(ln);
+      return e
+        .replace(/^(&lt;title&gt;)([\s\S]*)(&lt;\/title&gt;)$/, '$1<bdi>$2</bdi>$3')
+        .replace(/(content=&quot;)([\s\S]*?)(&quot;&gt;)$/, '$1<bdi>$2</bdi>$3');
+    }).join('\n');
+    t$('#mtCode', root).innerHTML = vis;
+  }
+  let lastCode = '';
+  t$('#mtPrevTabs', root).onclick = e => {
+    const b = e.target.closest('.t-tab'); if (!b) return;
+    pv = b.dataset.pv;
+    t$$('#mtPrevTabs .t-tab', root).forEach(x => x.classList.toggle('active', x===b));
+    render();
+  };
+  ['mtT','mtD','mtU','mtS','mtI','mtType','mtLoc'].forEach(id => t$('#'+id, root).addEventListener('input', render));
+  t$('#mtCopy', root).onclick = () => copyStr(lastCode);
+  render();
+};
+
+/* =========================================================
+   TRUST PAGES DIALOG (ABOUT / PRIVACY / TERMS)
+   ========================================================= */
+const TRUST_CONTENT = {
+  about: {
+    ar: { t:'عن منصة أدوات مروان ديف', h:`
+      <p>أدوات مروان ديف هي مجموعة مجانية من <strong>20 تطبيق ويب سريع</strong> صُممت لتسهيل المهام اليومية للمستخدمين، صناع المحتوى، المطورين، وأصحاب المشاريع في مكان واحد.</p>
+      <h4>لماذا نعتمد المعالجة المحلية (Client-Side)؟</h4>
+      <p>أغلب الأدوات تعمل مباشرة داخل متصفحك بسرعة فائقة وبدون الحاجة لرفع صورك أو مستنداتك إلى أي خادم خارجي، مما يعني خصوصية أعلى واستجابة أسرع على الهاتف والكمبيوتر.</p>
+      <h4>هل لديك فكرة أداة مخصصة لمشروعك؟</h4>
+      <p>تواصل مباشرة مع مروان أحمد حسن (MARWAN DEV) لبناء منصة أدوات، متجر، أو نظام ويب مخصص لعلامتك التجارية.</p>` },
+    en: { t:'About MARWAN DEV Tools', h:`
+      <p>MARWAN DEV Tools is a free hub of <strong>20 fast browser-side mini-apps</strong> built to speed up everyday tasks for creators, developers, and business owners.</p>
+      <h4>Why Client-Side First?</h4>
+      <p>Processing happens right inside your browser with zero file uploads to external servers — giving you instant speed, lower latency on mobile, and maximum privacy.</p>
+      <h4>Need a Custom Tool for Your Business?</h4>
+      <p>Reach out to Marwan Ahmed Hassan (MARWAN DEV) to build bespoke web tools, e-commerce stores, or EdTech platforms.</p>` }
+  },
+  privacy: {
+    ar: { t:'سياسة الخصوصية', h:`
+      <h4>1. ملفاتك تبقى على جهازك</h4>
+      <p>جميع الصور وملفات PDF وجداول CSV/JSON والنصوص التي تتعامل معها تُعالج محلياً داخل ذاكرة المتصفح فقط ولا يتم تخزينها أو إرسالها لأي سيرفر خاص بنا.</p>
+      <h4>2. التخزين المحلي (LocalStorage)</h4>
+      <p>نستخدم LocalStorage فقط لحفظ تفضيلاتك مثل اللغة، السمة المختارة، الأدوات المفضلة، وآخر روابط UTM المستخدمة على جهازك أنت.</p>
+      <h4>3. المكتبات الخارجية</h4>
+      <p>أدوات PDF وتوليد QR تقوم بتحميل مكتباتها المفتوحة المصدر عند فتح الأداة فقط لتسريع تحميل الصفحة الرئيسية.</p>` },
+    en: { t:'Privacy Policy', h:`
+      <h4>1. Your Files Stay On Your Device</h4>
+      <p>All images, PDFs, CSV/JSON files, and texts are processed strictly in your browser memory. Nothing is uploaded to or stored on our servers.</p>
+      <h4>2. Local Preferences</h4>
+      <p>We use localStorage solely to remember your theme, language, pinned favorite apps, and recent UTM links locally on your device.</p>
+      <h4>3. Lazy-Loaded Libraries</h4>
+      <p>PDF and QR tools dynamically fetch open-source libraries only when you open those specific apps to keep initial load blazing fast.</p>` }
+  },
+  terms: {
+    ar: { t:'شروط الاستخدام', h:`
+      <h4>1. الاستخدام المجاني</h4>
+      <p>جميع الأدوات متاحة للاستخدام الشخصي والتجاري مجاناً كما هي (As-Is) بدون الحاجة لتسجيل حساب.</p>
+      <h4>2. دقة النتائج المالية والضريبية</h4>
+      <p>الحاسبات المالية (هامش الربح، الضريبة، التقسيط، نقطة التعادل) مصممة للتقدير السريع وتنظيم القرارات، ويُنصح بمراجعة المختص المحاسبي للقرارات الرسمية.</p>
+      <h4>3. حقوق الملكية</h4>
+      <p>تطوير وتصميم الواجهة والمحرك التفاعلي © MARWAN DEV — مروان أحمد حسن.</p>` },
+    en: { t:'Terms of Use', h:`
+      <h4>1. Free Usage</h4>
+      <p>All tools are provided free of charge for personal and commercial use on an "as-is" basis with no account required.</p>
+      <h4>2. Financial Estimates</h4>
+      <p>Profit, VAT, break-even, and installment calculators are intended for quick estimates. Verify official filings with a qualified accountant.</p>
+      <h4>3. Ownership</h4>
+      <p>Interface and interactive mini-app engine © MARWAN DEV — Marwan Ahmed Hassan.</p>` }
+  }
+};
+
+function openTrust(tab='about'){
+  const dlg = document.getElementById('trustDlg'); if (!dlg) return;
+  const setTab = (k) => {
+    const c = (TRUST_CONTENT[k] || TRUST_CONTENT.about)[curLang()];
+    document.getElementById('trustDlgTitle').textContent = c.t;
+    document.getElementById('trustDlgBody').innerHTML = c.h;
+    t$$('#trustTabs .t-pill').forEach(b => {
+      b.classList.toggle('active', b.dataset.tr === k);
+      const lbls = { about:L('عن المنصة','About'), privacy:L('سياسة الخصوصية','Privacy'), terms:L('شروط الاستخدام','Terms') };
+      b.textContent = lbls[b.dataset.tr];
+    });
+  };
+  setTab(tab);
+  t$('#trustTabs').onclick = e => { const b = e.target.closest('[data-tr]'); if (b) setTab(b.dataset.tr); };
+  if (!dlg.open) dlg.showModal();
+}
+
+/* =========================================================
+   GLOBAL EVENT WIRING, DEEP LINKS & LANGUAGE SYNC
+   ========================================================= */
+document.addEventListener('click', e => {
+  const openBtn = e.target.closest('[data-open-tool]');
+  if (openBtn) { openTool(openBtn.dataset.openTool); return; }
+  const catBtn = e.target.closest('[data-tcat]');
+  if (catBtn) { setCat(catBtn.dataset.tcat); return; }
+  const trustBtn = e.target.closest('[data-open-trust]');
+  if (trustBtn) { openTrust(trustBtn.dataset.openTrust); return; }
+});
+
+const sInp = document.getElementById('toolSearch');
+const sClr = document.getElementById('toolSearchClr');
+if (sInp) {
+  sInp.addEventListener('input', () => {
+    setSearch(sInp.value);
+    sClr.classList.toggle('show', !!sInp.value);
+  });
+}
+if (sClr) {
+  sClr.addEventListener('click', () => {
+    sInp.value = ''; setSearch(''); sClr.classList.remove('show'); sInp.focus();
+  });
+}
+
+document.getElementById('appBackBtn')?.addEventListener('click', () => closeTool());
+document.getElementById('appOverlay')?.addEventListener('click', e => {
+  if (e.target.id === 'appOverlay') closeTool();
+});
+document.getElementById('appFavBtn')?.addEventListener('click', toggleFav);
+document.getElementById('appShareBtn')?.addEventListener('click', () => {
+  const id = getOpenToolId(); if (!id) return;
+  const url = `${location.origin}${location.pathname}#tool=${id}`;
+  copyStr(url, L('تم نسخ رابط الأداة المباشر ✓', 'Direct app link copied ✓'));
+});
+document.getElementById('trustDlgClose')?.addEventListener('click', () => document.getElementById('trustDlg')?.close());
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && getOpenToolId()) closeTool();
+});
+
+window.addEventListener('popstate', () => {
+  const m = location.hash.match(/^#tool=([a-z0-9-]+)$/);
+  if (m && TOOLS.some(t => t.id === m[1])) openTool(m[1], true);
+  else if (getOpenToolId()) closeTool(true);
+});
+
+window.mdSyncToolsLang = () => {
+  renderLauncher();
+  const id = getOpenToolId();
+  if (id) openTool(id, true);
+};
+
+// Initial render + check deep link hash
+renderLauncher();
+const initHash = location.hash.match(/^#tool=([a-z0-9-]+)$/);
+if (initHash && TOOLS.some(t => t.id === initHash[1])) {
+  setTimeout(() => openTool(initHash[1], true), 120);
+}
+})();
+
 </script>
 </body>
 </html>
